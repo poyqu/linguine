@@ -58,7 +58,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 15
+"amount": 3
 },
 "condition": "drawn_card_has_tag",
 "cond_params": {
@@ -66,7 +66,7 @@
 },
 "once_game": false,
 "once_turn": false,
-"desc": "Anytime you draw a supporter, if it has <glasses> in their name, this Linguine gains +15 attack."
+"desc": "Anytime you draw a supporter, if it has <glasses> in their name, this Linguine gains +3 attack."
 },
 {
 "trigger": "on_kill",
@@ -231,7 +231,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -293,7 +294,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "hat"
+"tag": "hat",
+"exclude_self": true
 }
 }
 ]
@@ -350,7 +352,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 5
 }
 }
 ]
@@ -359,7 +361,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine is attacked and survives, draw 2 supporters and add 20 Health to this Linguine."
+"desc": "When this Linguine is attacked and survives, draw 2 supporters and add 5 Health to this Linguine."
 },
 {
 "trigger": "turn_start",
@@ -415,7 +417,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -428,13 +431,13 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 5
+"amount": 25
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When any of your leaders lands a Critical Hit, this Linguine gains 5 attack."
+"desc": "When any of your leaders lands a Critical Hit, this Linguine gains 25 attack."
 }
 ],
 "element": 0,
@@ -466,7 +469,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "chain"
+"tag": "chain",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -507,9 +511,24 @@
 "abilities": [
 {
 "trigger": "on_any_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
 "effect": "draw_supporter",
 "params": {
 "count": 1
+}
+},
+{
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 5,
+"exclude_self": false
+}
+}
+]
 },
 "condition": "all_of",
 "cond_params": {
@@ -517,7 +536,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": false
 }
 },
 {
@@ -601,7 +621,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "grey"
+"tag": "grey",
+"exclude_self": true
 }
 }
 ]
@@ -658,7 +679,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "defense",
-"amount": 5
+"amount": 5,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -788,7 +810,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "attack",
-"amount": 10
+"amount": 10,
+"exclude_self": true
 }
 },
 {
@@ -878,7 +901,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "defense",
-"amount": 5
+"amount": 5,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -1155,7 +1179,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "black"
+"tag": "black",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -1234,7 +1259,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "black"
+"tag": "black",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -1254,7 +1280,8 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": false
 }
 }
 ]
@@ -1380,7 +1407,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 3
+"amount": 3,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -1432,7 +1460,8 @@
 "bucket",
 "purple"
 ],
-"status_id": "poisoned"
+"status_id": "poisoned",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -1964,7 +1993,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "rotated"
+"tag": "rotated",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -2205,13 +2235,14 @@
 "effect": "lose_stat",
 "params": {
 "stat": "health",
-"amount": 40
+"amount": 5
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 }
 }
 ]
@@ -2220,7 +2251,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine attacks, it's health decreases by 40, and your ally leaders are inflicted with [Lucky]."
+"desc": "When this Linguine attacks, it's health decreases by 5, and your ally leaders are inflicted with [Lucky]."
 },
 {
 "trigger": "on_status_applied",
@@ -2231,25 +2262,41 @@
 "effect": "lose_stat",
 "params": {
 "stat": "health",
-"amount": 90
+"amount": 5
 }
 },
 {
 "effect": "lose_stat",
 "params": {
 "stat": "speed",
-"amount": 100
+"amount": 20
+}
+},
+{
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 60,
+"exclude_self": true
+}
+},
+{
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "defense",
+"amount": 20,
+"exclude_self": true
 }
 }
 ]
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
 "once_game": true,
 "once_turn": false,
-"desc": "(Once per game) When this Linguine is inflicted with [Blessed], it's health is decreased by 90, it's speed is decreased by 100, and the health of all ally leaders is increased by 60, and the defense of all ally leaders is increased by 20."
+"desc": "(Once per game) When this Linguine is inflicted with [Blessed], it's health is decreased by 5, it's speed is decreased by 20, and the health of all ally leaders is increased by 60, and the defense of all ally leaders is increased by 20."
 }
 ],
 "element": 1,
@@ -2293,7 +2340,8 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 },
 {
@@ -2343,7 +2391,8 @@
 },
 "condition": "ally_status_count_above",
 "cond_params": {
-"value": 4
+"value": 4,
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -2404,7 +2453,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "steampunk"
+"tag": "steampunk",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -2457,7 +2507,8 @@
 "tags": [
 "hat"
 ],
-"scope": "all"
+"scope": "all",
+"exclude_self": true
 }
 },
 {
@@ -2802,7 +2853,9 @@
 "target": "self"
 },
 "condition": "enemy_min_def_above_ally_max_def",
-"cond_params": {},
+"cond_params": {
+"exclude_self": false
+},
 "once_game": true,
 "once_turn": false,
 "desc": "(Once per game) If the enemy leader with the least defense has more defense than your leader with the most defense, this Linguine is [Strengthened]."
@@ -2891,7 +2944,8 @@
 "trigger": "on_damaged",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": false
 },
 "condition": "incoming_damage_at_least",
 "cond_params": {
@@ -3001,7 +3055,8 @@
 "trigger": "on_status_applied",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": false
 },
 "condition": "ctx_status_equals",
 "cond_params": {
@@ -3082,7 +3137,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": false
 },
 "condition": "self_is_least_attack_alive",
 "cond_params": {},
@@ -3094,7 +3150,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "cursed"
+"status_id": "cursed",
+"exclude_self": false
 },
 "condition": "self_is_most_attack_alive",
 "cond_params": {},
@@ -3347,7 +3404,8 @@
 "tags": [
 "samurai",
 "katana"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -3413,9 +3471,15 @@
 "stat": "speed",
 "amount": 300
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "super linguine"
+"tags": [
+"super linguine",
+"instinct",
+"base",
+"prince"
+],
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -3487,11 +3551,13 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "purified"
+"status_id": "purified",
+"exclude_self": true
 },
 "condition": "ally_status_count_above",
 "cond_params": {
-"value": 1
+"value": 1,
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -3681,7 +3747,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "ears"
+"tag": "ears",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -3910,7 +3977,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "affected"
+"key": "affected",
+"exclude_self": true
 }
 },
 {
@@ -4197,7 +4265,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "speed",
-"amount": 100
+"amount": 100,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -4564,7 +4633,8 @@
 "tags": [
 "viking",
 "helmet"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -4617,7 +4687,8 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": false
 }
 },
 {
@@ -4712,7 +4783,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "self_stat_at_least",
 "cond_params": {
@@ -4727,7 +4799,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": false
 },
 "condition": "enemies_with_status_count_at_least",
 "cond_params": {
@@ -4889,7 +4962,8 @@
 "status_id": "strengthened",
 "tags": [
 "gold"
-]
+],
+"exclude_self": true
 },
 "condition": "self_has_status",
 "cond_params": {
@@ -4907,7 +4981,8 @@
 "amount": 40,
 "tags": [
 "diamond"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -4958,7 +5033,8 @@
 "tag": "gold",
 "scope": "ally",
 "stat": "speed",
-"amount": 25
+"amount": 25,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -4996,7 +5072,8 @@
 "tags": [
 "diamond",
 "crown"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -5424,7 +5501,8 @@
 "params": {
 "tag": "diamond",
 "stat": "attack",
-"amount": 2
+"amount": 2,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -5441,14 +5519,14 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 60
+"amount": 30
 }
 },
 {
 "effect": "gain_stat",
 "params": {
 "stat": "speed",
-"amount": 60
+"amount": 80
 }
 }
 ]
@@ -5456,11 +5534,11 @@
 "condition": "self_stat_above",
 "cond_params": {
 "stat": "attack",
-"value": 37
+"value": 62
 },
 "once_game": true,
 "once_turn": false,
-"desc": "(Once per game) When this Linguine's attack is over 37, this Linguine's attack and speed are each increased by 60."
+"desc": "(Once per game) When this Linguine's attack is over 62, this Linguine's attack is increased by 30 and its speed is increased by 80."
 }
 ],
 "element": 2,
@@ -5733,13 +5811,15 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "dizzy"
+"status_id": "dizzy",
+"exclude_self": true
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "bleeding"
+"status_id": "bleeding",
+"exclude_self": true
 }
 }
 ]
@@ -5795,7 +5875,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "black",
-"count": 1
+"count": 1,
+"include_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -5967,7 +6048,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "stupid"
+"tag": "stupid",
+"exclude_self": true
 }
 }
 ]
@@ -6020,7 +6102,8 @@
 },
 "condition": "ally_hp_above",
 "cond_params": {
-"value": 300
+"value": 300,
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -6064,7 +6147,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "condition": "last_turn_self_drew_none",
 "cond_params": {},
@@ -6110,7 +6194,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "condition": "last_turn_opp_drew_at_least",
 "cond_params": {
@@ -6186,7 +6271,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "dizzy"
+"status_id": "dizzy",
+"exclude_self": true
 },
 "condition": "last_turn_opp_drew_none",
 "cond_params": {},
@@ -6330,7 +6416,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 },
 "condition": "this_turn_opp_drew_at_least",
 "cond_params": {
@@ -6532,7 +6619,8 @@
 "scarf"
 ],
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -6646,7 +6734,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 15
+"amount": 5
 }
 },
 {
@@ -6662,7 +6750,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine is attacked, draw 2 supporters, and this Linguine's attack and health are each increased by 15."
+"desc": "When this Linguine is attacked, draw 2 supporters, and this Linguine's attack is increased by 5 and its health is increased by 15."
 },
 {
 "trigger": "turn_start",
@@ -6681,7 +6769,7 @@
 }
 ],
 "element": 1,
-"apex": true,
+"apex": false,
 "supporter": {
 "effect": "lose_stat_target",
 "params": {
@@ -6829,7 +6917,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "flower",
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 },
 "condition": "turn_in_set",
 "cond_params": {
@@ -6884,7 +6973,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "lei",
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 },
 "condition": "turn_in_set",
 "cond_params": {
@@ -6939,7 +7029,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "lei",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_in_set",
 "cond_params": {
@@ -6992,7 +7083,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "flower",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_in_set",
 "cond_params": {
@@ -7046,7 +7138,8 @@
 "params": {
 "stat": "speed",
 "tag": "lei",
-"amount": 40
+"amount": 40,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -7094,7 +7187,8 @@
 "params": {
 "stat": "speed",
 "tag": "flower",
-"amount": 36
+"amount": 36,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -7141,7 +7235,8 @@
 "params": {
 "stat": "health",
 "tag": "lei",
-"amount": 10
+"amount": 10,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -7188,7 +7283,8 @@
 "params": {
 "stat": "health",
 "tag": "flower",
-"amount": 10
+"amount": 10,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -7235,7 +7331,8 @@
 "params": {
 "stat": "attack",
 "tag": "flower",
-"amount": 3
+"amount": 3,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -7285,7 +7382,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "divine"
+"tag": "divine",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -7433,7 +7531,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "fat and stupid"
+"tag": "fat and stupid",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -7530,13 +7629,15 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "cursed"
+"status_id": "cursed",
+"exclude_self": false
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "bleeding"
+"status_id": "bleeding",
+"exclude_self": false
 }
 }
 ]
@@ -7802,7 +7903,8 @@
 "tags": [
 "gold",
 "blue"
-]
+],
+"exclude_self": true
 }
 },
 "once_game": false,
@@ -8000,7 +8102,8 @@
 "tags": [
 "purple",
 "gold"
-]
+],
+"exclude_self": true
 }
 }
 ]
@@ -8013,7 +8116,8 @@
 "trigger": "on_attacked",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "poisoned"
+"status_id": "poisoned",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -8408,7 +8512,8 @@
 "tag": "pink party hat",
 "scope": "ally",
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -8425,7 +8530,8 @@
 "tag": "gold party hat",
 "scope": "ally",
 "stat": "health",
-"amount": 25
+"amount": 25,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -9279,7 +9385,8 @@
 "params": {
 "stat": "speed",
 "tag": "gold",
-"amount": 150
+"amount": 150,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -9424,7 +9531,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "scuba"
+"tag": "scuba",
+"exclude_self": true
 }
 }
 ]
@@ -9440,7 +9548,8 @@
 "stat": "attack",
 "amount": 10,
 "status_id": "doomed",
-"side": "all"
+"side": "all",
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -9496,11 +9605,13 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 },
 "condition": "ally_attack_at_least",
 "cond_params": {
-"value": 41
+"value": 41,
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -9545,7 +9656,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "purified"
+"status_id": "purified",
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -9673,7 +9785,8 @@
 "params": {
 "status_id": "doomed",
 "side": "all",
-"count": 1
+"count": 1,
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -9906,7 +10019,8 @@
 "params": {
 "tag": "skateboard",
 "stat": "defense",
-"amount": 5
+"amount": 5,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -9944,7 +10058,8 @@
 "tag": "skateboard",
 "scope": "ally",
 "stat": "speed",
-"amount": 100
+"amount": 100,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -10010,7 +10125,8 @@
 "tag": "green",
 "scope": "ally",
 "stat": "defense",
-"amount": 2
+"amount": 2,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -10053,7 +10169,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "gainer"
+"key": "gainer",
+"exclude_self": true
 }
 },
 {
@@ -10348,7 +10465,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "eyes"
+"tag": "eyes",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -10414,7 +10532,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "samurai"
+"tag": "samurai",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -10432,7 +10551,8 @@
 "tags": [
 "samurai",
 "katana"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -10468,7 +10588,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "samurai"
+"tag": "samurai",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -10749,11 +10870,11 @@
 },
 "condition": "self_hp_above",
 "cond_params": {
-"value": 250
+"value": 330
 },
 "once_game": true,
 "once_turn": false,
-"desc": "(Once per game) If this Linguine's health is above 250, this Linguine's attack is increased by 20."
+"desc": "(Once per game) If this Linguine's health is above 330, this Linguine's attack is increased by 20."
 }
 ],
 "element": 5,
@@ -10941,7 +11062,8 @@
 "params": {
 "status_id": "purified",
 "side": "all",
-"count": 5
+"count": 5,
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -11031,9 +11153,24 @@
 "abilities": [
 {
 "trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "on_fire"
+"status_id": "blessed",
+"exclude_self": false
+}
+},
+{
+"effect": "inflict_status_all_allies",
+"params": {
+"status_id": "strengthened",
+"exclude_self": false
+}
+}
+]
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -11041,20 +11178,20 @@
 },
 "once_game": false,
 "once_turn": false,
-"desc": "At the start of turn 2, all of your leaders are inflicted with [On Fire]."
+"desc": "At the start of turn 2, all of your leaders are inflicted with [Blessed] and [Strengthened]."
 },
 {
 "trigger": "on_attack",
 "effect": "inflict_status",
 "params": {
-"status_id": "blessed",
+"status_id": "on_fire",
 "target": "target"
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "This Linguine's attacks inflict [Blessed]."
+"desc": "This Linguine's attacks inflict [On Fire]."
 }
 ],
 "element": 1,
@@ -11102,7 +11239,8 @@
 "status_ids": [
 "paralyzed",
 "slow"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -11481,7 +11619,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "visor",
-"count": 2
+"count": 2,
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -11636,7 +11775,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "orange"
+"tag": "orange",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -11801,7 +11941,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 4
+"amount": 4,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -11931,7 +12072,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "speed",
-"amount": 50
+"amount": 50,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -11992,7 +12134,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "speed",
-"amount": 267
+"amount": 267,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -12265,7 +12408,8 @@
 },
 "condition": "ctx_is_ally",
 "cond_params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": false
 },
 "once_game": false,
 "once_turn": false,
@@ -12476,7 +12620,8 @@
 "pink",
 "branded",
 "visor"
-]
+],
+"exclude_self": true
 }
 }
 ]
@@ -12602,7 +12747,8 @@
 "params": {
 "status_id": "",
 "side": "all",
-"count": 2
+"count": 2,
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -12655,7 +12801,8 @@
 "params": {
 "status_id": "",
 "side": "ally",
-"count": 1
+"count": 1,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -12702,7 +12849,8 @@
 {
 "condition": "ally_hp_above",
 "params": {
-"value": 70
+"value": 70,
+"exclude_self": true
 }
 }
 ]
@@ -12767,7 +12915,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "yellow"
+"tag": "yellow",
+"exclude_self": true
 }
 }
 ]
@@ -13030,7 +13179,8 @@
 "trigger": "on_attack",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "doomed"
+"status_id": "doomed",
+"exclude_self": true
 },
 "condition": "target_has_status_any",
 "cond_params": {
@@ -13392,7 +13542,8 @@
 "grey",
 "branded",
 "visor"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -13490,7 +13641,8 @@
 "condition": "allies_with_hp_above_at_least",
 "cond_params": {
 "value": 200,
-"count": 3
+"count": 3,
+"exclude_self": false
 },
 "once_game": true,
 "once_turn": false,
@@ -13685,7 +13837,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "silly"
+"tag": "silly",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -13695,7 +13848,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "slow"
+"status_id": "slow",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -13791,7 +13945,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 },
 "condition": "self_stat_below",
 "cond_params": {
@@ -13813,7 +13968,8 @@
 "cond_params": {
 "tag": "sketched",
 "status_id": "slow",
-"side": "ally"
+"side": "ally",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -14115,7 +14271,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "rotated"
+"tag": "rotated",
+"exclude_self": true
 }
 }
 ]
@@ -14176,7 +14333,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "rotated"
+"tag": "rotated",
+"exclude_self": true
 }
 }
 ]
@@ -14253,13 +14411,15 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "purified"
+"status_id": "purified",
+"exclude_self": false
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 }
 ]
@@ -14300,7 +14460,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "sketched"
+"tag": "sketched",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -14366,7 +14527,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "sketched"
+"tag": "sketched",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -14406,7 +14568,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "sketched"
+"tag": "sketched",
+"exclude_self": true
 }
 },
 {
@@ -14464,7 +14627,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "sketched"
+"tag": "sketched",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -14724,7 +14888,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "pixel"
+"tag": "pixel",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -14783,7 +14948,8 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 },
 {
@@ -14843,7 +15009,8 @@
 "amount": 5,
 "tags": [
 "cola"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -14889,7 +15056,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "cola",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -15080,7 +15248,8 @@
 "amount": 20,
 "tags": [
 "cola"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -15210,7 +15379,7 @@
 "275": {
 "id": 275,
 "name": "Linguine (Diamond)",
-"hp": 366,
+"hp": 275,
 "spd": 92,
 "def": 45,
 "atk": 18,
@@ -15278,7 +15447,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "gold"
+"tag": "gold",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -15634,7 +15804,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "short"
+"tag": "short",
+"exclude_self": true
 },
 "once_game": true,
 "once_turn": false,
@@ -15677,7 +15848,8 @@
 "trigger": "on_status_applied",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -15758,7 +15930,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "",
-"count": 1
+"count": 1,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -15774,7 +15947,8 @@
 },
 "condition": "allies_count_at_least",
 "cond_params": {
-"value": 2
+"value": 2,
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -15931,7 +16105,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "attack",
-"amount": 10
+"amount": 10,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -15980,7 +16155,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 12
+"amount": 12,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -16261,7 +16437,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "headband"
+"tag": "headband",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -16368,7 +16545,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "headband",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "self_has_status",
 "cond_params": {
@@ -16505,7 +16683,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "headband",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -16718,7 +16897,8 @@
 },
 "condition": "allies_count_at_least",
 "cond_params": {
-"value": 2
+"value": 2,
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -16776,7 +16956,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -16863,7 +17044,8 @@
 "tags": [
 "gold",
 "goggles"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -17660,7 +17842,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -17699,30 +17882,16 @@
 "abilities": [
 {
 "trigger": "on_attack",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
 "effect": "inflict_status",
 "params": {
 "status_id": "cursed",
 "target": "target"
-}
-},
-{
-"effect": "inflict_status",
-"params": {
-"status_id": "paralyzed",
-"target": "target"
-}
-}
-]
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine attacks, it inflicts [Cursed] and [Paralyzed] on the enemy leader."
+"desc": "When this Linguine attacks, it inflicts [Cursed] on the enemy leader."
 },
 {
 "trigger": "turn_start",
@@ -17804,7 +17973,7 @@
 "325": {
 "id": 325,
 "name": "Linguine (Bricks)",
-"hp": 345,
+"hp": 259,
 "spd": 87,
 "def": 50,
 "atk": 17,
@@ -18053,7 +18222,7 @@
 {
 "effect": "damage_all_enemies",
 "params": {
-"amount": 100
+"amount": 10
 }
 },
 {
@@ -18061,23 +18230,14 @@
 "params": {
 "status_id": "on_fire"
 }
-},
-{
-"effect": "lose_stat",
-"params": {
-"stat": "health",
-"amount": 50
-}
 }
 ]
 },
-"condition": "turn_equals",
-"cond_params": {
-"value": 5
-},
+"condition": "",
+"cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "On turn 5, this linguine deals 100 damage to all enemy leaders, and inflicts [on fire] to all enemy leaders and ally leaders, then this Linguine's health is decreased by 50."
+"desc": "At the start of the turn, this linguine deals 10 damage to all enemy leaders, and inflicts [on fire] to all enemy leaders and ally leaders."
 }
 ],
 "element": 0,
@@ -18117,7 +18277,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "condition": "self_stat_above",
 "cond_params": {
@@ -18167,7 +18328,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 30
+"amount": 30,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -18212,7 +18374,8 @@
 "trigger": "on_status_applied",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -18293,7 +18456,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "",
-"count": 1
+"count": 1,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -18309,7 +18473,8 @@
 },
 "condition": "allies_count_at_least",
 "cond_params": {
-"value": 2
+"value": 2,
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -18436,7 +18601,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "bowtie"
+"tag": "bowtie",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -18755,7 +18921,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -19312,7 +19479,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -19586,7 +19754,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 15
+"amount": 15,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -19671,7 +19840,8 @@
 },
 "condition": "allies_count_at_most",
 "cond_params": {
-"value": 1
+"value": 0,
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -19809,7 +19979,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "self_stat_at_least",
 "cond_params": {
@@ -19864,7 +20035,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "medal"
+"tag": "medal",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -19945,7 +20117,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "gold medal"
+"tag": "gold medal",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -19956,7 +20129,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "medal",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -20111,7 +20285,8 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 }
 }
 ]
@@ -20501,7 +20676,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "gainer"
+"key": "gainer",
+"exclude_self": true
 }
 },
 {
@@ -20568,7 +20744,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": true
 },
 "condition": "self_hp_at_or_below",
 "cond_params": {
@@ -20604,7 +20781,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "",
-"count": 1
+"count": 1,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -20707,13 +20885,15 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 15
+"amount": 15,
+"exclude_self": false
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": false
 }
 }
 ]
@@ -20730,7 +20910,8 @@
 {
 "condition": "allies_count_at_least",
 "params": {
-"value": 3
+"value": 3,
+"exclude_self": false
 }
 }
 ]
@@ -20744,7 +20925,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 10
+"amount": 10,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -20781,7 +20963,8 @@
 "status_ids": [
 "cursed",
 "bleeding"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -20797,7 +20980,8 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "purified"
+"status_id": "purified",
+"exclude_self": true
 }
 },
 {
@@ -20931,20 +21115,23 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 25
+"amount": 25,
+"exclude_self": true
 }
 },
 {
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "attack",
-"amount": 10
+"amount": 10,
+"exclude_self": true
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 }
 ]
@@ -21115,7 +21302,8 @@
 "amount": 4,
 "tags": [
 "retro"
-]
+],
+"exclude_self": true
 },
 "condition": "ctx_card_has_tag",
 "cond_params": {
@@ -21151,7 +21339,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "retro",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -21203,7 +21392,8 @@
 },
 "condition": "allies_count_at_least",
 "cond_params": {
-"value": 3
+"value": 3,
+"exclude_self": false
 },
 "once_game": false,
 "once_turn": false,
@@ -21446,7 +21636,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "retro"
+"tag": "retro",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -21495,7 +21686,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "retro"
+"tag": "retro",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -21600,7 +21792,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "socks",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "self_has_status",
 "cond_params": {
@@ -21894,7 +22087,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "socks",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -21992,7 +22186,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 15
+"amount": 15,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -22294,7 +22489,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "",
-"count": 1
+"count": 1,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -22307,7 +22503,8 @@
 "effect": "gain_stat_per_ally_alive",
 "params": {
 "stat": "health",
-"amount": 3
+"amount": 3,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -22341,7 +22538,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "",
-"count": 1
+"count": 1,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -22518,7 +22716,8 @@
 "status_id": "lucky",
 "tags": [
 "galaxy"
-]
+],
+"exclude_self": true
 }
 },
 {
@@ -22545,7 +22744,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": true
 }
 },
 {
@@ -22659,7 +22859,8 @@
 "tags": [
 "galaxy",
 "crown"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -22722,7 +22923,8 @@
 "tags": [
 "galaxy",
 "gold"
-]
+],
+"exclude_self": true
 }
 }
 ]
@@ -22738,7 +22940,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "attack",
-"amount": 8
+"amount": 8,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -23194,7 +23397,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "killer"
+"key": "killer",
+"exclude_self": false
 }
 },
 {
@@ -23453,7 +23657,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -23521,7 +23726,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "leaders_with_tag_at_least",
 "cond_params": {
@@ -23942,7 +24148,8 @@
 {
 "condition": "ally_has_tag",
 "params": {
-"tag": "straw hat"
+"tag": "straw hat",
+"exclude_self": true
 }
 }
 ]
@@ -24110,7 +24317,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -24165,7 +24373,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "straw hat",
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -24497,7 +24706,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "straw hat"
+"tag": "straw hat",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -24511,7 +24721,8 @@
 "amount": 15,
 "tags": [
 "straw hat"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -24552,7 +24763,8 @@
 "tags": [
 "straw hat",
 "pirate"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -24566,13 +24778,15 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 }
 }
 ]
@@ -24926,7 +25140,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -25057,7 +25272,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "leaders_with_tag_at_least",
 "cond_params": {
@@ -25179,7 +25395,8 @@
 "amount": 10,
 "tags": [
 "sparkle eyes"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -25370,7 +25587,8 @@
 "tags": [
 "galaxy",
 "sparkle"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -25482,7 +25700,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "fur"
+"tag": "fur",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -25531,7 +25750,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "fur"
+"tag": "fur",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -25612,7 +25832,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -25676,7 +25897,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "affected"
+"key": "affected",
+"exclude_self": true
 }
 },
 {
@@ -25725,7 +25947,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "fur",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -25743,7 +25966,8 @@
 "amount": 10,
 "tags": [
 "fur"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -25790,7 +26014,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "eyes"
+"tag": "eyes",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -26010,7 +26235,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "soul",
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 },
 "condition": "self_hp_at_or_below",
 "cond_params": {
@@ -26556,7 +26782,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "guineblade"
+"tag": "guineblade",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -26605,7 +26832,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "guineblade"
+"tag": "guineblade",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -27094,7 +27322,8 @@
 },
 "condition": "ally_has_status",
 "cond_params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -27108,7 +27337,8 @@
 "amount": 3,
 "tags": [
 "guineblade"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -27966,13 +28196,15 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": true
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 }
 ]
@@ -29814,7 +30046,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 15
+"amount": 15,
+"exclude_self": true
 }
 }
 ]
@@ -30171,7 +30404,8 @@
 },
 "condition": "ally_has_status",
 "cond_params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -30230,7 +30464,8 @@
 "trigger": "on_kill",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -30282,7 +30517,8 @@
 "tags": [
 "pirate",
 "eyepatch"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -30331,7 +30567,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "pirate"
+"tag": "pirate",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -30517,7 +30754,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "pirate"
+"tag": "pirate",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -30552,7 +30790,8 @@
 "amount": 4,
 "tags": [
 "pirate"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -30565,7 +30804,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "pirate",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -30832,7 +31072,8 @@
 "tags": [
 "forgotten",
 "guineblade"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -30958,7 +31199,8 @@
 "tags": [
 "forgotten",
 "guineblade"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -31127,7 +31369,8 @@
 "tags": [
 "ancient",
 "guineblade"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -31672,7 +31915,8 @@
 "effect": "draw_supporter_per_ally_with_tag",
 "params": {
 "tag": "",
-"count": 1
+"count": 1,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -32022,13 +32266,15 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 15
+"amount": 15,
+"exclude_self": true
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 }
 ]
@@ -32131,7 +32377,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -32286,7 +32533,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "headphones",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -32429,7 +32677,8 @@
 "effect": "inflict_status_allies_with_tag",
 "params": {
 "tag": "headphones",
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "self_has_status",
 "cond_params": {
@@ -33894,7 +34143,8 @@
 "tags": [
 "guardian",
 "heaven"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -34327,7 +34577,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "skateboard"
+"tag": "skateboard",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -34389,7 +34640,8 @@
 "status_id": "lucky",
 "tags": [
 "skateboard"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -34433,7 +34685,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 3
+"amount": 3,
+"exclude_self": true
 }
 }
 ]
@@ -34453,7 +34706,8 @@
 },
 "condition": "ctx_is_ally",
 "cond_params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -34728,7 +34982,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 4
+"amount": 4,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -34741,7 +34996,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 15
+"amount": 15,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -35295,7 +35551,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 4
+"amount": 4,
+"exclude_self": true
 },
 "condition": "ctx_status_equals",
 "cond_params": {
@@ -35442,7 +35699,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -35455,7 +35713,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 4
+"amount": 4,
+"exclude_self": true
 },
 "condition": "ctx_status_equals",
 "cond_params": {
@@ -35589,7 +35848,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "attack",
-"amount": 1
+"amount": 1,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -35601,7 +35861,8 @@
 "trigger": "on_kill",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "strengthened"
+"status_id": "strengthened",
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -35642,7 +35903,8 @@
 "tags": [
 "graphic",
 "glasses"
-]
+],
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -35689,7 +35951,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "graphic"
+"tag": "graphic",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -36225,7 +36488,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 2
+"amount": 2,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -36262,13 +36526,15 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "lucky"
+"status_id": "lucky",
+"exclude_self": true
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": true
 }
 }
 ]
@@ -36296,7 +36562,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 8
+"amount": 8,
+"exclude_self": true
 }
 }
 ]
@@ -36516,7 +36783,8 @@
 "status_id": "strengthened",
 "tags": [
 "ice"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -36988,7 +37256,8 @@
 "amount": 3,
 "tags": [
 "rotini"
-]
+],
+"exclude_self": false
 },
 "condition": "any_of",
 "cond_params": {
@@ -37053,7 +37322,8 @@
 "amount": 15,
 "tags": [
 "rotini"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -37200,7 +37470,8 @@
 "amount": 8,
 "tags": [
 "rotini"
-]
+],
+"exclude_self": true
 },
 "condition": "self_hp_fraction_below",
 "cond_params": {
@@ -37256,7 +37527,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "rotini"
+"tag": "rotini",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -37374,7 +37646,8 @@
 "tags": [
 "hat",
 "guineblade"
-]
+],
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -37491,7 +37764,8 @@
 "amount": 5,
 "tags": [
 "visor"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -37544,7 +37818,8 @@
 "amount": 5,
 "tags": [
 "visor"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -37633,7 +37908,8 @@
 "tags": [
 "guardian",
 "gold"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -37692,7 +37968,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -37730,7 +38007,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "damaged"
+"key": "damaged",
+"exclude_self": true
 }
 },
 {
@@ -37781,7 +38059,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -37861,7 +38140,8 @@
 "amount": 2,
 "tags": [
 "jack"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -37919,7 +38199,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -38040,7 +38321,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -38284,7 +38566,8 @@
 "eye scarf",
 "lei",
 "jack"
-]
+],
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -38467,7 +38750,8 @@
 "tags": [
 "lei",
 "owl"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -38668,7 +38952,8 @@
 "tags": [
 "gold",
 "sunglasses"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -38825,7 +39110,8 @@
 "amount": 4,
 "tags": [
 "green"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -39017,7 +39303,8 @@
 "amount": 4,
 "tags": [
 "sunglasses"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -39386,7 +39673,8 @@
 "amount": 5,
 "tags": [
 "jack"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -39519,7 +39807,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "warrior"
+"tag": "warrior",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -39621,7 +39910,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -39689,7 +39979,8 @@
 "tags": [
 "metal",
 "jack"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -40012,7 +40303,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 4
+"amount": 4,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -40408,7 +40700,8 @@
 "tags": [
 "pineapple",
 "fruit"
-]
+],
+"exclude_self": false
 }
 },
 {
@@ -40419,7 +40712,8 @@
 "tags": [
 "pineapple",
 "fruit"
-]
+],
+"exclude_self": false
 }
 }
 ]
@@ -40438,13 +40732,15 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": false
 }
 },
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "soul_protected"
+"status_id": "soul_protected",
+"exclude_self": false
 }
 }
 ]
@@ -40547,7 +40843,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -40795,7 +41092,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 4
+"amount": 4,
+"exclude_self": false
 },
 "condition": "drawn_card_has_tag",
 "cond_params": {
@@ -41078,7 +41376,8 @@
 "tags": [
 "pickle",
 "crown"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -41100,7 +41399,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "affected"
+"key": "affected",
+"exclude_self": true
 }
 },
 {
@@ -41141,7 +41441,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -41328,7 +41629,8 @@
 },
 "condition": "ally_element_is",
 "cond_params": {
-"element": 2
+"element": 2,
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -41383,7 +41685,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -41832,7 +42135,8 @@
 "amount": 3,
 "tags": [
 "copper"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -41888,7 +42192,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -42510,7 +42815,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -42722,7 +43028,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 3
+"amount": 3,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -43582,7 +43889,8 @@
 "trigger": "turn_start",
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "blessed"
+"status_id": "blessed",
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -43825,7 +44133,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 10
+"amount": 10,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -43892,7 +44201,8 @@
 "amount": 5,
 "tags": [
 "sketched"
-]
+],
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -44174,7 +44484,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "black"
+"tag": "black",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -44374,7 +44685,8 @@
 "amount": 5,
 "tags": [
 "designer brand"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -44408,7 +44720,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "affected"
+"key": "affected",
+"exclude_self": true
 }
 },
 {
@@ -44528,7 +44841,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -44646,7 +44960,8 @@
 "amount": 4,
 "tags": [
 "skull"
-]
+],
+"exclude_self": false
 },
 "condition": "ctx_is_enemy",
 "cond_params": {
@@ -44846,7 +45161,8 @@
 "tags": [
 "golden",
 "green"
-]
+],
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -44869,7 +45185,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -44997,7 +45314,8 @@
 "status_id": "lucky",
 "tags": [
 "golden"
-]
+],
+"exclude_self": true
 }
 }
 ]
@@ -45245,7 +45563,8 @@
 },
 "condition": "ally_has_tag",
 "cond_params": {
-"tag": "jack"
+"tag": "jack",
+"exclude_self": true
 },
 "once_game": false,
 "once_turn": false,
@@ -45354,7 +45673,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -46004,7 +46324,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -46180,7 +46501,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -46359,7 +46681,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -46602,7 +46925,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "killer"
+"key": "killer",
+"exclude_self": true
 }
 },
 {
@@ -46651,7 +46975,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "defense",
-"amount": 2
+"amount": 2,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -46717,7 +47042,8 @@
 "amount": 3,
 "tags": [
 "amulet"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -46840,7 +47166,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "affected"
+"key": "affected",
+"exclude_self": true
 }
 },
 {
@@ -46905,7 +47232,8 @@
 "amount": 15,
 "tags": [
 "amulet"
-]
+],
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -46945,7 +47273,8 @@
 "amount": 7,
 "tags": [
 "amulet"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -46958,7 +47287,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 20
+"amount": 20,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -47078,7 +47408,8 @@
 "amount": 4,
 "tags": [
 "amulet"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -47135,7 +47466,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "affected"
+"key": "affected",
+"exclude_self": true
 }
 },
 {
@@ -47163,7 +47495,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -47230,7 +47563,8 @@
 "amount": 3,
 "tags": [
 "amulet"
-]
+],
+"exclude_self": false
 },
 "condition": "ctx_flag",
 "cond_params": {
@@ -48019,7 +48353,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 5
+"amount": 5,
+"exclude_self": false
 }
 },
 {
@@ -48029,7 +48364,8 @@
 "amount": 5,
 "tags": [
 "scars"
-]
+],
+"exclude_self": false
 }
 }
 ]
@@ -48045,7 +48381,8 @@
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 12
+"amount": 12,
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -48100,7 +48437,8 @@
 "amount": 8,
 "tags": [
 "jack"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -48480,7 +48818,8 @@
 "amount": 10,
 "tags": [
 "jack"
-]
+],
+"exclude_self": false
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -48602,7 +48941,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacked"
+"key": "attacked",
+"exclude_self": true
 }
 },
 {
@@ -48665,7 +49005,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 3
+"amount": 12
 },
 "condition": "all_of",
 "cond_params": {
@@ -48673,7 +49013,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -48695,7 +49036,7 @@
 },
 "once_game": false,
 "once_turn": false,
-"desc": "When an ally leader with <Witch> in their name attacks, this Jack gains 3 attack."
+"desc": "When an ally leader with <Witch> in their name attacks, this Jack gains 12 attack."
 }
 ],
 "element": 2,
@@ -48904,7 +49245,8 @@
 {
 "condition": "ctx_is_ally",
 "params": {
-"key": "attacker"
+"key": "attacker",
+"exclude_self": true
 }
 },
 {
@@ -49004,7 +49346,8 @@
 "effect": "gain_stat_per_ally_alive",
 "params": {
 "stat": "health",
-"amount": 2
+"amount": 2,
+"include_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -49432,6 +49775,81 @@
 }
 },
 "stext_desc": "The health of your Lowest-Health Leader is increased by 5."
+},
+"989": {
+"id": 989,
+"name": "Linguine (150k+ Players Celebration)",
+"hp": 240,
+"spd": 500,
+"def": 20,
+"atk": 31,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 15,
+"exclude_self": true
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the first turn, every ally leader gains 15 health."
+}
+],
+"element": 3,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 8,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 8."
+},
+"990": {
+"id": 990,
+"name": "Linguine (Egg) (150k Players Celebration)",
+"hp": 215,
+"spd": 380,
+"def": 22,
+"atk": 18,
+"style": 5,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 15
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 3
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the third turn, this Linguine gains 15 attack."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 2,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Health Leader is increased by 2."
 },
 "875": {
 "id": 875,
@@ -49887,11 +50305,11 @@
 },
 "condition": "random_chance",
 "cond_params": {
-"chance": 0.25
+"chance": 0.66
 },
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine attacks, there is a 25% chance the target is inflicted with [Confused]."
+"desc": "When this Linguine attacks, there is a 66% chance the target is inflicted with [Confused]."
 },
 {
 "trigger": "turn_start",
@@ -49899,7 +50317,7 @@
 "params": {
 "tag": "ink",
 "scope": "ally",
-"stat": "speed",
+"stat": "attack",
 "amount": 15,
 "exclude_self": true
 },
@@ -49909,7 +50327,7 @@
 },
 "once_game": false,
 "once_turn": false,
-"desc": "At the start of the first turn, this Linguine gains 15 speed for every other ally leader with <Ink> in their name."
+"desc": "At the start of the first turn, this Linguine gains 15 attack for every other ally leader with <Ink> in their name."
 }
 ],
 "element": 2,
@@ -51333,7 +51751,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51387,7 +51806,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51441,7 +51861,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51495,7 +51916,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51549,7 +51971,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51603,7 +52026,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51657,7 +52081,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51711,7 +52136,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51765,7 +52191,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -51819,7 +52246,8 @@
 "tags": [
 "swirls",
 "whirlpool"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -52047,7 +52475,8 @@
 "tags": [
 "gold",
 "golden"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53074,7 +53503,8 @@
 "amount": 2,
 "tags": [
 "ski mask"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53127,7 +53557,8 @@
 "amount": 2,
 "tags": [
 "ski mask"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53177,7 +53608,8 @@
 "amount": 2,
 "tags": [
 "ski mask"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53520,7 +53952,8 @@
 "amount": 2,
 "tags": [
 "ski mask"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53573,7 +54006,8 @@
 "amount": 2,
 "tags": [
 "ski mask"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53623,7 +54057,8 @@
 "amount": 2,
 "tags": [
 "ski mask"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53777,7 +54212,8 @@
 "tags": [
 "gold",
 "golden"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53933,7 +54369,8 @@
 "amount": 5,
 "tags": [
 "cola"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53972,7 +54409,8 @@
 "tags": [
 "gold",
 "golden"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},
@@ -53988,7 +54426,8 @@
 "amount": 4,
 "tags": [
 "cola"
-]
+],
+"exclude_self": false
 },
 "condition": "",
 "cond_params": {},

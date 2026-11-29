@@ -87,7 +87,19 @@ def _subject_id_of(path):
 import story_bundle as _SB
 _SKINS = [] if _SB.ACTIVE else _skin_entries()
 SKIN_SUBJECTS = {sid for sid, _ in _SKINS if sid >= 0}
-SUPP_EXCLUDE = set(SPOILER_SUBJECTS) | {sid for sid, cs in _SKINS if "Story" in cs or not [x for x in cs if x not in DLC_SOURCES]}
+def _retired_sources():
+    """skin_manager.is_retired_source: "Halloween 2026" counts as retired once PumpkinEvent.END_UNIX has passed, and
+    is_unobtainable_skin then drops those skins from the CPU supporter pool (missed until Nov 29 2026: every chapter's
+    supporters were off from Nov 4)"""
+    import time
+    try:
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decompiled", "pumpkin_event.gd"), encoding="utf-8").read()
+        end = int(_re.search(r"const END_UNIX[^=]*=\s*(\d+)", src).group(1))
+    except (OSError, AttributeError):
+        return set()
+    return {"Halloween 2026"} if time.time() > end else set()
+_RETIRED = _retired_sources()
+SUPP_EXCLUDE = set(SPOILER_SUBJECTS) | {sid for sid, cs in _SKINS if "Story" in cs or not [x for x in cs if x not in DLC_SOURCES and x not in _RETIRED]}
 def _chapter_opponents():
     sd = open(os.path.join(_HERE, "decompiled", "story_data.gd"), encoding="utf-8").read()
     out = {}
