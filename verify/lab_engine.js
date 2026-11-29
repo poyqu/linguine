@@ -161,6 +161,8 @@ class Sim{
   shuffle(arr,rng){rng=rng||this.rng;for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}}
   enemySide(s){return 1-s;}
   alive(s){return this.teams[s].filter(l=>l.alive);}
+  // v202 battle_sim._ally_pool: own side's living leaders; exclude_self (default per call site) / include_self params
+  allyPool(self,p,defExcl=false){const a=this.alive(self.side);let ex=!!(p&&p.exclude_self!=null?p.exclude_self:defExcl);if(p&&p.include_self!=null)ex=!p.include_self;return ex?a.filter(l=>l!==self):a;}
   allL(){return this.teams[0].concat(this.teams[1]).filter(l=>l.alive);}
   everyL(){return this.teams[0].concat(this.teams[1]);}
   // ---- status ----
@@ -309,13 +311,13 @@ class Sim{
       case"target_has_status":{const tt=this.sel(self,cp.target||(_has(ctx,"victim")?"victim":"target"),ctx);return!!tt&&(cp.status_id in tt.st);}// default: "victim" if the ctx has one, else "target" (Oct 3 2026 patch)
       case"story_mode":return!!this.story;
       case"target_is_apex":{const tt=ctx.target;return!!tt&&!!tt.apex;}
-      case"ally_has_tag":return this.alive(self.side).some(l=>l!==self&&l.hasTag(cp.tag||""));  // excludes self (game: ally!=self_l)
+      case"ally_has_tag":return this.allyPool(self,cp,true).some(l=>l.hasTag(cp.tag||""));  // excludes self (game: ally!=self_l)
       case"any_leader_has_tag":return this.allL().some(l=>l.hasTag(cp.tag||""));
-      case"ally_has_any_tag":return this.alive(self.side).some(l=>l!==self&&(cp.tags||[]).some(tg=>l.hasTag(tg)));  // excludes self
+      case"ally_has_any_tag":return this.allyPool(self,cp,true).some(l=>(cp.tags||[]).some(tg=>l.hasTag(tg)));  // excludes self
       case"enemies_count_at_least":return this.alive(this.enemySide(self.side)).length>=_i(_g(cp,"value",1));
       case"enemies_count_at_most":return this.alive(this.enemySide(self.side)).length<=(cp.value||0);
-      case"allies_count_at_least":return this.alive(self.side).length>=_i(_g(cp,"value",1));
-      case"allies_count_at_most":return this.alive(self.side).length<=(cp.value!=null?cp.value:1);
+      case"allies_count_at_least":return this.allyPool(self,cp).length>=_i(_g(cp,"value",1));
+      case"allies_count_at_most":return this.allyPool(self,cp).length<=(cp.value!=null?cp.value:1);
       case"self_is_fastest":return self.effSpd()>=Math.max(...this.allL().map(l=>l.effSpd()));
       case"self_is_slowest":return self.effSpd()<=Math.min(...this.allL().map(l=>l.effSpd()));
       case"target_hp_above_self":return!!t&&t.hp>self.hp;
@@ -323,7 +325,7 @@ class Sim{
       case"target_level_at_least":return!!t&&t.lvl>=(cp.value||0);
       case"target_level_at_most":return!!t&&t.lvl<=(cp.value!=null?cp.value:999);
       case"target_has_any_tag":return!!t&&(cp.tags||[]).some(tg=>t.hasTag(tg));
-      case"allies_with_hp_above_at_least":return this.alive(self.side).filter(l=>l.hp>(cp.value||0)).length>=_i(_g(cp,"count",1));
+      case"allies_with_hp_above_at_least":return this.allyPool(self,cp).filter(l=>l.hp>(cp.value||0)).length>=_i(_g(cp,"count",1));
       case"self_damage_this_turn_above":return self.dmgTurn>(cp.value||0);
       case"ctx_status_equals":return ctx.status_id===cp.status_id;
       case"ctx_status_in":return(cp.status_ids||[]).includes(ctx.status_id);
@@ -372,33 +374,33 @@ class Sim{
       case"self_not_fastest":return this.allL().some(l=>l!==self&&l.effSpd()>self.effSpd());
       case"self_is_least_attack_alive":return this.alive(self.side).every(a=>a===self||a.atk>=self.atk);
       case"self_is_most_attack_alive":return this.alive(self.side).every(a=>a===self||a.atk<=self.atk);
-      case"ally_has_status":return this.alive(self.side).some(a=>a!==self&&(cp.status_id in a.st));
-      case"ally_hp_above":return this.alive(self.side).some(a=>a!==self&&a.hp>(cp.value||0));
-      case"ally_attack_at_least":return this.alive(self.side).some(a=>a!==self&&a.atk>=(cp.value||0));
-      case"ally_defense_at_least":return this.alive(self.side).some(a=>a!==self&&a.effDef()>=(cp.value||0));
-      case"ally_status_count_above":return this.alive(self.side).some(a=>a!==self&&Object.keys(a.st).length>(cp.value||0));
+      case"ally_has_status":return this.allyPool(self,cp,true).some(a=>(cp.status_id in a.st));
+      case"ally_hp_above":return this.allyPool(self,cp,true).some(a=>a.hp>(cp.value||0));
+      case"ally_attack_at_least":return this.allyPool(self,cp,true).some(a=>a.atk>=(cp.value||0));
+      case"ally_defense_at_least":return this.allyPool(self,cp,true).some(a=>a.effDef()>=(cp.value||0));
+      case"ally_status_count_above":return this.allyPool(self,cp,true).some(a=>Object.keys(a.st).length>(cp.value||0));
       case"allies_all_have_status":{
-        const allies=this.alive(self.side);
+        const allies=this.allyPool(self,cp);
         if(allies.length<(cp.min_count!=null?cp.min_count:1))return false;
         return allies.every(a=>cp.status_id in a.st);
       }
       case"any_leader_has_status":{
-        const pool=cp.side==="ally"?this.alive(self.side):cp.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
+        const pool=cp.side==="ally"?this.allyPool(self,cp):cp.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
         return pool.some(l=>cp.status_id in l.st);
       }
       case"enemy_has_any_status":return this.alive(this.enemySide(self.side)).some(f=>Object.keys(f.st).length>0);
       case"enemy_has_all_statuses":return this.alive(this.enemySide(self.side)).some(f=>(cp.statuses||[]).every(sd=>sd in f.st));
       case"enemies_with_status_count_at_least":return this.alive(this.enemySide(self.side)).filter(f=>cp.status_id in f.st).length>=(cp.value!=null?cp.value:1);
       case"enemy_min_def_above_ally_max_def":{
-        const al=this.alive(self.side),en=this.alive(this.enemySide(self.side));
+        const al=this.allyPool(self,cp),en=this.alive(this.enemySide(self.side));
         if(!al.length||!en.length)return false;
         return Math.min(...en.map(e=>e.effDef()))>Math.max(...al.map(a=>a.effDef()));
       }
       case"leader_with_tag_and_status":{
-        const pool=cp.side==="ally"?this.alive(self.side):cp.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
+        const pool=cp.side==="ally"?this.allyPool(self,cp):cp.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
         return pool.some(l=>l.hasTag(cp.tag||"")&&(cp.status_id in l.st));
       }
-      case"side_has_any_tag":return this.alive(self.side).some(a=>(cp.tags||[]).some(tg=>a.hasTag(tg)));
+      case"side_has_any_tag":return this.allyPool(self,cp).some(a=>(cp.tags||[]).some(tg=>a.hasTag(tg)));
       case"total_leaders_equals":return this.allL().length===(cp.value||0);
       case"turn_at_or_after":return this.turn>=(cp.value!=null?cp.value:1);
       case"turn_in_range":return this.turn>=(cp.min!=null?cp.min:1)&&this.turn<=(cp.max!=null?cp.max:99);
@@ -421,7 +423,7 @@ class Sim{
       case"fallen_has_status":{const f=ctx.fallen;return!!f&&(cp.status_id in f.st);}
       case"ctx_is_self":{const l=ctx[cp.key||"affected"];return l instanceof RL&&l===self;}
       case"ctx_not_self":{const l=ctx[cp.key||"affected"];return l instanceof RL&&l!==self;}
-      case"ctx_is_ally":{const l=ctx[cp.key||"attacker"];return l instanceof RL&&l.side===self.side;}
+      case"ctx_is_ally":{const l=ctx[cp.key||"attacker"];if(l===self&&_g(cp,"exclude_self",false))return false;return l instanceof RL&&l.side===self.side;}
       case"ctx_has_status":{const l=ctx[cp.key||"affected"];return l instanceof RL&&(cp.status_id in l.st);}
       case"ctx_has_tag":{const l=ctx[cp.key||"attacker"];return l instanceof RL&&l.hasTag(cp.tag||"");}
       case"ctx_has_any_tag":{const l=ctx[cp.key||"attacker"];return l instanceof RL&&(cp.tags||[]).some(tg=>l.hasTag(tg));}
@@ -438,7 +440,7 @@ class Sim{
       case"last_turn_opp_drew_at_least":return this.drawnLast[this.enemySide(self.side)]>=(cp.value!=null?cp.value:1);
       case"last_turn_opp_drew_none":return this.drawnLast[this.enemySide(self.side)]===0;
       // ---- Season 2 conditions ----
-      case"ally_element_is":return this.alive(self.side).some(a=>a!==self&&_i(a.elem)===_i(_g(cp,"element",-1)));
+      case"ally_element_is":return this.allyPool(self,cp,true).some(a=>_i(a.elem)===_i(_g(cp,"element",-1)));
       case"attacker_attack_above_self":{const a=ctx.attacker;return!!a&&a.atk>self.atk;}
       case"target_attack_above_self":return!!t&&t.atk>self.atk;
       case"target_faster_than_self":return!!t&&t.effSpd()>self.effSpd();
@@ -642,7 +644,7 @@ class Sim{
       case"inflict_random_status_each":{
         const pool=(p.pool&&p.pool.length)?p.pool:["poisoned","bleeding","cursed","slow","dizzy","weak","stunned","on_fire","stinky","paralyzed"];
         if(!pool.length)return;
-        const pl=p.scope==="enemy"?this.alive(this.enemySide(self.side)):p.scope==="all"?this.allL():this.alive(self.side);
+        const pl=p.scope==="enemy"?this.alive(this.enemySide(self.side)):p.scope==="all"?this.allL():this.allyPool(self,p);
         for(const l of pl)this.inflict(l,this.choice(pool),self);
         return;
       }
@@ -651,7 +653,7 @@ class Sim{
       case"lose_stat_all_enemies":for(const l of this.alive(this.enemySide(self.side)))this.mod(l,p.stat,-(p.amount||0));return;
       case"gain_stat_allies_with_tag":case"gain_stat_all_allies_with_tag":{
         const tags=tagsOf();// empty tags => ALL allies (game battle_sim.gd:712-724)
-        for(const l of this.alive(self.side)){
+        for(const l of this.allyPool(self,p)){
           if(p.exclude_self&&l===self)continue;
           if(!tags.length||tags.some(t=>l.hasTag(t)))this.mod(l,p.stat,p.amount||0);
         }
@@ -665,7 +667,7 @@ class Sim{
         return;
       case"inflict_status_allies_with_tag":{
         const tags=tagsOf();
-        for(const l of this.alive(self.side))
+        for(const l of this.allyPool(self,p))
           if(!tags.length||tags.some(t=>l.hasTag(t)))this.inflict(l,p.status_id,self);
         return;
       }
@@ -694,7 +696,7 @@ class Sim{
       case"cleanse_status_allies_with_tag":{
         const tags=tagsOf();// empty tag => ALL allies
         const sids=(p.status_ids&&p.status_ids.length)?p.status_ids:(p.status_id?[p.status_id]:[]);// supports status_ids array
-        for(const l of this.alive(self.side))if(!tags.length||tags.some(t=>l.hasTag(t)))for(const sd of sids)this.cleanse(l,sd);
+        for(const l of this.allyPool(self,p))if(!tags.length||tags.some(t=>l.hasTag(t)))for(const sd of sids)this.cleanse(l,sd);
         return;
       }
       case"survive_at_1":{   // fired from on_miracle; the pending takeDamage(incoming) then leaves 1 hp
@@ -717,19 +719,19 @@ class Sim{
       case"schedule_next_turn":this.pending.push({leader:self,effect:p.effect,params:p.params||{}});return;
       case"gain_stat_per_leader_with_tag":{
         const tags=tagsOf();
-        const pool=p.scope==="ally"?this.alive(self.side):p.scope==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
+        const pool=p.scope==="ally"?this.allyPool(self,p):p.scope==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
         let tot=0;const amt=p.amount||0;
         for(const l of pool)if(!(p.exclude_self&&l===self)&&tags.some(t=>l.hasTag(String(t))))tot+=amt;
         if(tot>0)this.mod(self,p.stat,tot);
         return;
       }
       case"gain_stat_per_ally_alive":{
-        const tot=(p.amount||0)*this.alive(self.side).length;
+        const tot=(p.amount||0)*this.allyPool(self,p,true).length;
         if(tot>0)this.mod(self,p.stat,tot);
         return;
       }
       case"gain_stat_per_leader_with_status":{
-        const pool=p.side==="ally"?this.alive(self.side):p.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
+        const pool=p.side==="ally"?this.allyPool(self,p):p.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
         const n=pool.filter(l=>!!p.status_id&&(p.status_id in l.st)).length;// game has_status: empty matches NONE
         if(n>0)this.mod(self,p.stat,(p.amount||0)*n);
         return;
@@ -758,12 +760,12 @@ class Sim{
         for(const l of this._allyPool(self,p))this.mod(l,p.stat,-(p.amount||0));return;
       case"gain_stat_allies_with_status":{
         const sid=p.status_id||p.has_status||"";
-        for(const l of this.alive(self.side))
+        for(const l of this.allyPool(self,p))
           if(sid in l.st)this.mod(l,p.stat,p.amount||0);// game has_status(sid): empty matches NONE
         return;
       }
       case"inflict_status_allies_with_any_status":
-        for(const l of this.alive(self.side))if(Object.keys(l.st).length)this.inflict(l,p.status_id,self);
+        for(const l of this.allyPool(self,p))if(Object.keys(l.st).length)this.inflict(l,p.status_id,self);
         return;
       case"inflict_status_enemies_with_status":{
         const need=p.has_status||"";
@@ -798,7 +800,7 @@ class Sim{
       }
       case"draw_supporter_per_ally_with_tag":{
         const tag=p.tag||"",cnt=p.count||1;
-        const n=this.alive(self.side).filter(a=>!tag||a.hasTag(tag)).length;
+        const n=this.allyPool(self,p,true).filter(a=>!tag||a.hasTag(tag)).length;
         for(let i=0;i<n*cnt;i++)if(this.drawSingle(self)==null)break;
         return;
       }
@@ -809,7 +811,7 @@ class Sim{
       }
       case"draw_supporter_per_leader_with_status":{
         const sid=p.status_id||"";
-        const pool=p.side==="ally"?this.alive(self.side):p.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
+        const pool=p.side==="ally"?this.allyPool(self,p):p.side==="enemy"?this.alive(this.enemySide(self.side)):this.allL();
         const n=pool.filter(l=>sid?(sid in l.st):Object.keys(l.st).length>0).length;
         for(let i=0;i<n*(p.count||1);i++)if(this.drawSingle(self)==null)break;
         return;
@@ -832,7 +834,7 @@ class Sim{
         const card=this.drawSingle(self);
         const tags=tagsOf();
         if(card!=null&&p.status_id&&(!tags.length||tags.some(t=>defHasTag(card,t))))
-          for(const al of this.alive(self.side))this.inflict(al,p.status_id,self,false);// game applies via apply_status (no triggers)
+          for(const al of this.allyPool(self,p))this.inflict(al,p.status_id,self,false);// game applies via apply_status (no triggers)
         return;
       }
       case"draw_supporter_or_penalty":{
@@ -1190,7 +1192,7 @@ class Sim{
     }
     this.checkDeath(atk);
   }
-  _allyPool(self,p){const pool=this.alive(self.side);return p.exclude_self?pool.filter(a=>a!==self):pool;}
+  _allyPool(self,p){return this.allyPool(self,p);}   // v202: same helper as the game's _ally_pool (include_self too)
   // ---- targeting ----
   untargetableBy(cand,atk){   // passive_untargetable_by: healthy enough + attacker carries a listed tag
     for(const a of cand.abil){
