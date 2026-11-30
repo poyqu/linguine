@@ -598,6 +598,7 @@ a.stat .tag{font-size:12px}
 .tiertag{background:color-mix(in srgb,currentColor 14%,transparent);font-weight:900}
 .tierbox{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:var(--r2);background:var(--surface2);border:1px solid var(--line);font-size:14px}
 .tier.big{font-size:34px;min-width:38px;text-align:center}
+.tier.t_egg{letter-spacing:0}.tiertag.t_egg{color:var(--acc)}
 .tierbox .cc{vertical-align:middle}
 .msel{position:relative;min-width:0}
 .msel_btn{width:100%;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2814,6 +2815,9 @@ function recChapters(id){
 }
 function tierBox(id){
   const t=tierOf(id);if(!t)return"";
+  if(+id===EGG)return`<div class="tierbox"><span class="tier big t_egg">🥚</span><div style="min-width:0">
+    <div><b>Egg tier</b>: above S. In random strong teams it wins 99% of EXTREME story fights, the best normal card wins 75%.</div>
+    <div class="small" style="margin-top:6px">Three DEVs together hit each other for 500 a turn until one is left, and that one still wins 98%.</div></div></div>`;
   const best=t[2].length&&t[3]!=null?`<div class="small" style="margin-top:6px">Best team: this card with ${t[2].map(x=>cchip(x,{size:"sm"})).join(" and ")} wins <b>${t[3]}%</b> of EXTREME story fights.${t[1]&&t[5]!=null?` Without ${esc(shortName(ALLC[t[1]]))}, its best team wins ${t[5]}%.`:""}</div>`:"";
   return`<div class="tierbox"><span class="tier big t_${t[0][0]}">${t[0][0]}${t[0].length>1?"<sup>*</sup>":""}</span><div style="min-width:0">
     <div><b>Story tier ${t[0]}</b>: ${esc(tierText(id))}.</div>${best}
@@ -2837,7 +2841,7 @@ function openCard(id,ctx){
         <div style="min-width:0"><h2 style="font-size:20px">${esc(dname(c))}</h2>
         ${c.alias?`<div class="faint small">Battle name: "${esc(c.name)}"</div>`:""}
         <div class="row tight" style="margin-top:7px">${elTag(c)}${c.rarity&&isCard?`<span class="tag">${RAR[c.rarity]||c.rarity}</span>`:""}${c.apex?'<span class="tag apex" title="Apex: its small elemental weakness is cancelled">Apex</span>':""}${isBoss?`<span class="tag boss">${BOSS[id]?"Story boss":"Story enemy"}</span>`:""}</div>
-        ${roles.length||(isCard&&tierOf(id))?`<div class="row tight" style="margin-top:6px">${isCard&&tierOf(id)?`<span class="tag tiertag t_${tierOf(id)[0][0]}">Tier ${tierOf(id)[0]}</span>`:""}${roles.map(r=>`<span class="tag info" title="${esc(ROLE_HELP[r]||"")}">${r}</span>`).join("")}</div>`:""}</div></div>
+        ${roles.length||(isCard&&tierOf(id))?`<div class="row tight" style="margin-top:6px">${isCard&&tierOf(id)?(+id===EGG?`<span class="tag tiertag t_egg">Egg tier</span>`:`<span class="tag tiertag t_${tierOf(id)[0][0]}">Tier ${tierOf(id)[0]}</span>`):""}${roles.map(r=>`<span class="tag info" title="${esc(ROLE_HELP[r]||"")}">${r}</span>`).join("")}</div>`:""}</div></div>
       <button class="xbtn" data-act="closeLayer" aria-label="Close">${ic("x")}</button>
     </div>
     ${isCard?`<div class="row" style="margin-top:16px">
@@ -4187,12 +4191,13 @@ const REC_USE={};
 const TIER=DATA.tiers||{},TIER_ORDER=["S","A*","A","B*","B","C*","C","D"];
 const TIER_HELP={S:"Top pick: strong in almost any team, or part of the very best teams",A:"Strong, with a few requirements",B:"Good in the right team",C:"Usable, rarely the best pick",D:"No use, weak in every team tried"};
 const TIER_WIDE={S:"Strong in almost any team",A:"Good in most teams",B:"Decent in most teams"};   // letter earned in random teams, no best team searched
-const tierOf=id=>TIER[id]||null;
+const EGG=686;   // Linguine (DEV): left out of the tier runs, its own tier above S (Paul, Nov 30)
+const tierOf=id=>TIER[id]||(+id===EGG?["Egg",0,[],null,null,null]:null);
 const tierRank=id=>{const t=tierOf(id);return t?TIER_ORDER.indexOf(t[0]):TIER_ORDER.length;};
 const tierText=id=>{const t=tierOf(id);if(!t)return"";const L=t[0][0];
   if(t[1])return`${"SABCD"["SABCD".indexOf(L)-1]} level together with ${shortName(ALLC[t[1]])}, weaker without it`;
   return t[3]==null&&TIER_WIDE[L]?TIER_WIDE[L]:TIER_HELP[L];};
-const tierBadge=(id,cls="")=>{const t=tierOf(id);if(!t)return"";return`<span class="tier t_${t[0][0]} ${cls}" title="Story tier ${t[0]}: ${esc(tierText(id))}">${t[0][0]}${t[0].length>1?"<sup>*</sup>":""}</span>`;};
+const tierBadge=(id,cls="")=>{const t=tierOf(id);if(!t)return"";if(+id===EGG)return`<span class="tier t_egg ${cls}" title="Egg tier">🥚</span>`;return`<span class="tier t_${t[0][0]} ${cls}" title="Story tier ${t[0]}: ${esc(tierText(id))}">${t[0][0]}${t[0].length>1?"<sup>*</sup>":""}</span>`;};
 for(const chId in REC){const r=REC[chId];for(const e of[r,r&&r.normal]){if(!e)continue;
   const teams=(e.cores&&e.cores.length)?e.cores.flatMap(c=>c.alts):(e.team?[e]:[]);
   for(const t of teams)for(const id of t.team||[])REC_USE[id]=(REC_USE[id]||0)+1;}}   // leader slots only; supporter use is REC_SUPP
@@ -6028,6 +6033,7 @@ const SITE_UPDATES=[["2026-11-30 · Game update Beta v202",[
   `<b>150,000 Players Celebration</b> (November 29 to December 8): a free Legendary card for opening the game and a Legendary Egg card for five quests, see the <a href="#/guide/events">event page</a>.`,
   `<b>Fishing:</b> a new secret fish, the Turkey Leg Linguine Fish, only bites at Sedani Pier on Wednesdays and Thursdays, with a few more time limits (Pacific time).`,
   `<b>Ranked:</b> teams saved before this update that use one of the 141 changed leaders are skipped in matchmaking until their owner finishes a ranked match on v202.`,
+  `<b>Linguine (DEV)</b> has a tier now: Egg.`,
   `<b>Supporter tiers</b> on the Cards page, rated by how much each supporter changes the win rate. Leader tiers were re-simulated for v202.`,
 ]],["2026-11-26 · Game update Beta v200",[
   `<b>Updated for Beta v200.</b> 32 cards now do what their text says: their abilities used to skip part of the condition (for example "if all enemy leaders have an [Effect]" or "if this Linguine is your fastest leader") and now check all of it. Every recommended team was re-tested with the new data.`,
