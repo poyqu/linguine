@@ -57,7 +57,9 @@ def pvp_league(builds, n=120):
         for b in builds:
             b["pvp"], b["rec"] = None, [0, 0, 0]
         return
-    decks = [sim.player_deck(list(b["leaders"]), list(b.get("supp", []))) for b in builds]
+    # online fights use real levels up to 20 since v189 (the old level-10 cap is gone): every build plays at 20
+    decks = [[sim.apply_player_level(sim.LEADERS[i], 20) for i in b["leaders"]] + [dict(sim.LEADERS[i]) for i in b.get("supp", [])]
+             for b in builds]
     W = [0]*k; L = [0]*k; D = [0]*k; N = [0]*k
     for i in range(k):
         for j in range(i + 1, k):

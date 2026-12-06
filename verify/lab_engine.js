@@ -471,6 +471,7 @@ class Sim{
     else if(side==="all")pool=this.allL();
     else pool=this.alive(self.side);
     return pool.filter(l=>{
+      if(l===self&&filt.exclude_self)return false;        // v203
       if(filt.faster_than_self&&l.effSpd()<=self.effSpd())return false;
       if(_has(filt,"tag")&&!l.hasTag(filt.tag))return false;
       if(_has(filt,"tags")&&!(filt.tags||[]).some(t=>l.hasTag(t)))return false;
@@ -795,7 +796,9 @@ class Sim{
         return;
       }
       case"draw_supporter":{
-        for(let i=0;i<(p.count||1);i++)if(this.drawSingle(self)==null)break;
+        let drawer=self;                                     // v203: side "enemy" = the first living enemy draws
+        if(String(_g(p,"side",""))==="enemy"){const foes=this.alive(this.enemySide(self.side));if(!foes.length)return;drawer=foes[0];}
+        for(let i=0;i<(p.count||1);i++)if(this.drawSingle(drawer)==null)break;
         return;
       }
       case"draw_supporter_per_ally_with_tag":{
@@ -1060,6 +1063,7 @@ class Sim{
     let isCrit=false;
     if(this.rng()<crit){
       dmg+=5+this.critBonus(atk);isCrit=true;
+      for(const a of tgt.abil)if(_has(a.params||{},"crit_taken_mult"))dmg=_rnd(dmg*Number(a.params.crit_taken_mult));   // v203
       this.fire(atk,"on_crit",{target:tgt});
       for(const al of this.alive(atk.side))this.fire(al,"on_ally_crit",{crit_leader:atk,target:tgt});
     }
@@ -1075,7 +1079,10 @@ class Sim{
     const dfv=tgt.effDef();
     let dodge=(dfv/4)/100,block=(dfv/2)/100;
     let pd=0;
-    for(const a of tgt.abil)if(a.trigger==="passive_dodge"&&this.cond(tgt,a.condition||"",a.cond_params||{},{}))pd+=Number(_g(a.params||{},"amount",0))/100;
+    for(const a of tgt.abil){
+      if(a.trigger==="passive_dodge"){if(this.cond(tgt,a.condition||"",a.cond_params||{},{}))pd+=Number(_g(a.params||{},"amount",0))/100;}
+      else if(_has(a.params||{},"dodge_chance"))pd+=Number(a.params.dodge_chance)/100;   // v203: any ability with dodge_chance
+    }
     dodge=Math.min(0.95,dodge+pd);
     const nob=tgt.flag("blocks_block");
     if(atk.hasPassive("passive_unblockable")){dodge=0;block=0;}
