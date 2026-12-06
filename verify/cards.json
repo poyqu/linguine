@@ -724,15 +724,41 @@
 "abilities": [
 {
 "trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "conditional",
+"params": {
+"condition": "turn_equals",
+"condition_params": {
+"value": 1
+},
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
 "amount": 10
+}
+}
 },
+{
+"effect": "conditional",
+"params": {
 "condition": "turn_equals",
-"cond_params": {
-"value": 1
+"condition_params": {
+"value": 2
 },
+"effect": "lose_stat",
+"params": {
+"stat": "attack",
+"amount": 15
+}
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
 "once_game": false,
 "once_turn": false,
 "desc": "When turn 1 starts, this Linguine gains 10 attack, when turn 2 starts, this Linguine's attack goes down by 15."
@@ -1224,43 +1250,30 @@
 "style": 9,
 "abilities": [
 {
-"trigger": "turn_start",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "draw_supporter",
-"params": {
-"count": 2
-}
-},
-{
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "inflict_status",
-"params": {
-"status_id": "poisoned",
-"target": "self"
-}
-},
-{
-"effect": "inflict_status",
-"params": {
-"status_id": "paralyzed",
-"target": "self"
-}
-}
-]
-}
-}
-]
-},
-"condition": "ally_has_tag",
+"trigger": "on_any_attacked",
+"effect": "draw2_hat_chain",
+"params": {},
+"condition": "all_of",
 "cond_params": {
-"tag": "black",
+"conds": [
+{
+"condition": "ctx_is_ally",
+"params": {
+"key": "attacked",
 "exclude_self": true
+}
+},
+{
+"condition": "ctx_has_any_tag",
+"params": {
+"key": "attacked",
+"tags": [
+"black",
+"white"
+]
+}
+}
+]
 },
 "once_game": true,
 "once_turn": false,
@@ -1753,10 +1766,16 @@
 "params": {
 "effects": [
 {
-"effect": "inflict_status",
+"effect": "inflict_status_all_enemies",
+"params": {
+"status_id": "cursed"
+}
+},
+{
+"effect": "inflict_status_all_allies",
 "params": {
 "status_id": "cursed",
-"target": "target"
+"exclude_self": true
 }
 },
 {
@@ -1776,10 +1795,24 @@
 },
 {
 "trigger": "on_attacked",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
 "effect": "lose_stat",
 "params": {
 "stat": "speed",
 "amount": 40
+}
+},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "defense",
+"amount": 3
+}
+}
+]
 },
 "condition": "",
 "cond_params": {},
@@ -1938,6 +1971,13 @@
 "params": {
 "stat": "speed",
 "amount": 12
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 5
 }
 }
 ]
@@ -2350,6 +2390,34 @@
 "status_id": "bleeding",
 "target": "self"
 }
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "stinky",
+"target": "self"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "weak",
+"target": "self"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "dizzy",
+"target": "self"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "poisoned",
+"target": "self"
+}
 }
 ]
 },
@@ -2513,14 +2581,17 @@
 },
 {
 "effect": "conditional",
+"params": {
 "condition": "leaders_with_tag_at_least",
 "condition_params": {
 "tag": "hat",
 "value": 3
 },
+"effect": "inflict_status",
 "params": {
 "status_id": "blessed",
 "target": "self"
+}
 }
 }
 ]
@@ -3194,7 +3265,45 @@
 "desc": "At the start of the turn, this Linguine's speed is increased by 75."
 },
 {
-"trigger": "turn_start",
+"trigger": "on_any_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "conditional",
+"params": {
+"condition": "all_of",
+"condition_params": {
+"conds": [
+{
+"condition": "ctx_is_self",
+"params": {
+"key": "attacker"
+}
+},
+{
+"condition": "self_stat_above",
+"params": {
+"stat": "speed",
+"value": 600
+}
+}
+]
+},
+"effect": "inflict_status",
+"params": {
+"status_id": "stunned",
+"target": "target"
+}
+}
+},
+{
+"effect": "conditional",
+"params": {
+"condition": "ctx_is_self",
+"condition_params": {
+"key": "target"
+},
 "effect": "multi_effect",
 "params": {
 "effects": [
@@ -3213,12 +3322,13 @@
 }
 }
 ]
+}
+}
+}
+]
 },
-"condition": "self_stat_at_least",
-"cond_params": {
-"stat": "speed",
-"value": 601
-},
+"condition": "",
+"cond_params": {},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's speed exceeds 600, this Linguine's attacks inflict [Stunned]. When this Linguine is attacked, its speed is increased by 50, and its defense is decreased by 8."
@@ -4082,12 +4192,6 @@
 "params": {
 "effects": [
 {
-"effect": "draw_supporter",
-"params": {
-"count": 1
-}
-},
-{
 "effect": "gain_stat",
 "params": {
 "stat": "speed",
@@ -4120,9 +4224,12 @@
 "params": {
 "status_id": "purified"
 },
-"condition": "turn_equals",
+"condition": "turn_in_set",
 "cond_params": {
-"value": 2
+"values": [
+2,
+5
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -4220,8 +4327,14 @@
 "params": {
 "count": 1
 },
-"condition": "",
-"cond_params": {},
+"condition": "turn_in_set",
+"cond_params": {
+"values": [
+1,
+3,
+5
+]
+},
 "once_game": false,
 "once_turn": false,
 "desc": "At the start of the turn 1, 3, and 5, draw a supporter."
@@ -4563,6 +4676,7 @@
 "side": "ally",
 "status_id": "strengthened",
 "filter": {
+"exclude_self": true,
 "tags": [
 "viking",
 "helmet"
@@ -4730,10 +4844,26 @@
 "abilities": [
 {
 "trigger": "turn_start",
-"effect": "gain_stat",
+"effect": "multi_effect",
 "params": {
-"stat": "health",
+"effects": [
+{
+"effect": "gain_stat_target",
+"params": {
+"target": "highest_hp_ally",
+"stat": "defense",
 "amount": 13
+}
+},
+{
+"effect": "lose_stat_target",
+"params": {
+"target": "fastest_ally",
+"stat": "defense",
+"amount": 8
+}
+}
+]
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -4909,12 +5039,16 @@
 "side": "ally",
 "status_id": "lucky",
 "filter": {
+"exclude_self": true,
 "tag": "crown"
 }
 },
-"condition": "turn_equals",
+"condition": "turn_in_set",
 "cond_params": {
-"value": 1
+"values": [
+1,
+2
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -5216,9 +5350,10 @@
 "effect": "gain_stat_filtered",
 "params": {
 "side": "ally",
-"stat": "health",
+"stat": "defense",
 "amount": 7,
 "filter": {
+"exclude_self": true,
 "hp_min": 201
 }
 },
@@ -5328,9 +5463,23 @@
 "abilities": [
 {
 "trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
 "effect": "draw_supporter",
 "params": {
 "count": 1
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 5
+}
+}
+]
 },
 "condition": "turn_in_set",
 "cond_params": {
@@ -5640,23 +5789,10 @@
 },
 {
 "trigger": "on_opp_supporter_drawn",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "draw_supporter",
-"params": {
-"count": 1
-}
-},
-{
 "effect": "lose_stat",
 "params": {
 "stat": "defense",
 "amount": 2
-}
-}
-]
 },
 "condition": "",
 "cond_params": {},
@@ -6031,10 +6167,28 @@
 "abilities": [
 {
 "trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "lose_stat_filtered",
+"params": {
+"side": "ally",
+"stat": "health",
+"amount": 5,
+"filter": {
+"tag": "stupid"
+}
+}
+},
+{
 "effect": "gain_stat",
 "params": {
 "stat": "health",
 "amount": 200
+}
+}
+]
 },
 "condition": "all_of",
 "cond_params": {
@@ -6150,8 +6304,21 @@
 "status_id": "blessed",
 "exclude_self": true
 },
+"condition": "all_of",
+"cond_params": {
+"conds": [
+{
+"condition": "turn_equals",
+"params": {
+"value": 2
+}
+},
+{
 "condition": "last_turn_self_drew_none",
-"cond_params": {},
+"params": {}
+}
+]
+},
 "once_game": false,
 "once_turn": false,
 "desc": "At the start of turn 2, if you didn't draw any supporters last turn, your ally leaders are inflicted with [Blessed]."
@@ -6197,9 +6364,22 @@
 "status_id": "blessed",
 "exclude_self": true
 },
-"condition": "last_turn_opp_drew_at_least",
+"condition": "all_of",
 "cond_params": {
+"conds": [
+{
+"condition": "turn_equals",
+"params": {
+"value": 2
+}
+},
+{
+"condition": "last_turn_opp_drew_at_least",
+"params": {
 "value": 3
+}
+}
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -6240,10 +6420,17 @@
 "style": 8,
 "abilities": [
 {
-"trigger": "turn_start",
+"trigger": "on_attack",
 "effect": "multi_effect",
 "params": {
 "effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 10
+}
+},
 {
 "effect": "draw_supporter",
 "params": {
@@ -6251,15 +6438,15 @@
 }
 },
 {
-"effect": "gain_stat",
+"effect": "draw_supporter",
 "params": {
-"stat": "health",
-"amount": 10
+"count": 2,
+"side": "enemy"
 }
 }
 ]
 },
-"condition": "turn_equals",
+"condition": "turn_at_or_after",
 "cond_params": {
 "value": 2
 },
@@ -6274,8 +6461,21 @@
 "status_id": "dizzy",
 "exclude_self": true
 },
+"condition": "all_of",
+"cond_params": {
+"conds": [
+{
+"condition": "turn_equals",
+"params": {
+"value": 2
+}
+},
+{
 "condition": "last_turn_opp_drew_none",
-"cond_params": {},
+"params": {}
+}
+]
+},
 "once_game": false,
 "once_turn": false,
 "desc": "At the start of turn 2, if your opponent didn't draw any supporters last turn, your ally leaders are inflicted with [Dizzy]."
@@ -6398,7 +6598,7 @@
 "style": 9,
 "abilities": [
 {
-"trigger": "turn_start",
+"trigger": "on_opp_supporter_drawn",
 "effect": "inflict_status",
 "params": {
 "status_id": "strengthened",
@@ -6409,11 +6609,11 @@
 "value": 5
 },
 "once_game": false,
-"once_turn": false,
+"once_turn": true,
 "desc": "If your opponent draws 5 or more supporters in one turn, this Linguine is inflicted with [Strengthened]."
 },
 {
-"trigger": "turn_start",
+"trigger": "on_opp_supporter_drawn",
 "effect": "inflict_status_all_allies",
 "params": {
 "status_id": "strengthened",
@@ -6424,7 +6624,7 @@
 "value": 8
 },
 "once_game": false,
-"once_turn": false,
+"once_turn": true,
 "desc": "If your opponent draws 8 or more supporters in one turn, all ally leaders are inflicted with [Strengthened]."
 }
 ],
@@ -7524,10 +7724,28 @@
 "abilities": [
 {
 "trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "lose_stat_filtered",
+"params": {
+"side": "ally",
+"stat": "health",
+"amount": 20,
+"filter": {
+"tag": "fat and stupid"
+}
+}
+},
+{
 "effect": "gain_stat",
 "params": {
 "stat": "health",
 "amount": 100
+}
+}
+]
 },
 "condition": "ally_has_tag",
 "cond_params": {
@@ -8001,24 +8219,11 @@
 "style": 7,
 "abilities": [
 {
-"trigger": "turn_start",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "draw_supporter",
-"params": {
-"count": 1
-}
-},
-{
+"trigger": "on_supporter_drawn",
 "effect": "lose_stat",
 "params": {
 "stat": "health",
 "amount": 25
-}
-}
-]
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -8029,24 +8234,11 @@
 "desc": "On turn 3, when you draw a supporter, this Linguine's health is decreased by 25."
 },
 {
-"trigger": "turn_start",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "draw_supporter",
-"params": {
-"count": 1
-}
-},
-{
+"trigger": "on_supporter_drawn",
 "effect": "gain_stat",
 "params": {
 "stat": "health",
 "amount": 30
-}
-}
-]
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -8119,8 +8311,10 @@
 "status_id": "poisoned",
 "exclude_self": true
 },
-"condition": "",
-"cond_params": {},
+"condition": "turn_equals",
+"cond_params": {
+"value": 2
+},
 "once_game": false,
 "once_turn": true,
 "desc": "(Once per turn) On turn 2, When this Linguine is attacked, all of your ally leaders are inflicted with [Poisoned]."
@@ -10661,13 +10855,29 @@
 },
 {
 "trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
 "amount": 10
+}
 },
-"condition": "",
-"cond_params": {},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "health",
+"amount": 30
+}
+}
+]
+},
+"condition": "turn_at_or_after",
+"cond_params": {
+"value": 2
+},
 "once_game": false,
 "once_turn": false,
 "desc": "At the start of the turn, starting on turn 2, This Linguine's attack is increased by 10 and health is decreased by 30."
@@ -12730,6 +12940,7 @@
 "stat": "attack",
 "amount": 40,
 "filter": {
+"exclude_self": true,
 "has_status": "poisoned"
 }
 },
@@ -14111,6 +14322,7 @@
 "stat": "health",
 "amount": 50,
 "filter": {
+"exclude_self": true,
 "tags": [
 "photoshop",
 "sketched"
@@ -15285,6 +15497,7 @@
 "side": "ally",
 "status_id": "strengthened",
 "filter": {
+"exclude_self": true,
 "tag": "gold"
 }
 },
@@ -15339,6 +15552,7 @@
 "stat": "defense",
 "amount": 3,
 "filter": {
+"exclude_self": true,
 "tags": [
 "silver",
 "gold"
@@ -15979,6 +16193,7 @@
 "trigger": "on_attacked",
 "effect": "inflict_status",
 "params": {
+"crit_taken_mult": 3,
 "status_id": "poisoned",
 "target": "attacker"
 },
@@ -16075,6 +16290,7 @@
 "trigger": "on_attacked",
 "effect": "multi_effect",
 "params": {
+"crit_taken_mult": 3,
 "effects": [
 {
 "effect": "inflict_status",
@@ -16139,6 +16355,7 @@
 "trigger": "on_attacked",
 "effect": "inflict_status",
 "params": {
+"crit_taken_mult": 3,
 "status_id": "poisoned",
 "target": "attacker"
 },
@@ -16736,6 +16953,7 @@
 "side": "ally",
 "status_id": "strengthened",
 "filter": {
+"exclude_self": true,
 "tag": "headband"
 }
 },
@@ -17192,6 +17410,7 @@
 "side": "ally",
 "status_id": "lucky",
 "filter": {
+"exclude_self": true,
 "tags": [
 "ski",
 "goggles"
@@ -17582,6 +17801,7 @@
 "side": "ally",
 "status_id": "lucky",
 "filter": {
+"exclude_self": true,
 "tags": [
 "ski",
 "goggles"
@@ -18820,6 +19040,7 @@
 "side": "ally",
 "status_id": "lucky",
 "filter": {
+"exclude_self": true,
 "tags": [
 "bowtie",
 "tie"
@@ -18973,8 +19194,11 @@
 "status_id": "stinky",
 "target": "target"
 },
-"condition": "",
-"cond_params": {},
+"condition": "self_stat_above",
+"cond_params": {
+"stat": "speed",
+"value": 570
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's speed exceeds 570, this Linguine's attacks inflict [Stinky]."
@@ -25375,6 +25599,7 @@
 "side": "ally",
 "status_id": "lucky",
 "filter": {
+"exclude_self": true,
 "tags": [
 "sparkle eyes",
 "eyes"
@@ -27644,6 +27869,7 @@
 "stat": "defense",
 "amount": 3,
 "filter": {
+"exclude_self": true,
 "tag": "guineblade"
 }
 },
@@ -30621,13 +30847,16 @@
 },
 {
 "effect": "conditional",
+"params": {
 "condition": "ally_has_tag",
 "condition_params": {
 "tag": "pirate"
 },
+"effect": "gain_stat",
 "params": {
 "stat": "attack",
 "amount": 2
+}
 }
 }
 ]
@@ -32920,8 +33149,11 @@
 "status_id": "stinky",
 "target": "target"
 },
-"condition": "",
-"cond_params": {},
+"condition": "self_stat_above",
+"cond_params": {
+"stat": "speed",
+"value": 580
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's speed exceeds 580, this Linguine's attacks inflict [Stinky]."
@@ -34005,6 +34237,7 @@
 "stat": "defense",
 "amount": 4,
 "filter": {
+"exclude_self": true,
 "tags": [
 "guardian",
 "heaven"
@@ -34072,6 +34305,7 @@
 "side": "ally",
 "status_id": "strengthened",
 "filter": {
+"exclude_self": true,
 "tags": [
 "guardian",
 "heaven",
@@ -43577,6 +43811,7 @@
 "trigger": "on_attacked",
 "effect": "multi_effect",
 "params": {
+"dodge_chance": 20,
 "effects": [
 {
 "effect": "gain_stat",
@@ -49850,6 +50085,60 @@
 }
 },
 "stext_desc": "The defense of your Lowest-Health Leader is increased by 2."
+},
+"991": {
+"id": 991,
+"name": "Supreme Jack (Flashback)",
+"hp": 100,
+"spd": 530,
+"def": 9,
+"atk": 29,
+"style": 8,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "lose_stat_filtered",
+"params": {
+"stat": "health",
+"amount": 80,
+"side": "enemy",
+"filter": {
+"tags": [
+"jack"
+]
+}
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, all of your leaders with <Jack> in their name lose 80 health."
+},
+{
+"trigger": "on_attack",
+"effect": "inflict_status",
+"params": {
+"status_id": "chaos",
+"target": "target"
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "This Jack\u2019s attacks inflicts [Chaos Bounded]."
+}
+],
+"element": 4,
+"apex": true,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 2,
+"target": "lowest_def_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Defense Leader is increased by 2."
 },
 "875": {
 "id": 875,
