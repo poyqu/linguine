@@ -94,7 +94,7 @@ class RL{ // runtime leader
     this.st=Object.create(null);   // status_id -> [remaining, tick_index]; insertion order == the game's statuses list order
     this.og=new Set();this.ot=new Set();this.dmgTurn=0;this.alive=true;this.announced=false;this.eot=[];
     this.waThis=false;this.waLast=false;this.turnNow=0;this.hpTS=0;this.hpChg=true;this.latch=Object.create(null);   // v200: hp_turn_start, hp_changed_last_turn, flags["latch:*"]
-    this.styleOverride=0;this.hitsTurn=0;this.echoGuard=false;
+    this.styleOverride=0;this.hitsTurn=0;this.atkDealt=0;this.echoGuard=false;
   }
   effDef(){   // RuntimeLeader.effective_defense: the FIRST status with force_defense wins; capped at 50
     for(const sid in this.st){const v=staF(sid).force_defense;if(v!=null&&v>=0)return Math.min(v,DEFCAP);}
@@ -311,6 +311,8 @@ class Sim{
       case"target_has_status":{const tt=this.sel(self,cp.target||(_has(ctx,"victim")?"victim":"target"),ctx);return!!tt&&(cp.status_id in tt.st);}// default: "victim" if the ctx has one, else "target" (Oct 3 2026 patch)
       case"story_mode":return!!this.story;
       case"target_is_apex":{const tt=ctx.target;return!!tt&&!!tt.apex;}
+      case"target_top_attack_damage":{const tt=ctx.target;if(!tt||tt.atkDealt<=0)return false;   // v205: strictly the most attack damage dealt (dead leaders count)
+        for(const l of this.everyL())if(l!==tt&&l.atkDealt>=tt.atkDealt)return false;return true;}
       case"ally_has_tag":return this.allyPool(self,cp,true).some(l=>l.hasTag(cp.tag||""));  // excludes self (game: ally!=self_l)
       case"any_leader_has_tag":return this.allL().some(l=>l.hasTag(cp.tag||""));
       case"ally_has_any_tag":return this.allyPool(self,cp,true).some(l=>(cp.tags||[]).some(tg=>l.hasTag(tg)));  // excludes self
@@ -951,6 +953,7 @@ class Sim{
         const vt=p.vs_tags||{};for(const k in vt)if(tgt.hasTag(String(k)))tot+=_i(vt[k]);
         const pl=_i(_g(p,"per_target_level",0));if(pl)tot+=pl*tgt.lvl;
       }
+      const pdl=_i(_g(p,"per_dead_leader",0));if(pdl)for(const l of this.everyL())if(!l.alive)tot+=pdl;   // v205: every dead leader, both sides
     }
     for(const mate of this.alive(atk.side))
       for(const a of mate.abil)
@@ -1117,7 +1120,7 @@ class Sim{
     dmg=this.shareDamage(tgt,dmg);
     if(!atk.alive||!tgt.alive)return;
     this.lethalAtk=atk;
-    const actual=tgt.takeDamage(dmg);
+    const actual=tgt.takeDamage(dmg);atk.atkDealt+=actual;   // v205
     this.lethalAtk=null;
     if(actual>0)tgt.hitsTurn++;
     this.L(`    ${atk.name.slice(0,22)} hit ${tgt.name.slice(0,22)} for ${actual}${isCrit?" (crit)":""}${blocked?" (blocked)":""} (${tgt.hp} left)`);
@@ -1175,7 +1178,7 @@ class Sim{
       hits.push([t,d,eb,this.statusIds(t),0]);
     }
     for(const h of hits){
-      this.lethalAtk=atk;h[4]=h[0].takeDamage(h[1]);this.lethalAtk=null;
+      this.lethalAtk=atk;h[4]=h[0].takeDamage(h[1]);atk.atkDealt+=h[4];this.lethalAtk=null;   // v205
       if(h[4]>0)h[0].hitsTurn++;
       this.L(`    ${atk.name.slice(0,22)} hits ${h[0].name.slice(0,22)} for ${h[4]} (all-out) (${h[0].hp} left)`);
     }
