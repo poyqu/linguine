@@ -6927,21 +6927,21 @@
 {
 "effect": "draw_supporter",
 "params": {
-"count": 2
+"count": 1
 }
 },
 {
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 5
+"amount": 2
 }
 },
 {
 "effect": "gain_stat",
 "params": {
 "stat": "health",
-"amount": 15
+"amount": 5
 }
 }
 ]
@@ -6949,8 +6949,8 @@
 "condition": "",
 "cond_params": {},
 "once_game": false,
-"once_turn": false,
-"desc": "When this Linguine is attacked, draw 2 supporters, and this Linguine's attack is increased by 5 and its health is increased by 15."
+"once_turn": true,
+"desc": "(Once per turn) When this Linguine is attacked, draw 1 supporter, and this Linguine's attack is increased by 2 and its health is increased by 5."
 },
 {
 "trigger": "turn_start",
@@ -50010,6 +50010,255 @@
 }
 },
 "stext_desc": "The health of your Lowest-Health Leader is increased by 5."
+},
+"992": {
+"id": 992,
+"name": "Linguine (MOGAW Judge)",
+"hp": 175,
+"spd": 527,
+"def": 23,
+"atk": 35,
+"style": 1,
+"abilities": [
+{
+"trigger": "passive_damage_bonus",
+"effect": "",
+"params": {
+"amount": 50
+},
+"condition": "target_top_attack_damage",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks an enemy leader, if that enemy leader has dealt more total attack damage than any other leader so far, this Linguine does 50 more damage."
+},
+{
+"trigger": "on_ally_killed",
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 40
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When an ally leader is killed, this Linguine gains 40 health."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 5,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 5."
+},
+"993": {
+"id": 993,
+"name": "Linguine (MOGAW Coroner)",
+"hp": 175,
+"spd": 527,
+"def": 20,
+"atk": 35,
+"style": 1,
+"abilities": [
+{
+"trigger": "passive_damage_bonus",
+"effect": "",
+"params": {
+"amount": 0,
+"per_dead_leader": 10
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "This Linguine\u2019s attacks do 10 more damage for each defeated leader."
+},
+{
+"trigger": "turn_start",
+"effect": "inflict_status_allies_with_tag",
+"params": {
+"status_id": "blessed",
+"tag": "mogaw",
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, this Linguine inflicts [Blessed] on ally leaders with <MOGAW> in their name."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "attack",
+"amount": 2,
+"target": "highest_atk_enemy"
+}
+},
+"stext_desc": "The attack of the Highest-Attack Enemy Leader is decreased by 2."
+},
+"994": {
+"id": 994,
+"name": "Linguine (MOGAW Assistant)",
+"hp": 175,
+"spd": 573,
+"def": 20,
+"atk": 32,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "attack",
+"amount": 4,
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, the attack of this Linguine\u2019s ally leaders are increased by 4."
+},
+{
+"trigger": "on_attacked",
+"effect": "lose_stat",
+"params": {
+"stat": "attack",
+"amount": 2
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked, it\u2019s attack is decreased by 2."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 8,
+"target": "fastest_ally"
+}
+},
+"stext_desc": "The speed of your Fastest Leader is increased by 8."
+},
+"995": {
+"id": 995,
+"name": "Linguine (MOGAW Defense)",
+"hp": 175,
+"spd": 527,
+"def": 23,
+"atk": 32,
+"style": 1,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "strengthened",
+"target": "self"
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked, it is [Strengthened]."
+},
+{
+"trigger": "passive_damage_bonus",
+"effect": "",
+"params": {
+"amount": 70
+},
+"condition": "target_has_tag",
+"cond_params": {
+"tag": "mogaw"
+},
+"once_game": false,
+"once_turn": false,
+"desc": "This Linguine does 70 more damage to enemy leaders with <MOGAW> in their names."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 2,
+"target": "highest_def_ally"
+}
+},
+"stext_desc": "The attack of your Highest-Defense Leader is increased by 2."
+},
+"996": {
+"id": 996,
+"name": "Linguine (MOGAW Artstyle)",
+"hp": 175,
+"spd": 527,
+"def": 20,
+"atk": 32,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "draw_supporter_tag_chain",
+"params": {
+"tags": [
+"mogaw"
+],
+"then": {
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 3
+}
+}
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, draw 1 supporter, if that supporter has <MOGAW> in their name, this Linguine\u2019s attack is increased by 3."
+},
+{
+"trigger": "passive_immunity",
+"effect": "",
+"params": {
+"status_id": "bleeding"
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "This Linguine cannot be inflicted with [Bleeding]."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 2,
+"target": "lowest_def_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Defense Leader is increased by 2."
 },
 "989": {
 "id": 989,
