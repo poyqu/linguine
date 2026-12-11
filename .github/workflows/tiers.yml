@@ -44,6 +44,7 @@ jobs:
           cp compute/cards.json compute/lab_engine.js compute/unavailable.json verify/enemy_decks.json builds.json w/
           cp compute/tiers2/rate2.js compute/tiers2/rate2_pool.json compute/tiers2/supp_tiers.json compute/tiers2/knownteams.json w/tiers/
           if [ -f compute/tiers2/rate2_lines.json ]; then cp compute/tiers2/rate2_lines.json w/tiers/; fi
+          if [ -f compute/tiers2/rate2_best.json ]; then cp compute/tiers2/rate2_best.json w/tiers/; fi
       - name: Rate shard ${{ matrix.shard }}
         working-directory: w
         env:
@@ -79,6 +80,7 @@ jobs:
           cp compute/cards.json compute/lab_engine.js compute/unavailable.json w/
           cp compute/tiers2/rate2.js w/tiers/
           if [ -f compute/tiers2/rate2_lines.json ]; then cp compute/tiers2/rate2_lines.json w/tiers/; fi
+          if [ -f compute/tiers2/rate2_best.json ]; then cp compute/tiers2/rate2_best.json w/tiers/; fi
           cp parts/rate2_part*.json w/tiers/
           cd w && MERGE=1 SALT=${{ inputs.salt }} OUT=rate2.json node tiers/rate2.js
       - uses: actions/upload-artifact@v4
@@ -87,5 +89,6 @@ jobs:
           path: |
             w/tiers/rate2.json
             w/tiers/rate2_lines.json
+            w/tiers/rate2_best.json
           if-no-files-found: warn
           retention-days: 14

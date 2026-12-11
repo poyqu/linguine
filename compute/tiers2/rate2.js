@@ -19,7 +19,7 @@ const ROOT = path.join(__dirname, "..");
 const SUPP = [739, 777, 633];                         // the general slot's fixed supporters (same as tiers.js)
 const Q = !!process.env.QUICK, SALT = Number(process.env.SALT || 0);
 const P = Q ? { K: 12, nG: 2, nS: 1, nF: 2, top: 6, nFin: 4, nEnd: 6, rounds: 1, strong: 15, links: 10, supp: 8 }
-            : { K: 40, nG: 4, nS: 2, nF: 4, top: 15, nFin: 12, nEnd: 20, rounds: 2, strong: 30, links: 25, supp: 24 };
+            : { K: 40, nG: 4, nS: 2, nF: 4, top: 8, nFin: 24, nEnd: 80, nNear: 160, near: 0.1, rounds: 2, strong: 30, links: 25, supp: 24 };
 const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch (e) { return null; } };
 
 function engine() {
@@ -150,7 +150,10 @@ function suppCandidates() {                                 // the best supporte
   return out;
 }
 
-let POOL, KNOWN, SCAND;
+let POOL, KNOWN, SCAND, BEST = {}, LINES = null;
+// rate2_best.json: the best teams earlier runs found per card ({id: [{t: [a, b], s: [supp]}]}, newest first, up to 3).
+// Every run re-tests them next to its own search, so a good team once found is never lost to search noise.
+const loadBest = () => rd("tiers/rate2_best.json") || {};
 // ---------------------------------------------------------------- per card
 // what a card ADDS: log-odds of the team with it minus log-odds of the same two partners with a plain filler in its
 // slot (mean of the first two fillers, same supporters). Log-odds so a +5 near 95% counts like a big gain near 50%.
@@ -197,13 +200,16 @@ async function rateCard(c) {
     best = bestOf();
   }
   // re-measure the top teams with more battles, keep the best
-  const top = [...seen.values()].sort((x, y) => obj(y) - obj(x)).slice(0, P.top);
-  const re = await adds(c, top.map(x => [x.a, x.b]), SUPP, P.nFin);
+  const top = [...seen.values()].sort((x, y) => obj(y) - obj(x)).slice(0, P.top).map(x => [x.a, x.b]);
+  const stored = (BEST[c] || []).filter(x => x.t.every(y => RAW[y] && !UNAV.has(y) && y !== c));
+  for (const x of stored) if (!top.some(([a, b]) => key2(a, b) === key2(x.t[0], x.t[1]))) top.push(x.t.slice());
+  const re = await adds(c, top, SUPP, P.nFin);
   re.sort((x, y) => obj(y) - obj(x));
   const bt = re[0];
   // supporters for that team (chosen on the team's own win rate): each candidate alone, then pairs of the best 5
   const sc = [...new Set([...SCAND, ...(SNEEDS[c] || []).flatMap(t => IDS.filter(x => ctx.defHasTag(RAW[x], t)).slice(0, 6)), ...KNOWN.filter(k => k.t.includes(c)).flatMap(k => k.s)])];
   const sets = [SUPP, ...sc.map(x => [x])];
+  for (const x of stored) if (key2(x.t[0], x.t[1]) === key2(bt.a, bt.b) && x.s.length && !sets.some(y => y.join() === x.s.join())) sets.push(x.s.slice());
   const sv = await evalTeams(sets.map(s => ({ t: [c, bt.a, bt.b], s, n: P.nS })));
   const ord = sets.map((s, i) => ({ s, v: sv[i] })).sort((x, y) => y.v - x.v);
   const singles = ord.filter(o => o.s.length === 1).slice(0, 5).map(o => o.s[0]), sp = [];
@@ -214,11 +220,17 @@ async function rateCard(c) {
   const sFin = await evalTeams(sTop.map(s => ({ t: [c, bt.a, bt.b], s, n: P.nFin })));
   const sBest = sTop[sFin.indexOf(Math.max(...sFin))];
   // final: best team + supporters vs the same with a filler, many battles; chapters cleared at 90%+
-  const [end] = await evalTeams([{ t: [c, bt.a, bt.b], s: sBest, n: P.nEnd, per: true }]);
-  const [fEnd] = await fillerVals([[bt.a, bt.b]], sBest, P.nEnd);
-  const T = lg(end.v) - lg(fEnd);
+  let [end] = await evalTeams([{ t: [c, bt.a, bt.b], s: sBest, n: P.nEnd, per: true }]);
+  let [fEnd] = await fillerVals([[bt.a, bt.b]], sBest, P.nEnd);
+  let T = lg(end.v) - lg(fEnd), nUsed = P.nEnd;
+  // close to a grade line: measure again with more battles (bigger n includes the first battles: same seeds 0..n-1)
+  if (LINES && P.nNear && LINES.T.some(x => Math.abs(T - x) < P.near)) {
+    [end] = await evalTeams([{ t: [c, bt.a, bt.b], s: sBest, n: P.nNear, per: true }]);
+    [fEnd] = await fillerVals([[bt.a, bt.b]], sBest, P.nNear);
+    T = lg(end.v) - lg(fEnd); nUsed = P.nNear;
+  }
   return { T: +T.toFixed(3), G: +G.toFixed(3), team: [bt.a, bt.b], supp: sBest, v: +end.v.toFixed(4), f: +fEnd.toFixed(4),
-    Gv: +Gv.toFixed(4), clears: end.pc.filter(x => x >= 0.9).length, rider: T <= 0, link: L.get(bt.a) || L.get(bt.b) || null, cand: cand.length, tried: seen.size };
+    Gv: +Gv.toFixed(4), clears: end.pc.filter(x => x >= 0.9).length, rider: T <= 0, link: L.get(bt.a) || L.get(bt.b) || null, cand: cand.length, tried: seen.size, n: nUsed };
 }
 
 // ---------------------------------------------------------------- grades
@@ -244,7 +256,7 @@ const grade = (v, ln) => LET[ln.findIndex(x => v >= x) < 0 ? 4 : ln.findIndex(x 
     for (const f of parts) Object.assign(cards, JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8")).cards);
     return finish(cards, parts.length);
   }
-  POOL = poolFile(); KNOWN = knownTeams(); SCAND = suppCandidates(); startWorkers();
+  POOL = poolFile(); KNOWN = knownTeams(); SCAND = suppCandidates(); BEST = loadBest(); LINES = rd("tiers/rate2_lines.json"); startWorkers();
   let ids = process.env.CARDS ? process.env.CARDS.split(",").map(Number) : IDS;
   const sh = process.env.SHARD ? process.env.SHARD.split("/").map(Number) : null;
   if (sh) ids = ids.filter((_, i) => i % sh[1] === sh[0]);
@@ -266,6 +278,10 @@ function finish(cards, parts) {
   if (!lines && full) { lines = makeLines(cards); fs.writeFileSync(lf, JSON.stringify({ made: new Date().toISOString(), share: SHARE, ...lines }, null, 1)); log("grade lines made: " + JSON.stringify(lines)); }
   if (!lines) lines = makeLines(cards);                     // test runs: lines from this run only, not saved
   for (const c in cards) { const x = cards[c]; x.grade = grade(x.T, lines.T) + grade(x.G, lines.G); }
+  const best = rd("tiers/rate2_best.json") || {};
+  for (const c in cards) { const x = cards[c], old = (best[c] || []).filter(y => y.t.slice().sort().join() !== x.team.slice().sort().join());
+    best[c] = [{ t: x.team, s: x.supp }, ...old].slice(0, 3); }
+  fs.writeFileSync(path.join(__dirname, process.env.CARDS ? "rate2_best_test.json" : "rate2_best.json"), JSON.stringify(best));
   const out = { generated: new Date().toISOString(), salt: SALT, quick: Q, params: P, supp: SUPP, parts, lines: { T: lines.T, G: lines.G }, cards };
   const f = process.env.OUT || (process.env.CARDS ? "rate2_test.json" : SALT ? `rate2_salt${SALT}.json` : "rate2.json");
   fs.writeFileSync(path.join(__dirname, f), JSON.stringify(out));
