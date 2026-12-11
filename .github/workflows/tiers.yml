@@ -42,8 +42,7 @@ jobs:
         run: |
           mkdir -p w/tiers
           cp compute/cards.json compute/lab_engine.js compute/unavailable.json verify/enemy_decks.json builds.json w/
-          cp compute/tiers2/overall_teams.json compute/tiers2/s1_recommended.json compute/tiers2/s2_recommended.json w/
-          cp compute/tiers2/rate2.js compute/tiers2/rate2_pool.json compute/tiers2/supp_tiers.json w/tiers/
+          cp compute/tiers2/rate2.js compute/tiers2/rate2_pool.json compute/tiers2/supp_tiers.json compute/tiers2/known_teams.json w/tiers/
           if [ -f compute/tiers2/rate2_lines.json ]; then cp compute/tiers2/rate2_lines.json w/tiers/; fi
       - name: Rate shard ${{ matrix.shard }}
         working-directory: w
