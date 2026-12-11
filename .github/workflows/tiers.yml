@@ -19,6 +19,9 @@ on:
       settle:
         description: "No search: measure the stored best teams with many battles, keep the best (true / false)"
         default: "false"
+      duo:
+        description: "Core check of the stored best teams: each partner alone + random strong third cards (true / false)"
+        default: "false"
 
 permissions:
   contents: read
@@ -58,6 +61,7 @@ jobs:
           CARDS: ${{ inputs.cards }}
           QUICK: ${{ inputs.quick == 'true' && '1' || '' }}
           SETTLE: ${{ inputs.settle == 'true' && '1' || '' }}
+          DUO: ${{ inputs.duo == 'true' && '1' || '' }}
         run: node tiers/rate2.js
       - uses: actions/upload-artifact@v4
         with:
@@ -87,7 +91,7 @@ jobs:
           if [ -f compute/tiers2/rate2_lines.json ]; then cp compute/tiers2/rate2_lines.json w/tiers/; fi
           if [ -f compute/tiers2/rate2_best.json ]; then cp compute/tiers2/rate2_best.json w/tiers/; fi
           cp parts/rate2_part*.json w/tiers/
-          cd w && MERGE=1 SALT=${{ inputs.salt }} OUT=rate2.json node tiers/rate2.js
+          cd w && MERGE=1 DUO=${{ inputs.duo == 'true' && '1' || '' }} SALT=${{ inputs.salt }} OUT=rate2.json node tiers/rate2.js
       - uses: actions/upload-artifact@v4
         with:
           name: tiers
@@ -95,5 +99,6 @@ jobs:
             w/tiers/rate2.json
             w/tiers/rate2_lines.json
             w/tiers/rate2_best.json
+            w/tiers/rate2_duo.json
           if-no-files-found: warn
           retention-days: 14
