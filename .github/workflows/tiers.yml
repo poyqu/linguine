@@ -1,0 +1,92 @@
+name: Rate card tiers
+
+# Two-slot leader tiers (compute/tiers2/rate2.js): what each card adds to its best team (combos, supporters) and to
+# random strong teams, Story mode. Started by hand from the Actions tab or the update pipeline. Each machine rates
+# every Nth card; one machine merges. The result is the "tiers" artifact (rate2.json), downloaded to build the site.
+# Inputs are data the site already shows publicly (cards, story decks, recommended teams, supporter tiers).
+on:
+  workflow_dispatch:
+    inputs:
+      salt:
+        description: "Battle seed set (0 = normal, 1 = the stability re-run)"
+        default: "0"
+      cards:
+        description: "Only these card ids, comma separated (empty = all)"
+        default: ""
+      quick:
+        description: "Smaller search for a test (true / false)"
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tiers-${{ inputs.salt }}
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lay out the rater
+        run: |
+          mkdir -p w/tiers
+          cp compute/cards.json compute/lab_engine.js compute/unavailable.json verify/enemy_decks.json builds.json w/
+          cp compute/tiers2/overall_teams.json compute/tiers2/s1_recommended.json compute/tiers2/s2_recommended.json w/
+          cp compute/tiers2/rate2.js compute/tiers2/rate2_pool.json compute/tiers2/supp_tiers.json w/tiers/
+          if [ -f compute/tiers2/rate2_lines.json ]; then cp compute/tiers2/rate2_lines.json w/tiers/; fi
+      - name: Rate shard ${{ matrix.shard }}
+        working-directory: w
+        env:
+          CI: "1"
+          SHARD: ${{ matrix.shard }}/20
+          SALT: ${{ inputs.salt }}
+          CARDS: ${{ inputs.cards }}
+          QUICK: ${{ inputs.quick == 'true' && '1' || '' }}
+        run: node tiers/rate2.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tpart-${{ matrix.shard }}
+          path: w/tiers/rate2_part*.json
+          retention-days: 3
+
+  merge:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tpart-*
+          path: parts
+          merge-multiple: true
+      - name: Merge
+        run: |
+          mkdir -p w/tiers
+          cp compute/cards.json compute/lab_engine.js compute/unavailable.json w/
+          cp compute/tiers2/rate2.js w/tiers/
+          if [ -f compute/tiers2/rate2_lines.json ]; then cp compute/tiers2/rate2_lines.json w/tiers/; fi
+          cp parts/rate2_part*.json w/tiers/
+          cd w && MERGE=1 SALT=${{ inputs.salt }} OUT=rate2.json node tiers/rate2.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiers
+          path: |
+            w/tiers/rate2.json
+            w/tiers/rate2_lines.json
+          if-no-files-found: warn
+          retention-days: 14
