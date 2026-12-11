@@ -13,13 +13,15 @@
 //   MERGE=1 node tiers/rate2.js            parts -> rate2.json (+ lines on the first run)
 //   SALT=1                                 other battle seeds (the two-run stability check)
 //   LINKS=1 node tiers/rate2.js            only print the linker coverage report
+//   SETTLE=1                               no search: measure every stored team (rate2_best.json) with its own
+//                                          supporters at n 120 (n 400 near a line), keep the best; G from rate2_g.json
 const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto");
 const ROOT = path.join(__dirname, "..");
 const SUPP = [739, 777, 633];                         // the general slot's fixed supporters (same as tiers.js)
-const Q = !!process.env.QUICK, SALT = Number(process.env.SALT || 0);
+const Q = !!process.env.QUICK, SALT = Number(process.env.SALT || 0), SETTLE = !!process.env.SETTLE;
 const P = Q ? { K: 12, nG: 2, nS: 1, nF: 2, top: 6, nFin: 4, nEnd: 6, rounds: 1, strong: 15, links: 10, supp: 8 }
-            : { K: 40, nG: 4, nS: 2, nF: 4, top: 8, nFin: 24, nEnd: 80, nNear: 160, near: 0.1, rounds: 2, strong: 30, links: 25, supp: 24 };
+            : { K: 40, nG: 4, nS: 2, nF: 4, top: 8, nFin: 24, nEnd: 80, nNear: 160, near: 0.1, nSet: 120, nSetNear: 400, rounds: 2, strong: 30, links: 25, supp: 24 };
 const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch (e) { return null; } };
 
 function engine() {
@@ -233,6 +235,25 @@ async function rateCard(c) {
     Gv: +Gv.toFixed(4), clears: end.pc.filter(x => x >= 0.9).length, rider: T <= 0, link: L.get(bt.a) || L.get(bt.b) || null, cand: cand.length, tried: seen.size, n: nUsed };
 }
 
+// SETTLE: the stored teams decide T. Every stored team is measured with its own supporters and many battles, so the
+// pick no longer depends on which team a short test happened to favour; G comes from the averaged search runs.
+async function settleCard(c) {
+  const F = POOL.fillers.slice(0, 2), Gx = GIN[c];
+  const cands = (BEST[c] || []).filter(x => x.t.length === 2 && x.t.every(y => RAW[y] && !UNAV.has(y) && y !== c));
+  const meas = async (list, n) => {
+    const r = await evalTeams(list.map(x => ({ t: [c, ...x.t], s: x.s, n, per: true })));
+    const fv = await evalTeams(list.flatMap(x => F.map(f => ({ t: [f, ...x.t], s: x.s, n }))));
+    return list.map((x, i) => { const f = (fv[2 * i] + fv[2 * i + 1]) / 2; return { x, end: r[i], f, d: lg(r[i].v) - lg(f), v: r[i].v }; });
+  };
+  let res = (await meas(cands, P.nSet)).sort((a, b) => obj(b) - obj(a)), w = res[0], n = P.nSet;
+  if (LINES && LINES.T.some(l => Math.abs(w.d - l) < P.near)) { [w] = await meas([w.x], P.nSetNear); n = P.nSetNear; }
+  const L = links(c);
+  return { T: +w.d.toFixed(3), G: Gx.G, team: w.x.t.slice(), supp: w.x.s.slice(), v: +w.v.toFixed(4), f: +w.f.toFixed(4), Gv: Gx.Gv,
+    clears: w.end.pc.filter(x => x >= 0.9).length, rider: w.d <= 0, link: L.get(w.x.t[0]) || L.get(w.x.t[1]) || null,
+    cand: cands.length, tried: cands.length, n, others: res.slice(1).map(y => ({ t: y.x.t, s: y.x.s, d: +y.d.toFixed(3) })) };
+}
+let GIN = {};
+
 // ---------------------------------------------------------------- grades
 const LET = ["S", "A", "B", "C", "D"], SHARE = [0.036, 0.128, 0.36, 0.67];   // cumulative share above each line (old list, Dec 10)
 function makeLines(cards) {
@@ -257,13 +278,14 @@ const grade = (v, ln) => LET[ln.findIndex(x => v >= x) < 0 ? 4 : ln.findIndex(x 
     return finish(cards, parts.length);
   }
   POOL = poolFile(); KNOWN = knownTeams(); SCAND = suppCandidates(); BEST = loadBest(); LINES = rd("tiers/rate2_lines.json"); startWorkers();
+  if (SETTLE) GIN = rd("tiers/rate2_g.json");
   let ids = process.env.CARDS ? process.env.CARDS.split(",").map(Number) : IDS;
   const sh = process.env.SHARD ? process.env.SHARD.split("/").map(Number) : null;
   if (sh) ids = ids.filter((_, i) => i % sh[1] === sh[0]);
   log(`${ids.length} cards, ${NW} workers, SALT ${SALT}${Q ? ", QUICK" : ""}; pool ${POOL.strong.length}, fillers ${POOL.fillers}, known teams ${KNOWN.length}, supporter candidates ${SCAND.length}`);
   const cards = {};
   for (const c of ids) {
-    const a = Date.now(); cards[c] = await rateCard(c);
+    const a = Date.now(); cards[c] = SETTLE ? await settleCard(c) : await rateCard(c);
     const x = cards[c];
     log(`${c} ${RAW[c].name.slice(0, 40)}: T ${x.T.toFixed(2)} (${(x.v * 100).toFixed(0)}% vs ${(x.f * 100).toFixed(0)}% with a filler${x.rider ? ", rider" : ""}, clears ${x.clears}, with ${x.team.join("+")} supp ${x.supp.join("+")}${x.link ? ", " + x.link : ""}, ${x.tried} tried) G ${x.G.toFixed(2)} (${(x.Gv * 100).toFixed(0)}%)  ${((Date.now() - a) / 1000).toFixed(0)}s`);
   }
@@ -279,8 +301,10 @@ function finish(cards, parts) {
   if (!lines) lines = makeLines(cards);                     // test runs: lines from this run only, not saved
   for (const c in cards) { const x = cards[c]; x.grade = grade(x.T, lines.T) + grade(x.G, lines.G); }
   const best = rd("tiers/rate2_best.json") || {};
-  for (const c in cards) { const x = cards[c], old = (best[c] || []).filter(y => y.t.slice().sort().join() !== x.team.slice().sort().join());
-    best[c] = [{ t: x.team, s: x.supp }, ...old].slice(0, 3); }
+  const tkey = y => y.t.slice().sort().join() + "|" + y.s.slice().sort().join();
+  for (const c in cards) { const x = cards[c], me = { t: x.team, s: x.supp };
+    const rest = x.others ? x.others.map(y => ({ t: y.t, s: y.s })) : (best[c] || []);
+    best[c] = [me, ...rest.filter(y => tkey(y) !== tkey(me))].slice(0, 6); delete x.others; }
   fs.writeFileSync(path.join(__dirname, process.env.CARDS ? "rate2_best_test.json" : "rate2_best.json"), JSON.stringify(best));
   const out = { generated: new Date().toISOString(), salt: SALT, quick: Q, params: P, supp: SUPP, parts, lines: { T: lines.T, G: lines.G }, cards };
   const f = process.env.OUT || (process.env.CARDS ? "rate2_test.json" : SALT ? `rate2_salt${SALT}.json` : "rate2.json");
