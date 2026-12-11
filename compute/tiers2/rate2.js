@@ -132,6 +132,7 @@ function poolFile() {
   fs.writeFileSync(f, JSON.stringify(res, null, 1)); return res;
 }
 function knownTeams() {
+  if (process.env.CI) { const k = rd("tiers/known_teams.json"); if (k) return k; }   // GitHub: shipped by ci_sync.py
   const out = [], add = (t, s) => { if (Array.isArray(t) && t.length === 3 && t.every(id => IDS.includes(id)) && new Set(t).size === 3) out.push({ t: t.slice(), s: (s || []).filter(x => RAW[x]).slice(0, 4) }); };
   const ov = rd("overall_teams.json"); if (ov) for (const k of ["s1", "s2", "both"]) (ov[k] || []).forEach(x => add(x.team, x.supp));
   for (const f of ["s1_recommended.json", "s2_recommended.json"]) { const d = rd(f); if (d) for (const ch in d) for (const m of ["hard", "normal"]) if (d[ch][m]) add(d[ch][m].team, d[ch][m].supp); }
@@ -237,6 +238,7 @@ const grade = (v, ln) => LET[ln.findIndex(x => v >= x) < 0 ? 4 : ln.findIndex(x 
     log("NOT mapped (ally/supporter related): " + (Object.entries(COVER.unmapped).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ") || "none"));
     process.exit(0);
   }
+  if (process.env.KNOWN_OUT) { fs.writeFileSync(path.join(__dirname, "known_teams.json"), JSON.stringify(knownTeams())); log("known_teams.json written"); process.exit(0); }
   if (process.env.MERGE) {
     const parts = fs.readdirSync(__dirname).filter(f => /^rate2_part\d+\.json$/.test(f)), cards = {};
     for (const f of parts) Object.assign(cards, JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8")).cards);
