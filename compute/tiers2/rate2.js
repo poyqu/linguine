@@ -15,13 +15,15 @@
 //   LINKS=1 node tiers/rate2.js            only print the linker coverage report
 //   SETTLE=1                               no search: measure every stored team (rate2_best.json) with its own
 //                                          supporters at n 120 (n 400 near a line), keep the best; G from rate2_g.json
+//   DUO=1                                  the core of the settled best team (rate2_best.json, first entry): each
+//                                          partner kept alone with 12 random strong third cards -> rate2_duo.json
 const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto");
 const ROOT = path.join(__dirname, "..");
 const SUPP = [739, 777, 633];                         // the general slot's fixed supporters (same as tiers.js)
-const Q = !!process.env.QUICK, SALT = Number(process.env.SALT || 0), SETTLE = !!process.env.SETTLE;
+const Q = !!process.env.QUICK, SALT = Number(process.env.SALT || 0), SETTLE = !!process.env.SETTLE, DUO = !!process.env.DUO;
 const P = Q ? { K: 12, nG: 2, nS: 1, nF: 2, top: 6, nFin: 4, nEnd: 6, rounds: 1, strong: 15, links: 10, supp: 8 }
-            : { K: 40, nG: 4, nS: 2, nF: 4, top: 8, nFin: 24, nEnd: 80, nNear: 160, near: 0.1, nSet: 120, nSetNear: 400, rounds: 2, strong: 30, links: 25, supp: 24 };
+            : { K: 40, nG: 4, nS: 2, nF: 4, top: 8, nFin: 24, nEnd: 80, nNear: 160, near: 0.1, nSet: 120, nSetNear: 400, nThird: 12, nDuo: 24, rounds: 2, strong: 30, links: 25, supp: 24 };
 const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch (e) { return null; } };
 
 function engine() {
@@ -253,6 +255,23 @@ async function settleCard(c) {
     cand: cands.length, tried: cands.length, n, others: res.slice(1).map(y => ({ t: y.x.t, s: y.x.s, d: +y.d.toFixed(3) })) };
 }
 let GIN = {};
+// DUO: is the best team really a trio, or the card + one partner + any good card? Keep one partner, put K random
+// strong cards in the third slot (same supporters), compare with a plain card in the card's slot (same thirds).
+async function duoCard(c) {
+  const b = BEST[c] && BEST[c][0]; if (!b) return null;
+  const F = POOL.fillers.slice(0, 2), R = rng((c * 40503 + 17) >>> 0), [pa, pb] = b.t, s = b.s;
+  const pool = POOL.strong.filter(x => x !== c && x !== pa && x !== pb && !F.includes(x)), th = [];
+  while (th.length < P.nThird) { const x = pool[Math.floor(R() * pool.length)]; if (!th.includes(x)) th.push(x); }
+  const out = {};
+  for (const p of [pa, pb]) {
+    const v = await evalTeams(th.map(x => ({ t: [c, p, x], s, n: P.nDuo })));
+    const f = await evalTeams(th.flatMap(x => F.map(y => ({ t: [y, p, x], s, n: P.nDuo }))));
+    const mv = v.reduce((a, x) => a + x, 0) / v.length, mf = f.reduce((a, x) => a + x, 0) / f.length;
+    out[p] = { v: +mv.toFixed(4), f: +mf.toFixed(4), d: +(lg(mv) - lg(mf)).toFixed(3) };
+  }
+  const key = out[pa].v >= out[pb].v ? pa : pb, other = key === pa ? pb : pa;
+  return { team: b.t, supp: s, key, other, kv: out[key].v, kf: out[key].f, kd: out[key].d, ov: out[other].v, od: out[other].d, thirds: th };
+}
 
 // ---------------------------------------------------------------- grades
 const LET = ["S", "A", "B", "C", "D"], SHARE = [0.036, 0.128, 0.36, 0.67];   // cumulative share above each line (old list, Dec 10)
@@ -275,6 +294,7 @@ const grade = (v, ln) => LET[ln.findIndex(x => v >= x) < 0 ? 4 : ln.findIndex(x 
   if (process.env.MERGE) {
     const parts = fs.readdirSync(__dirname).filter(f => /^rate2_part\d+\.json$/.test(f)), cards = {};
     for (const f of parts) Object.assign(cards, JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8")).cards);
+    if (DUO) { fs.writeFileSync(path.join(__dirname, "rate2_duo.json"), JSON.stringify({ generated: new Date().toISOString(), params: P, parts: parts.length, cards })); log(`rate2_duo.json: ${Object.keys(cards).length} cards`); process.exit(0); }
     return finish(cards, parts.length);
   }
   POOL = poolFile(); KNOWN = knownTeams(); SCAND = suppCandidates(); BEST = loadBest(); LINES = rd("tiers/rate2_lines.json"); startWorkers();
@@ -285,11 +305,14 @@ const grade = (v, ln) => LET[ln.findIndex(x => v >= x) < 0 ? 4 : ln.findIndex(x 
   log(`${ids.length} cards, ${NW} workers, SALT ${SALT}${Q ? ", QUICK" : ""}; pool ${POOL.strong.length}, fillers ${POOL.fillers}, known teams ${KNOWN.length}, supporter candidates ${SCAND.length}`);
   const cards = {};
   for (const c of ids) {
-    const a = Date.now(); cards[c] = SETTLE ? await settleCard(c) : await rateCard(c);
+    const a = Date.now();
+    if (DUO) { const d = await duoCard(c); if (d) { cards[c] = d; log(`${c} ${RAW[c].name.slice(0, 40)}: key ${d.key} ${(d.kv * 100).toFixed(0)}% (plain ${(d.kf * 100).toFixed(0)}%), other ${d.other} ${(d.ov * 100).toFixed(0)}%  ${((Date.now() - a) / 1000).toFixed(0)}s`); } continue; }
+    cards[c] = SETTLE ? await settleCard(c) : await rateCard(c);
     const x = cards[c];
     log(`${c} ${RAW[c].name.slice(0, 40)}: T ${x.T.toFixed(2)} (${(x.v * 100).toFixed(0)}% vs ${(x.f * 100).toFixed(0)}% with a filler${x.rider ? ", rider" : ""}, clears ${x.clears}, with ${x.team.join("+")} supp ${x.supp.join("+")}${x.link ? ", " + x.link : ""}, ${x.tried} tried) G ${x.G.toFixed(2)} (${(x.Gv * 100).toFixed(0)}%)  ${((Date.now() - a) / 1000).toFixed(0)}s`);
   }
   log(`${(BATTLES / 1e6).toFixed(1)}M battles`);
+  if (DUO && !sh) { fs.writeFileSync(path.join(__dirname, process.env.CARDS ? "rate2_duo_test.json" : "rate2_duo.json"), JSON.stringify({ generated: new Date().toISOString(), params: P, cards })); log("duo saved"); process.exit(0); }
   if (sh) { fs.writeFileSync(path.join(__dirname, `rate2_part${sh[0]}.json`), JSON.stringify({ cards })); log("part saved"); process.exit(0); }
   finish(cards, 1);
 })();
