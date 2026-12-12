@@ -60,7 +60,10 @@ if (!isMainThread) {
 { const os = require("os"); try { os.setPriority(0, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch (e) {} }
 const t0 = Date.now(), log = m => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(5)}s] ${m}`);
 const RAW = rd("cards.json").leaders;
-const UNAV = new Set((rd("unavailable.json") || []).concat([686]));
+// unavailable.json (hand-written Aug 2026) also lists 20 cards players can get: Season 1 story rewards, the Soundtrack
+// DLC skins and the Anti-Gambling Hat. Rated since Dec 12 (Paul asked why they had no tier). 635 Censored too: a normal S1 EXTREME story reward (UR) in v207, not broken.
+const RATE_ANYWAY = [506, 510, 635, 531, 541, 545, 561, 565, 570, 581, 594, 598, 599, 600, 601, 615, 616, 617, 645, 646, 647];
+const UNAV = new Set((rd("unavailable.json") || []).concat([686]).filter(id => !RATE_ANYWAY.includes(id)));
 const IDS = Object.keys(RAW).map(Number).filter(id => !UNAV.has(id));
 const ctx = engine();
 let NW = 0, workers = [];
