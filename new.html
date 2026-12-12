@@ -999,6 +999,8 @@ h3{font-size:17px;font-weight:800}
 .g_nav .seg a,.g_secs .chip{flex:none}
 }
 
+.cf_clr{border:0;background:none;padding:2px 4px;margin-left:8px;font:inherit;font-size:13px;color:var(--text3);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}.cf_clr:hover{color:var(--bad);text-decoration-color:currentColor}   /* cards: clear owned, away from Reset filters */
+
 </style>
 </head>
 <body>
@@ -4713,7 +4715,7 @@ function pageCards(args){
       <label>Stats at level<select class="select" id="cf_lvl">${[1,10,15,20].map(x=>`<option ${x===F.lvl?"selected":""}>${x}</option>`).join("")}</select></label>
       <label>Apex<select class="select" id="cf_apex"><option value="">Any</option><option value="only" ${F.apex==="only"?"selected":""}>Apex only</option><option value="no" ${F.apex==="no"?"selected":""}>Not Apex</option></select></label>
       ${unobBox}`}
-      <div class="row tight" style="grid-column:1/-1"><button class="btn sm ghost" id="cf_clearmine">Clear all my cards</button><button class="btn sm ghost" id="cf_reset">Reset filters</button></div>
+      <div class="row tight" style="grid-column:1/-1"><button class="btn sm ghost" id="cf_reset">Reset filters</button></div>
     </div>
     <div class="bulkbar" id="cf_bulk"></div>
     <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap"><span class="small faint" id="cf_count"></span><span class="small faint t2key" id="cf_t2key"></span></div>
@@ -4818,7 +4820,7 @@ function pageCards(args){
   function bulk(){
     const el=$("#cf_bulk");if(!el)return;
     const mine=cur.filter(c=>OWN.has(c.id)).length,n=cur.length;
-    el.innerHTML=`<div class="row tight" style="flex:1;min-width:0"><b>${OWN.size}</b>&nbsp;<span class="muted">owned${Object.keys(S.ownLv).length?", levels imported":""}</span></div>
+    el.innerHTML=`<div class="row tight" style="flex:1;min-width:0"><b>${OWN.size}</b>&nbsp;<span class="muted">owned${Object.keys(S.ownLv).length?", levels imported":""}</span>${OWN.size?`<button class="cf_clr" id="cf_clearmine" title="Unmark every card you own">Clear</button>`:""}</div>
       <div class="row tight">
         <button class="btn sm primary" data-act="importSave">${ic("download")}Import from game</button>
         ${n&&mine<n&&F.own!=="mine"?`<button class="btn sm ghost" id="cf_markall">${ic("check")}Mark all ${n} shown</button>`:""}
@@ -4830,6 +4832,7 @@ function pageCards(args){
       toast(`${cardsN(OWN.size-before.size)} marked as yours.`,()=>{OWN.clear();before.forEach(x=>OWN.add(x));save();refresh();});};
     const um=$("#cf_unmark");if(um)um.onclick=()=>{const before=new Set(OWN);cur.forEach(c=>OWN.delete(c.id));save();$("#owncount").textContent=OWN.size;refresh();
       toast(`${cardsN(before.size-OWN.size)} unmarked.`,()=>{OWN.clear();before.forEach(x=>OWN.add(x));save();refresh();});};
+    const cm=$("#cf_clearmine");if(cm)cm.onclick=clearMine;
     $("#cf_markmode").onclick=()=>{MARK_MODE=!MARK_MODE;bulk();toast(MARK_MODE?"Click cards to mark them as owned.":"Clicking a card opens it again.");};
   }
   CF_BULK=bulk;
@@ -4858,7 +4861,7 @@ function pageCards(args){
     b.classList.toggle("on",F.tier.includes(t));b.setAttribute("aria-pressed",F.tier.includes(t));refresh();};}
   $("#cf_view").onclick=e=>{const b=e.target.closest("[data-v]");if(!b||b.dataset.v===F.view)return;F.view=b.dataset.v;S.ui.cardsFilters=F;save();pageCards([]);};
   $("#cf_morebtn").onclick=()=>{F.more=!F.more;$("#cf_more").style.display=F.more?"":"none";$("#cf_filters").classList.toggle("cf_open",F.more);$("#cf_els")&&$("#cf_els").classList.toggle("cf_open",F.more);$("#cf_morebtn").classList.toggle("ghost",!F.more);S.ui.cardsFilters=F;save();};
-  $("#cf_clearmine").onclick=()=>{if(!OWN.size)return;if(!confirm(`Clear all ${cardsN(OWN.size)} marked as yours${Object.keys(S.ownLv).length?" and their imported levels":""}?`))return;const before=new Set(OWN),lv=S.ownLv;OWN.clear();S.ownLv={};save();$("#owncount").textContent=0;refresh();
+  function clearMine(){if(!OWN.size)return;if(!confirm(`Clear all ${cardsN(OWN.size)} marked as yours${Object.keys(S.ownLv).length?" and their imported levels":""}?`))return;const before=new Set(OWN),lv=S.ownLv;OWN.clear();S.ownLv={};save();$("#owncount").textContent=0;refresh();
     toast(`Cleared ${cardsN(before.size)}.`,()=>{before.forEach(x=>OWN.add(x));S.ownLv=lv;save();refresh();});};
   $("#cf_reset").onclick=()=>{S.ui.cardsFilters={more:true,view:F.view};save();pageCards([]);};
   grid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".ctile")){e.preventDefault();e.target.click();}});
