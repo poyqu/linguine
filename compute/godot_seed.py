@@ -92,12 +92,17 @@ def _retired_sources():
     is_unobtainable_skin then drops those skins from the CPU supporter pool (missed until Nov 29 2026: every chapter's
     supporters were off from Nov 4)"""
     import time
-    try:
-        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decompiled", "pumpkin_event.gd"), encoding="utf-8").read()
-        end = int(_re.search(r"const END_UNIX[^=]*=\s*(\d+)", src).group(1))
-    except (OSError, AttributeError):
-        return set()
-    return {"Halloween 2026"} if time.time() > end else set()
+    out = set()
+    # v212 (Dec 19 2026): the two Holiday Festival 2026 present sources retire the same way (holiday_event.gd END_UNIX)
+    for gd, srcs in (("pumpkin_event.gd", ("Halloween 2026",)),
+                     ("holiday_event.gd", ("Holiday Festival 2026", "Holiday Festival Finale 2026"))):
+        try:
+            src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decompiled", gd), encoding="utf-8").read()
+            end = int(_re.search(r"const END_UNIX[^=]*=\s*(\d+)", src).group(1))
+        except (OSError, AttributeError):
+            continue
+        if time.time() > end: out.update(srcs)
+    return out
 _RETIRED = _retired_sources()
 SUPP_EXCLUDE = set(SPOILER_SUBJECTS) | {sid for sid, cs in _SKINS if "Story" in cs or not [x for x in cs if x not in DLC_SOURCES and x not in _RETIRED]}
 def _chapter_opponents():
