@@ -50260,6 +50260,2233 @@
 },
 "stext_desc": "The defense of your Lowest-Defense Leader is increased by 2."
 },
+"997": {
+"id": 997,
+"name": "Linguine With A Lopsided Santa Hat",
+"hp": 150,
+"spd": 470,
+"def": 12,
+"atk": 29,
+"style": 5,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 3
+}
+},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "defense",
+"amount": 2
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, it gains 3 attack and loses 2 defense."
+}
+],
+"element": 0,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "highest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Highest-Attack Leader is increased by 1."
+},
+"998": {
+"id": 998,
+"name": "Linguine With A Lopsided Pink Santa Hat",
+"hp": 186,
+"spd": 468,
+"def": 12,
+"atk": 31,
+"style": 4,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 6
+}
+},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "attack",
+"amount": 2
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, this Linguine gains 6 health and loses 2 attack."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "highest_hp_ally"
+}
+},
+"stext_desc": "The health of your Highest-Health Leader is increased by 3."
+},
+"999": {
+"id": 999,
+"name": "Linguine With A Lopsided Purple Santa Hat",
+"hp": 158,
+"spd": 482,
+"def": 15,
+"atk": 28,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "chance_branch",
+"params": {
+"chance": 0.5,
+"then": {
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 5
+}
+},
+"else": {
+"effect": "lose_stat",
+"params": {
+"stat": "attack",
+"amount": 3
+}
+}
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 50% chance this Linguine gains 5 attack. If it doesn't, it loses 3 attack."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "highest_atk_enemy"
+}
+},
+"stext_desc": "The attack of the Highest-Attack Enemy Leader is decreased by 1."
+},
+"1000": {
+"id": 1000,
+"name": "Linguine With A Lopsided Blue Santa Hat",
+"hp": 150,
+"spd": 640,
+"def": 12,
+"atk": 27,
+"style": 2,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 3
+}
+},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "speed",
+"amount": 40
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, it gains 3 defense and loses 40 speed."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "fastest_ally"
+}
+},
+"stext_desc": "The speed of your fastest Leader is increased by 10."
+},
+"1001": {
+"id": 1001,
+"name": "Linguine With A Lopsided Light Blue Santa Hat",
+"hp": 165,
+"spd": 390,
+"def": 17,
+"atk": 25,
+"style": 8,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "slow",
+"target": "attacker"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked, there is a 25% chance the attacker is inflicted with [Slow]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "slowest_enemy"
+}
+},
+"stext_desc": "The speed of the Slowest Enemy Leader is decreased by 10."
+},
+"1002": {
+"id": 1002,
+"name": "Linguine With A Lopsided Green Santa Hat",
+"hp": 176,
+"spd": 450,
+"def": 12,
+"atk": 23,
+"style": 5,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 8,
+"target": "lowest_hp_ally"
+}
+},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "health",
+"amount": 3
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, your Lowest-Health Leader gains 8 health and this Linguine loses 3 health."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 3."
+},
+"1003": {
+"id": 1003,
+"name": "Linguine With A Lopsided Orange Santa Hat",
+"hp": 158,
+"spd": 475,
+"def": 13,
+"atk": 27,
+"style": 1,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "on_fire",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "on_fire",
+"target": "self"
+}
+}
+]
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.2
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, there is a 20% chance the target and this Linguine are both inflicted with [On Fire]."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "highest_hp_enemy"
+}
+},
+"stext_desc": "The health of the Highest-Health Enemy Leader is decreased by 3."
+},
+"1004": {
+"id": 1004,
+"name": "Linguine With A Lopsided Sunrise Santa Hat",
+"hp": 162,
+"spd": 485,
+"def": 14,
+"atk": 22,
+"style": 2,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 12
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the first turn, this Linguine gains 12 attack."
+},
+{
+"trigger": "turn_start",
+"effect": "lose_stat",
+"params": {
+"stat": "attack",
+"amount": 12
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 4
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the fourth turn, this Linguine loses 12 attack."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 25,
+"target": "fastest_ally"
+}
+},
+"stext_desc": "The speed of your fastest Leader is increased by 25."
+},
+"1005": {
+"id": 1005,
+"name": "Linguine With A Lopsided Grey Santa Hat",
+"hp": 163,
+"spd": 443,
+"def": 23,
+"atk": 23,
+"style": 7,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 2
+}
+},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "speed",
+"amount": 20
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked, it gains 2 defense and loses 20 speed."
+}
+],
+"element": 3,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "highest_def_ally"
+}
+},
+"stext_desc": "The defense of your Highest-Defense Leader is increased by 4."
+},
+"1006": {
+"id": 1006,
+"name": "Linguine With A Lopsided Sunset Santa Hat",
+"hp": 186,
+"spd": 460,
+"def": 19,
+"atk": 31,
+"style": 3,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "lose_stat",
+"params": {
+"stat": "attack",
+"amount": 8
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the first turn, this Linguine loses 8 attack."
+},
+{
+"trigger": "turn_start",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 22
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 4
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the fourth turn, this Linguine gains 22 attack."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 2,
+"target": "slowest_ally"
+}
+},
+"stext_desc": "The attack of your Slowest Leader is increased by 2."
+},
+"1007": {
+"id": 1007,
+"name": "Linguine With A Santa Hat",
+"hp": 155,
+"spd": 475,
+"def": 15,
+"atk": 25,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 6,
+"target": "lowest_atk_ally"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the first turn, your Lowest-Attack Leader gains 6 attack."
+}
+],
+"element": 0,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "lowest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Lowest-Attack Leader is increased by 1."
+},
+"1008": {
+"id": 1008,
+"name": "Linguine With A Pink Santa Hat",
+"hp": 162,
+"spd": 470,
+"def": 14,
+"atk": 24,
+"style": 5,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 12,
+"exclude_self": true
+},
+"condition": "self_hp_at_or_below",
+"cond_params": {
+"value": 70
+},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine's health is 70 or less, every ally leader gains 12 health."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 3."
+},
+"1009": {
+"id": 1009,
+"name": "Linguine With A Purple Santa Hat",
+"hp": 156,
+"spd": 485,
+"def": 15,
+"atk": 25,
+"style": 8,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "cursed",
+"target": "random_enemy"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 3
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the third turn, a random enemy leader is inflicted with [Cursed]."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "highest_atk_enemy"
+}
+},
+"stext_desc": "The attack of the Highest-Attack Enemy Leader is decreased by 1."
+},
+"1010": {
+"id": 1010,
+"name": "Linguine With A Blue Santa Hat",
+"hp": 154,
+"spd": 505,
+"def": 14,
+"atk": 24,
+"style": 2,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "speed",
+"amount": 40,
+"exclude_self": true
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the first turn, every ally leader gains 40 speed."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "slowest_ally"
+}
+},
+"stext_desc": "The speed of your Slowest Leader is increased by 10."
+},
+"1011": {
+"id": 1011,
+"name": "Linguine With A Light Blue Santa Hat",
+"hp": 160,
+"spd": 480,
+"def": 16,
+"atk": 27,
+"style": 3,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "frozen",
+"target": "fastest_enemy"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 2
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the second turn, the fastest enemy leader is inflicted with [Frozen]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "fastest_enemy"
+}
+},
+"stext_desc": "The speed of the fastest Enemy Leader is decreased by 10."
+},
+"1012": {
+"id": 1012,
+"name": "Linguine With A Lime Green Santa Hat",
+"hp": 157,
+"spd": 478,
+"def": 14,
+"atk": 25,
+"style": 6,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "poisoned",
+"target": "random_enemy"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 2
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the second turn, a random enemy leader is inflicted with [Poisoned]."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "lowest_hp_enemy"
+}
+},
+"stext_desc": "The health of the Lowest-Health Enemy Leader is decreased by 3."
+},
+"1013": {
+"id": 1013,
+"name": "Linguine With A Green Santa Hat",
+"hp": 168,
+"spd": 467,
+"def": 16,
+"atk": 26,
+"style": 4,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 6,
+"exclude_self": true
+},
+"condition": "turn_every",
+"cond_params": {
+"n": 3,
+"from": 3
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of every third turn, every ally leader gains 6 health."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 4,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 4."
+},
+"1014": {
+"id": 1014,
+"name": "Linguine With A Orange Santa Hat",
+"hp": 154,
+"spd": 480,
+"def": 14,
+"atk": 26,
+"style": 8,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "lucky",
+"target": "highest_atk_ally"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 25% chance your Highest-Attack Leader is inflicted with [Lucky]."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "highest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Highest-Attack Leader is increased by 1."
+},
+"1015": {
+"id": 1015,
+"name": "Linguine With A Grey Santa Hat",
+"hp": 162,
+"spd": 462,
+"def": 19,
+"atk": 27,
+"style": 7,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 8,
+"target": "lowest_def_ally"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the first turn, your Lowest-Defense Leader gains 8 defense."
+}
+],
+"element": 3,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "lowest_def_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Defense Leader is increased by 4."
+},
+"1016": {
+"id": 1016,
+"name": "Linguine With A Sunrise Santa Hat",
+"hp": 170,
+"spd": 490,
+"def": 16,
+"atk": 26,
+"style": 2,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "draw_supporter",
+"params": {
+"count": 2
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the first turn, draw 2 supporters."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 25,
+"target": "slowest_ally"
+}
+},
+"stext_desc": "The speed of your Slowest Leader is increased by 25."
+},
+"1017": {
+"id": 1017,
+"name": "Linguine With A Sunset Santa Hat",
+"hp": 176,
+"spd": 478,
+"def": 18,
+"atk": 32,
+"style": 3,
+"abilities": [
+{
+"trigger": "on_death",
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "attack",
+"amount": 5,
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is killed, every ally leader gains 5 attack."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 2,
+"target": "lowest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Lowest-Attack Leader is increased by 2."
+},
+"1018": {
+"id": 1018,
+"name": "Linguine With Red Holiday Lights",
+"hp": 154,
+"spd": 480,
+"def": 15,
+"atk": 25,
+"style": 5,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 5
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 25% chance this Linguine gains 5 attack."
+}
+],
+"element": 0,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The attack of your Lowest-Health Leader is increased by 1."
+},
+"1019": {
+"id": 1019,
+"name": "Linguine With Orange Holiday Lights",
+"hp": 152,
+"spd": 478,
+"def": 14,
+"atk": 25,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "on_fire",
+"target": "random_enemy"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.15
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 15% chance a random enemy leader is inflicted with [On Fire]."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "highest_hp_enemy"
+}
+},
+"stext_desc": "The health of the Highest-Health Enemy Leader is decreased by 3."
+},
+"1020": {
+"id": 1020,
+"name": "Linguine With Green Holiday Lights",
+"hp": 166,
+"spd": 472,
+"def": 16,
+"atk": 28,
+"style": 4,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 12,
+"target": "lowest_hp_ally"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 25% chance your Lowest-Health Leader gains 12 health."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 4,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 4."
+},
+"1021": {
+"id": 1021,
+"name": "Linguine With Teal Holiday Lights",
+"hp": 160,
+"spd": 488,
+"def": 16,
+"atk": 28,
+"style": 9,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "purified",
+"target": "self"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 25% chance this Linguine is inflicted with [Purified]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Health Leader is increased by 4."
+},
+"1022": {
+"id": 1022,
+"name": "Linguine With Cyan Holiday Lights",
+"hp": 154,
+"spd": 490,
+"def": 14,
+"atk": 24,
+"style": 2,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "ice_burn",
+"target": "random_enemy"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.15
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 15% chance a random enemy leader is inflicted with [Ice Burn]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "fastest_enemy"
+}
+},
+"stext_desc": "The speed of the fastest Enemy Leader is decreased by 10."
+},
+"1023": {
+"id": 1023,
+"name": "Linguine With Light Blue Holiday Lights",
+"hp": 156,
+"spd": 500,
+"def": 14,
+"atk": 25,
+"style": 2,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat",
+"params": {
+"stat": "speed",
+"amount": 80
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 25% chance this Linguine gains 80 speed."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "fastest_ally"
+}
+},
+"stext_desc": "The speed of your fastest Leader is increased by 10."
+},
+"1024": {
+"id": 1024,
+"name": "Linguine With Blue Holiday Lights",
+"hp": 160,
+"spd": 484,
+"def": 16,
+"atk": 28,
+"style": 3,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "slow",
+"target": "random_enemy"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 25% chance a random enemy leader is inflicted with [Slow]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "slowest_enemy"
+}
+},
+"stext_desc": "The speed of the Slowest Enemy Leader is decreased by 10."
+},
+"1025": {
+"id": 1025,
+"name": "Linguine With Dark Blue Holiday Lights",
+"hp": 155,
+"spd": 476,
+"def": 15,
+"atk": 24,
+"style": 8,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "dizzy",
+"target": "random_enemy"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.15
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 15% chance a random enemy leader is inflicted with [Dizzy]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "highest_def_enemy"
+}
+},
+"stext_desc": "The defense of the Highest-Defense Enemy Leader is decreased by 4."
+},
+"1026": {
+"id": 1026,
+"name": "Linguine With Purple Holiday Lights",
+"hp": 156,
+"spd": 484,
+"def": 14,
+"atk": 25,
+"style": 8,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "confused",
+"target": "random_enemy"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.25
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 25% chance a random enemy leader is inflicted with [Confused]."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "highest_atk_enemy"
+}
+},
+"stext_desc": "The attack of the Highest-Attack Enemy Leader is decreased by 1."
+},
+"1027": {
+"id": 1027,
+"name": "Linguine With Pink Holiday Lights",
+"hp": 160,
+"spd": 472,
+"def": 14,
+"atk": 24,
+"style": 5,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "blessed",
+"target": "random_ally"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.2
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 20% chance one of your leaders is inflicted with [Blessed]."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 4,
+"target": "highest_hp_ally"
+}
+},
+"stext_desc": "The health of your Highest-Health Leader is increased by 4."
+},
+"1028": {
+"id": 1028,
+"name": "Linguine With Holiday Lights",
+"hp": 168,
+"spd": 490,
+"def": 16,
+"atk": 26,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "random_choice",
+"params": {
+"choices": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 3
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 3
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 8
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "speed",
+"amount": 40
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, this Linguine randomly gains 3 attack, 3 defense, 8 health or 40 speed."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 5,
+"target": "lowest_def_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Defense Leader is increased by 5."
+},
+"1029": {
+"id": 1029,
+"name": "Linguine With Midnight Holiday Lights",
+"hp": 166,
+"spd": 485,
+"def": 16,
+"atk": 26,
+"style": 3,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status_all_enemies",
+"params": {
+"status_id": "dizzy"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 4
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the fourth turn, every enemy leader is inflicted with [Dizzy]."
+}
+],
+"element": 3,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 25,
+"target": "fastest_enemy"
+}
+},
+"stext_desc": "The speed of the fastest Enemy Leader is decreased by 25."
+},
+"1030": {
+"id": 1030,
+"name": "Linguine (Max)",
+"hp": 148,
+"spd": 470,
+"def": 14,
+"atk": 25,
+"style": 1,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "confused",
+"target": "self"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.1
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, there is a 10% chance this Linguine is inflicted with [Confused]."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "slowest_overall"
+}
+},
+"stext_desc": "The speed of the Slowest Leader is increased by 10."
+},
+"1031": {
+"id": 1031,
+"name": "Linguine With A Wreath",
+"hp": 168,
+"spd": 460,
+"def": 18,
+"atk": 22,
+"style": 7,
+"abilities": [
+{
+"trigger": "on_survive",
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 4
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked and survives, it gains 4 health."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "lowest_def_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Defense Leader is increased by 4."
+},
+"1032": {
+"id": 1032,
+"name": "Linguine With A Festive Wreath",
+"hp": 178,
+"spd": 465,
+"def": 19,
+"atk": 26,
+"style": 7,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_allies_with_tag",
+"params": {
+"stat": "health",
+"amount": 5,
+"tags": [
+"santa hat"
+],
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, all ally leaders with <Santa Hat> in their name gain 5 health."
+},
+{
+"trigger": "on_survive",
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 4
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked and survives, it gains 4 health."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 5,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 5."
+},
+"1033": {
+"id": 1033,
+"name": "Linguine With Red Present Wrapping",
+"hp": 154,
+"spd": 478,
+"def": 15,
+"atk": 24,
+"style": 5,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 8
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, it gains 8 attack."
+}
+],
+"element": 0,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "lowest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Lowest-Attack Leader is increased by 1."
+},
+"1034": {
+"id": 1034,
+"name": "Linguine With Orange Present Wrapping",
+"hp": 155,
+"spd": 475,
+"def": 14,
+"atk": 25,
+"style": 1,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "on_fire",
+"target": "attacker"
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, the attacker is inflicted with [On Fire]."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "lowest_hp_enemy"
+}
+},
+"stext_desc": "The health of the Lowest-Health Enemy Leader is decreased by 3."
+},
+"1035": {
+"id": 1035,
+"name": "Linguine With Gold Present Wrapping",
+"hp": 156,
+"spd": 480,
+"def": 15,
+"atk": 25,
+"style": 8,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "draw_supporter",
+"params": {
+"count": 2
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, draw 2 supporters."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "highest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Highest-Attack Leader is increased by 1."
+},
+"1036": {
+"id": 1036,
+"name": "Linguine With Lime Green Present Wrapping",
+"hp": 157,
+"spd": 476,
+"def": 14,
+"atk": 25,
+"style": 6,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "poisoned",
+"target": "attacker"
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, the attacker is inflicted with [Poisoned]."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 3,
+"target": "highest_hp_enemy"
+}
+},
+"stext_desc": "The health of the Highest-Health Enemy Leader is decreased by 3."
+},
+"1037": {
+"id": 1037,
+"name": "Linguine With Green Present Wrapping",
+"hp": 161,
+"spd": 470,
+"def": 16,
+"atk": 28,
+"style": 4,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 25
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, it gains 25 health."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 4,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 4."
+},
+"1038": {
+"id": 1038,
+"name": "Linguine With Cyan Present Wrapping",
+"hp": 154,
+"spd": 488,
+"def": 14,
+"atk": 25,
+"style": 2,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "ice_burn",
+"target": "attacker"
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, the attacker is inflicted with [Ice Burn]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "fastest_enemy"
+}
+},
+"stext_desc": "The speed of the fastest Enemy Leader is decreased by 10."
+},
+"1039": {
+"id": 1039,
+"name": "Linguine With Light Blue Present Wrapping",
+"hp": 156,
+"spd": 480,
+"def": 15,
+"atk": 25,
+"style": 2,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "gain_stat",
+"params": {
+"stat": "speed",
+"amount": 150
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, it gains 150 speed."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "slowest_ally"
+}
+},
+"stext_desc": "The speed of your Slowest Leader is increased by 10."
+},
+"1040": {
+"id": 1040,
+"name": "Linguine With Blue Present Wrapping",
+"hp": 160,
+"spd": 476,
+"def": 16,
+"atk": 28,
+"style": 3,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "frozen",
+"target": "attacker"
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, the attacker is inflicted with [Frozen]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 10,
+"target": "slowest_enemy"
+}
+},
+"stext_desc": "The speed of the Slowest Enemy Leader is decreased by 10."
+},
+"1041": {
+"id": 1041,
+"name": "Linguine With Dark Blue Present Wrapping",
+"hp": 156,
+"spd": 470,
+"def": 16,
+"atk": 24,
+"style": 8,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "weak",
+"target": "attacker"
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, the attacker is inflicted with [Weak]."
+}
+],
+"element": 2,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "highest_def_enemy"
+}
+},
+"stext_desc": "The defense of the Highest-Defense Enemy Leader is decreased by 4."
+},
+"1042": {
+"id": 1042,
+"name": "Linguine With Purple Present Wrapping",
+"hp": 156,
+"spd": 482,
+"def": 15,
+"atk": 25,
+"style": 8,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "cursed",
+"target": "attacker"
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, the attacker is inflicted with [Cursed]."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "attack",
+"amount": 1,
+"target": "highest_atk_enemy"
+}
+},
+"stext_desc": "The attack of the Highest-Attack Enemy Leader is decreased by 1."
+},
+"1043": {
+"id": 1043,
+"name": "Linguine With Pink Present Wrapping",
+"hp": 162,
+"spd": 470,
+"def": 14,
+"atk": 24,
+"style": 5,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 10,
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, every ally leader gains 10 health."
+}
+],
+"element": 1,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 4,
+"target": "highest_hp_ally"
+}
+},
+"stext_desc": "The health of your Highest-Health Leader is increased by 4."
+},
+"1044": {
+"id": 1044,
+"name": "Linguine With Christmas Present Wrapping",
+"hp": 172,
+"spd": 480,
+"def": 17,
+"atk": 27,
+"style": 1,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "draw_supporter",
+"params": {
+"count": 1
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 6
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 6
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is attacked, draw 1 supporter and this Linguine gains 6 attack and 6 defense."
+}
+],
+"element": 0,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 2,
+"target": "lowest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Lowest-Attack Leader is increased by 2."
+},
+"1045": {
+"id": 1045,
+"name": "Linguine (Gingerbread Cat)",
+"hp": 172,
+"spd": 460,
+"def": 20,
+"atk": 26,
+"style": 1,
+"abilities": [
+{
+"trigger": "on_survive",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "lose_stat",
+"params": {
+"stat": "defense",
+"amount": 3
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 3
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked and survives, it loses 3 defense and gains 3 attack."
+},
+{
+"trigger": "on_death",
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 15,
+"target": "killer"
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is killed, the leader that killed it gains 15 health."
+}
+],
+"element": 5,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 5,
+"target": "lowest_hp_overall"
+}
+},
+"stext_desc": "The health of the Lowest-Health Leader is increased by 5."
+},
+"1046": {
+"id": 1046,
+"name": "Linguine (Cranberry Linguine Cola)",
+"hp": 224,
+"spd": 392,
+"def": 14,
+"atk": 23,
+"style": 7,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "draw_supporter",
+"params": {
+"count": 1
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, draw 1 supporter."
+},
+{
+"trigger": "on_survive",
+"effect": "gain_stat_allies_with_tag",
+"params": {
+"stat": "attack",
+"amount": 2,
+"tags": [
+"cola"
+],
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked and survives, all ally leaders with <Cola> in their name gain 2 attack."
+}
+],
+"element": 0,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 5,
+"target": "lowest_hp_ally"
+}
+},
+"stext_desc": "The health of your Lowest-Health Leader is increased by 5."
+},
+"1047": {
+"id": 1047,
+"name": "Linguine With A Christmas Tree Crown",
+"hp": 182,
+"spd": 480,
+"def": 20,
+"atk": 31,
+"style": 4,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_allies_with_tag",
+"params": {
+"stat": "defense",
+"amount": 3,
+"tags": [
+"present wrapping"
+],
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, all ally leaders with <Present Wrapping> in their name gain 3 defense."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 5,
+"target": "lowest_def_ally"
+}
+},
+"stext_desc": "The defense of your Lowest-Defense Leader is increased by 5."
+},
+"1048": {
+"id": 1048,
+"name": "Linguine With A Decorated Christmas Tree Crown",
+"hp": 172,
+"spd": 480,
+"def": 17,
+"atk": 28,
+"style": 6,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "gain_stat_allies_with_tag",
+"params": {
+"stat": "attack",
+"amount": 3,
+"tags": [
+"holiday lights"
+],
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, all ally leaders with <Holiday Lights> in their name gain 3 attack."
+}
+],
+"element": 4,
+"apex": false,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "attack",
+"amount": 2,
+"target": "highest_atk_ally"
+}
+},
+"stext_desc": "The attack of your Highest-Attack Leader is increased by 2."
+},
+"1049": {
+"id": 1049,
+"name": "Linguine (Snowman)",
+"hp": 195,
+"spd": 410,
+"def": 20,
+"atk": 31,
+"style": 3,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "inflict_status",
+"params": {
+"status_id": "frozen",
+"target": "target"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.3
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, there is a 30% chance the target is inflicted with [Frozen]."
+},
+{
+"trigger": "turn_start",
+"effect": "lose_stat",
+"params": {
+"stat": "health",
+"amount": 20
+},
+"condition": "self_has_status",
+"cond_params": {
+"status_id": "on_fire"
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, if this Linguine is [On Fire], it loses 20 health."
+}
+],
+"element": 3,
+"apex": true,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 25,
+"target": "fastest_enemy"
+}
+},
+"stext_desc": "The speed of the fastest Enemy Leader is decreased by 25."
+},
+"1050": {
+"id": 1050,
+"name": "Linguine (Egg) (Santa Hat)",
+"hp": 170,
+"spd": 360,
+"def": 12,
+"atk": 16,
+"style": 5,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 6
+}
+},
+{
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 10,
+"exclude_self": true
+}
+}
+]
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 3
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the third turn, this Linguine gains 6 attack and every ally leader gains 10 health."
+}
+],
+"element": 5,
+"apex": true,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "health",
+"amount": 6,
+"target": "highest_hp_ally"
+}
+},
+"stext_desc": "The health of your Highest-Health Leader is increased by 6."
+},
 "989": {
 "id": 989,
 "name": "Linguine (150k+ Players Celebration)",
