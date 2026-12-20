@@ -1073,17 +1073,78 @@ h3{font-size:17px;font-weight:800}
 .wcane.edge{bottom:-17px}
 .wcane.top{top:-17px}
 .brand{position:relative}
-.brand .pxhat{display:none;position:absolute;left:11px;top:-8px;image-rendering:pixelated;pointer-events:none}
+.brand .pxhat{display:none;position:absolute;left:10px;top:-8px;image-rendering:pixelated;pointer-events:none}
 :root[data-theme="winter"] .brand .pxhat{display:block}
 #winterbtn{position:relative}
 .wc_badge{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:1px 4px;border-radius:5px;background:#d8343d;color:#fff;font:800 10px/1.2 var(--font);white-space:nowrap;pointer-events:none}
 .wc_badge.done{background:#2f8a4e}
 
+/* ---------- community builds: two cards per row, weak teams as one-line rows (Dec 2026) ---------- */
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bcard{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:10px}
+.bc_tags{display:flex;gap:6px;flex-wrap:wrap}
+.bc_top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bc_top .members{flex:1 1 auto;min-width:0}
+.bc_sc{margin-left:auto}
+.bc_foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:auto}
+.bc_foot .acts{margin-left:auto}
+.bweak_h{margin:22px 0 8px}
+.bweak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.bweak .bopened{grid-column:1/-1}
+.bmini{display:flex;align-items:center;gap:10px;width:100%;padding:7px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r2);color:var(--text);text-align:left;cursor:pointer;font:inherit}
+.bmini:hover{border-color:var(--line2);background:var(--surface)}
+.bm_rank{color:var(--text3);font-weight:800;min-width:30px}
+.bm_av{display:flex;gap:3px;flex:none}
+.bm_nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.bm_sc{font-weight:800;white-space:nowrap}
+@media(max-width:1000px){.bgrid,.bweak{grid-template-columns:1fr}}
+@media(min-width:600px){
+  .bc_top{flex-wrap:nowrap;align-items:flex-start}
+  .bc_top .members{flex:1 1 0;min-width:0}
+  .bc_sc{flex:none;max-width:210px;text-align:right}
+  .bc_sc .wm_top{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .bc_sc .wm_pct{line-height:1}
+}
+
+/* ---------- story tiles: the chapter's main enemy, faded in from the right (Dec 2026) ---------- */
+.chtile{position:relative;overflow:hidden;isolation:isolate}
+.chtile .chart{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.chtile .chart img{position:absolute;right:-6px;bottom:-10px;height:112%;width:auto;max-width:62%;object-fit:contain;object-position:right bottom;opacity:.34;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%);transition:opacity .15s}
+.chtile:hover .chart img{opacity:.5}
+:root[data-theme="light"] .chtile .chart img{opacity:.22}
+
+/* ---------- gambling guides: Higher or Lower picker, Mines switcher (Dec 2026) ---------- */
+.hl_pick{margin:12px 0 14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface2)}
+.hl_lab{display:block;font-weight:800;margin-bottom:6px}
+.hl_lab b{font-family:var(--px);font-size:24px;font-weight:400;margin-left:6px;color:var(--acc)}
+.hl_pick input[type=range]{width:100%;accent-color:var(--acc)}
+.hl_out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hl_out .v{font-size:22px}
+.mn_seg{display:flex;flex-wrap:wrap;margin:6px 0 10px}
+
+/* ---------- crates: one-hue rarity split bar (Dec 2026) ---------- */
+.crbar{display:flex;gap:2px;height:10px;min-width:160px;border-radius:3px;overflow:hidden}
+.crbar i,.crleg i{display:block;background:var(--acc)}
+.crbar i:first-child{border-radius:3px 0 0 3px}.crbar i:last-child{border-radius:0 3px 3px 0}
+.q0{opacity:.16}.q1{opacity:.32}.q2{opacity:.5}.q3{opacity:.72}.q4{opacity:1}
+.crleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px}
+.crleg span{display:inline-flex;align-items:center;gap:6px}
+.crleg i{width:14px;height:10px;border-radius:2px}
+.crcomp td.crnm{white-space:nowrap}
+.crcomp td{vertical-align:middle}
+/* story tiles: only EXTREME (NORMAL shows only when it isn't 100%, Paul Dec 20); keep the label from being squeezed */
+.chtile .foot.chbest .chpair{white-space:nowrap}
+:root[data-theme="winter"] .btn.primary{background:#ec5a63;border-color:#5c1a20;box-shadow:inset 0 2px 0 #ffd5d740,0 3px 0 #0008}
+:root[data-theme="winter"] .btn.primary:hover{background:#f26a72;border-color:#5c1a20}
+/* EXTREME is red (--bad) against the orange accent in light/dark; in winter the accent is already red, so the two near-reds clashed */
+:root[data-theme="winter"] .seg button.on.hard{background:var(--acc)}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar_in">
-  <a class="brand" href="#/"><img class="pxlogo" src="logo/brand_cat.png" width="42" height="34" alt=""><img class="pxhat" src="logo/xmas_hat.png" width="20" height="18" alt=""><img class="btxt pxword" src="logo/brand_text.png" width="190" height="32" alt="Linguine Sandbox"></a><button type="button" class="verbadge" id="verbadge" data-act="verInfo" hidden></button>
+  <a class="brand" href="#/"><img class="pxlogo" src="logo/brand_cat.png" width="42" height="34" alt=""><img class="pxhat" src="logo/xmas_hat.png" width="22" height="18" alt=""><img class="btxt pxword" src="logo/brand_text.png" width="190" height="32" alt="Linguine Sandbox"></a><button type="button" class="verbadge" id="verbadge" data-act="verInfo" hidden></button>
   <nav class="nav" id="nav"></nav>
   <div class="top_right">
     <a class="teampill" id="teampill" href="#/team" title="Your team"></a>
@@ -2486,7 +2547,14 @@ const DATA={"public":true,"recommended":{"story":{"F1":{"team":[203,777,826],"su
 const CARDS={},ALLC={},BOSS={};
 for(const k in DATA.cards){CARDS[+k]=DATA.cards[k];ALLC[+k]=DATA.cards[k];}
 for(const k in DATA.bosses){BOSS[+k]=DATA.bosses[k];if(!ALLC[+k])ALLC[+k]=DATA.bosses[k];}
-const enemyBase=id=>BOSS[id]||CARDS[id]||ALLC[id];   // what a story chapter actually fields
+const enemyBase=id=>BOSS[id]||CARDS[id]||ALLC[id];
+function chArt(ch){   // the chapter's main enemy as a faded figure on its tile
+  if(!SKIN||!SPR)return"";const foes=(ch.hard&&ch.hard.length?ch.hard:ch.normal)||[];
+  // boss named like the chapter (S2E21/22: "...Eye Scarf (Faded Scar...)"), exact name, any boss, name starting with the title, else the highest level
+  const nm=i=>{const b=enemyBase(i);return b?b.name:"";},t=ch.title.toLowerCase();
+  const m=foes.find(([i])=>BOSS[i]&&nm(i).toLowerCase().startsWith(t))||foes.find(([i])=>nm(i)===ch.title)||foes.find(([i])=>BOSS[i])||foes.find(([i])=>nm(i).toLowerCase().startsWith(t))||[...foes].sort((a,b)=>(b[1]||0)-(a[1]||0))[0],id=m&&m[0];
+  return id!=null&&SPR.has(+id)?`<span class="chart" aria-hidden="true">${sprImg(id,true)}</span>`:"";
+}   // what a story chapter actually fields
 const ELN=DATA.elements;
 const RAR={C:"Common",UC:"Uncommon",R:"Rare",UR:"Ultra Rare",L:"Legendary"};
 const RAR_ORDER=["C","UC","R","UR","L"];
@@ -2503,8 +2571,8 @@ const SRC={
   music:["Paid DLC","bad","Part of the paid Steam Music DLC."],
   default:["Starter","good","The free starting cat."],
   gamble:["Casino milestone","info","Given once you have lost 1,000 SL$ in total at the casino."],
-  egg:["Credits secret","info","A hidden egg in the credits, there after you beat Season 2 Chapter 21."],
-  friends:["Steam friends","info","Silver Friend Crown once 1 of your Steam friends plays the game, Gold once 5 do."],
+  egg:["Credits secret","info","A hidden egg in the credits, found after you beat Season 2 Chapter 21."],
+  friends:["Steam friends","info","Silver Friend Crown once one of your Steam friends plays the game, Gold once 5 do."],
   event:["Event crate","mid","From the Halloween 2026 Crate, bought with Pumpkins in the event shop (October 22 to November 3, 2026)."],
   celeb:["150k celebration gift","mid","Given to everyone who opens the game during the 150,000 players celebration (November 29, 6 PM PST to December 8, 6 PM PST)."],
   celebegg:["150k celebration quests","acc","Finish all five quests of the 150,000 players celebration (November 29, 6 PM PST to December 8, 6 PM PST)."],
@@ -3642,10 +3710,11 @@ function pageStory(args){
     const wcls=w=>pct(w)==="100%"?"":w>=.75?"w_mid":"w_"+winInfo(w).cls;
     const line=(lab,t)=>`<div class="foot"><span class="faint">${lab}</span><span class="row tight" style="gap:6px">${lvT(t)}${pct(t.wr)==="100%"?`<span class="small faint" style="font-weight:800">100%</span>`:pill(t.wr)}</span></div>`;
     return`<a class="chtile${odd(bh)?" chodd":""}" href="${chHref(ch.id)}">
+      ${chArt(ch)}
       <div class="row between"><span class="num">${chName(ch)}</span>${r!=null&&r<.95?difficultyTag(r):""}</div>
       <div class="ttl">${esc(ch.title)}</div>
       <div class="foes">${(ch.hard.length?ch.hard:ch.normal).map(([id])=>av(id,"sm",true)).join("")}</div>
-      ${bh||bn?`<div class="foot chbest" title="Best recommended team's win rate">${bh?`<span class="chpair"><span class="faint chlab">EXTREME</span><span class="chv ${bh.wr!=null?wcls(bh.wr):""}">${bh.wr!=null?pct(bh.wr):"?"}</span>${lvT(bh)}</span>`:""}${bn?`<span class="chpair"><span class="faint chlab">Normal</span><span class="chv sm ${bn.wr!=null?wcls(bn.wr):""}">${bn.wr!=null?pct(bn.wr):"?"}</span>${lvT(bn)}</span>`:""}</div>`:`<div class="foot"><span class="faint">No recommendation yet</span></div>`}
+      ${bh||bn?`<div class="foot chbest" title="Best recommended team's win rate">${bh?`<span class="chpair"><span class="faint chlab">EXTREME</span><span class="chv ${bh.wr!=null?wcls(bh.wr):""}">${bh.wr!=null?pct(bh.wr):"?"}</span>${lvT(bh)}</span>`:""}${bn&&(!bh||bn.wr==null||pct(bn.wr)!=="100%")?`<span class="chpair"><span class="faint chlab">Normal</span><span class="chv sm ${bn.wr!=null?wcls(bn.wr):""}">${bn.wr!=null?pct(bn.wr):"?"}</span>${lvT(bn)}</span>`:""}</div>`:`<div class="foot"><span class="faint">No recommendation yet</span></div>`}
       ${(()=>{const m=myTeamFor(ch.id,"hard");return m?`<div class="foot" style="margin-top:0"><span class="tag ${m.ok===false?"mid":"good"}" title="Based on the recommended teams for this chapter and the cards${Object.keys(S.ownLv||{}).length?" and levels":""} you marked">${m.ok===false?"Your recommended team needs higher levels":m.ok?"Ready with your cards":"You own a winning team"}</span></div>`:"";})()}
       ${mine!=null?`<div class="foot" style="margin-top:0"><span class="faint">Your team on EXTREME</span>${pill(mine)}</div>`:""}
     </a>`;}).join("")}</div>
@@ -3736,7 +3805,7 @@ function suppBox(supp,wr,wrNs){
   const missTag=id=>{const alt=sameSupp(id).find(x=>OWN.has(x)),nm=esc(shortName(CARDS[id]||ALLC[id]));
     return alt?`<span class="tag good" title="${esc(shortName(CARDS[alt]))} has exactly the same supporter ability">Instead of ${nm}: your ${esc(shortName(CARDS[alt]))}</span>`
       :`<span class="tag bad">You don't own ${nm}${sameSupp(id).length?` (${sameSupp(id).length} other card${sameSupp(id).length===1?" does":"s do"} the same)`:""}</span>`;};
-  return`<div class="suppbox"><b>${supp.length>1?`Supporters (use all ${supp.length})`:"Supporter"}:</b> ${supp.map(id=>cchip(id,{own:true})).join("")}
+  return`<div class="suppbox"><b>${supp.length>2?`Supporters (use all ${supp.length})`:supp.length===2?"Supporters (use both)":"Supporter"}:</b> ${supp.map(id=>cchip(id,{own:true})).join("")}
     ${miss.map(missTag).join(" ")}
     ${drop?`<span class="small" title="Same team with no supporters in the deck">Without ${supp.length>1?"them":"it"}: <b class="w_${winInfo(wrNs).cls}">${pct(wrNs)}</b></span>`:""}</div>`;
 }
@@ -3858,7 +3927,7 @@ const FIND_ADV=[
   ["tries","Screening battles per card",10,1,"How often each card is tried in random teams to decide if it makes the full search. More is steadier."],
   ["quickN","Quick pass battles per team",8,1,"Every team in the full search gets this many battles. More means fewer good teams are missed by bad luck."],
   ["checkTeams","Teams double-checked",50,1,"The best teams from the quick pass are checked again with many more battles."],
-  ["checkN","Battles per double-check",250,10,"The final win rates come from these battles. 250 is accurate to about plus or minus 3%, 1000 to about plus or minus 1.5%."],
+  ["checkN","Battles per double-check",250,10,"The final win rates come from these battles. 250 is accurate to about plus or minus 3%, 1,000 to about plus or minus 1.5%."],
   ["polish","Final polish rounds",1,0,"Takes the best teams and tries every allowed card in each of their 3 slots, so every card gets a chance, not just the ones in the full search. Each round starts from the new best teams."],
   ["polishTeams","Teams to polish",10,1,"How many of the best teams the final polish works on."],
   ["wild","Random extra cards",0,0,"Adds this many random cards that did NOT make the cut to the full search. Screening tries cards with random partners, so a card that only works with one special partner can be cut; random extras give such combos a chance. Different every search."]];
@@ -4321,9 +4390,10 @@ function renderResult(r,mode,label,stamp,pd,ed){
   const deadSupp=S.team.supp.length&&!S.team.leaders.some(id=>id!=null&&drawsSupporters(id));
   const tdeck=pd||playerDeck(S.team),tsupp=tdeck.slice(3).filter(Boolean);
   const tnames=tdeck.slice(0,3).filter(Boolean).map(c=>esc(shortName(c))+(c.level?` <span>Lv ${c.level}</span>`:"")).join(" + ");
+  const capLv=tdeck.slice(0,3).filter(Boolean).reduce((m,c)=>c.level&&((S.team.levels||{})[c.id]||0)>c.level?Math.max(m,c.level):m,0);   // story S1 caps cards at 15 (story_hub SEASON_LEVEL_CAPS)
   el.innerHTML=`<div class="card result fadein"${resCol?` style="--rescol:var(${resCol})"`:""}>
     ${stale?`<div class="callout warn">You changed the team or opponent while this was running. These numbers are for the previous setup. Press Run again.</div>`:""}
-    <div class="res_for">${tnames} <span>vs</span> ${esc(label||oppLabel())}${tsupp.length?`<br><span>Supporters</span> ${esc(tsupp.map(c=>shortName(c)).join(", "))}`:""}</div>
+    <div class="res_for">${tnames} <span>vs</span> ${esc(label||oppLabel())}${capLv?` <span>· this story season caps cards at Lv ${capLv}</span>`:""}${tsupp.length?`<br><span>Supporters</span> ${esc(tsupp.map(c=>shortName(c)).join(", "))}`:""}</div>
     <div class="row" style="gap:22px;align-items:center">
       <div class="res_num"><span class="bigpct w_${w.cls}">${pct(r.w/r.n)}</span><span class="res_pm">${ci>=.005?`give or take ${pct(ci)}`:`over ${r.n} battles`}</span></div>
       <div style="flex:1;min-width:220px"><div class="verdict w_${w.cls}">${w.word}</div>
@@ -4691,8 +4761,9 @@ ACT.shareMine=()=>{
   const sg=el.querySelector("#sh_go");if(sg)sg.onclick=()=>navigator.share({title:"My Linguine cards",url}).catch(()=>{});
 };
 function pageMyCards(args){   // #/mycards/<code>: preview a shared list, then go to Cards
-  const res=decodeMine(args[0]||"");
   pageCards([]);
+  if(!args[0]){history.replaceState(null,"","#/cards");return;}   // bare #/mycards (old links, search): just the Cards page, no empty "shared list" error
+  const res=decodeMine(args[0]);
   const el=openLayer(`<div class="modal" role="dialog" aria-modal="true" aria-label="Load shared cards"><div class="mhead"><h3>Load a shared card list</h3><button class="xbtn" data-act="closeLayer" aria-label="Close">${ic("x")}</button></div><div class="mbody" id="mc_prev"></div></div>`,"modal");
   importPreview(el.querySelector("#mc_prev"),res,"this link");
   history.replaceState(null,"","#/cards");
@@ -5034,6 +5105,8 @@ function pageBuilds(){
 }
 ACT.bview=el=>{S.ui.buildsView=el.dataset.v;save();pageBuilds();};
 ACT.bsort=el=>{S.ui.buildsSort=el.dataset.k;save();$$("#b_sort button").forEach(b=>b.classList.toggle("on",b===el));renderBuildList("story");};
+let BL_FULL=null;
+ACT.bopen=el=>{if(!BL_FULL)return;const d=document.createElement("div");d.innerHTML=BL_FULL(+el.dataset.i);const c=d.firstElementChild;c.classList.add("bopened");el.replaceWith(c);};
 function renderBuildList(view){
   const el=$("#bl");if(!el)return;
   const pvp=view==="pvp";
@@ -5042,19 +5115,29 @@ function renderBuildList(view){
   const clOf=b=>{const c=b.cl;if(!c)return null;return sk==="s1"?[c[0],c[1]]:sk==="s2"?[c[2],c[3]]:[c[0]+c[2],c[1]+c[3]];};
   rows.sort((a,b)=>pvp?((b.pvp||0)-(a.pvp||0)):(((clOf(b)||[-1])[0]-(clOf(a)||[-1])[0])||(key(b)-key(a))));
   if(!rows.length){el.innerHTML=emptyState("people",`No ${pvp?"PvP":"story"} builds yet`,"Be the first to submit one below.");return;}
-  el.innerHTML=rows.map((b,i)=>{
-    const sc=pvp?b.pvp:(b.eff_s1==null?null:sk==="s1"?b.eff_s1:sk==="s2"?b.eff_s2:b.eff);
-    return`<div class="teamrow ${i===0?"best":""}">
-      <span class="tag ${i<3?"acc":""}" style="font-size:13px;min-width:34px;justify-content:center">#${i+1}</span>
+  const scOf=b=>pvp?b.pvp:(b.eff_s1==null?null:sk==="s1"?b.eff_s1:sk==="s2"?b.eff_s2:b.eff);
+  const rank=b=>pvp?(b.pvp||0):clOf(b)?clOf(b)[0]:-1,top=rank(rows[0]);
+  const full=(b,i)=>{const sc=scOf(b),tags=teamEaseTags(b.leaders.concat(b.supp||[]));
+    return`<div class="teamrow bcard ${i===0?"best":""}">
+      ${tags?`<div class="bc_tags">${tags}</div>`:""}
+      <div class="bc_top"><span class="tag ${i<3?"acc":""}" style="font-size:13px;min-width:34px;justify-content:center">#${i+1}</span>
       <div class="members">${b.leaders.map(id=>cchip(id,{own:true})).join("")}</div>
-      <div style="min-width:160px">${sc==null?'<span class="faint small">Not rated yet</span>':pvp
+      <div class="bc_sc">${sc==null?'<span class="faint small">Not rated yet</span>':pvp
         ?`<div class="wm_top"><span class="wm_pct w_${winInfo(sc).cls}">${pct(sc)}</span><span class="small faint">of league games won</span></div>${b.rec?`<div class="small faint" style="margin-top:3px">${b.rec[0]} wins · ${b.rec[1]} losses · ${b.rec[2]} draws</div>`:""}`
         :clOf(b)?`<div class="wm_top"><span class="wm_pct w_${winInfo(clOf(b)[0]/clOf(b)[1]).cls}">${clOf(b)[0]} of ${clOf(b)[1]}</span><span class="small faint">${sk==="s1"?"Season 1 ":sk==="s2"?"Season 2 ":""}EXTREME fights won 95%+, average ${pct(sc)}</span></div>`
-        :`<div class="wm_top"><span class="wm_pct w_${winInfo(sc).cls}">${pct(sc)}</span><span class="small faint">${sk==="s1"?"Season 1 EXTREME":sk==="s2"?"Season 2 EXTREME":"average EXTREME win"}</span></div><div class="small faint" style="margin-top:3px">Season 1 ${pct(b.eff_s1)} (Lv 15) · Season 2 ${pct(b.eff_s2)} (Lv 20)</div>`}</div>
+        :`<div class="wm_top"><span class="wm_pct w_${winInfo(sc).cls}">${pct(sc)}</span><span class="small faint">${sk==="s1"?"Season 1 EXTREME":sk==="s2"?"Season 2 EXTREME":"average EXTREME win"}</span></div><div class="small faint" style="margin-top:3px">Season 1 ${pct(b.eff_s1)} (Lv 15) · Season 2 ${pct(b.eff_s2)} (Lv 20)</div>`}</div></div>
+      <div class="supps">${(b.supp||[]).length?`Supporters: ${b.supp.map(id=>cchip(id)).join("")}`:"No supporters"}</div>
+      <div class="bc_foot"><span class="small faint">${b.by==="auto"?"found by the site's own search":`by <b style="color:var(--text)">${esc(b.by||"?")}</b>`}${b.date?` · ${esc(b.date)}`:""}</span>
       <div class="acts"><button class="btn sm${i===0?" primary":""}" data-act="useTeam" data-j="${jattr({team:b.leaders,supp:b.supp||[],lvl:pvp?20:sk==="s1"?15:20,auto:pvp?"pvp":"eval",season:pvp?undefined:sk==="s1"?1:sk==="s2"?2:undefined})}" title="${pvp?"Load it and run the PvP check":"Load it and check it on every chapter"}">${ic("play")}Try it</button>
-        <button class="btn sm ghost" data-act="fightTeam" data-j="${jattr({team:b.leaders,supp:b.supp||[]})}">Fight it</button>${addBtn({team:b.leaders,supp:b.supp||[]},"sm")}${typeof ACT.reportTeam==="function"?`<button class="btn sm ghost" data-act="reportTeam" data-j="${jattr({team:b.leaders,supp:b.supp||[]})}">${ic("copy")}Share</button>`:""}</div>
-      <div class="supps" style="width:100%">${b.by==="auto"?"found by the site's own search":`by <b style="color:var(--text)">${esc(b.by||"?")}</b>`}${b.date?` · ${esc(b.date)}`:""} · ${(b.supp||[]).length?`Supporters: ${b.supp.map(id=>cchip(id)).join("")}`:"No supporters"}<span class="spacer"></span>${teamEaseTags(b.leaders.concat(b.supp||[]))}</div>
-    </div>`;}).join("");
+        <button class="btn sm ghost" data-act="fightTeam" data-j="${jattr({team:b.leaders,supp:b.supp||[]})}">Fight it</button>${addBtn({team:b.leaders,supp:b.supp||[]},"sm")}${typeof ACT.reportTeam==="function"?`<button class="btn sm ghost" data-act="reportTeam" data-j="${jattr({team:b.leaders,supp:b.supp||[]})}">${ic("copy")}Share</button>`:""}</div></div>
+    </div>`;};
+  const mini=(b,i)=>{const sc=scOf(b),c=clOf(b),v=sc==null?"":pvp?pct(sc):c?`${c[0]} of ${c[1]}`:pct(sc),cls=sc==null?"":winInfo(pvp||!c?sc:c[0]/c[1]).cls;
+    return`<button type="button" class="bmini" data-act="bopen" data-i="${i}" aria-expanded="false"><span class="bm_rank">#${i+1}</span><span class="bm_av">${b.leaders.map(id=>av(id,"sm")).join("")}</span><span class="bm_nm">${b.leaders.map(id=>esc(shortName(CARDS[id]))).join(" · ")}</span><span class="bm_sc ${cls?"w_"+cls:"faint"}">${v||"Not rated"}</span></button>`;};
+  // full cards for teams within reach of #1 (40% of its score, at least 6); the rest as one-line rows that open on click
+  const nFull=Math.max(6,rows.filter(b=>rank(b)>=top*.4).length);
+  BL_FULL=i=>full(rows[i],i);
+  el.innerHTML=`<div class="bgrid">${rows.slice(0,nFull).map(full).join("")}</div>`+(rows.length>nFull
+    ?`<div class="bweak_h small muted">Lower-ranked teams</div><div class="bweak">${rows.slice(nFull).map((b,k)=>mini(b,nFull+k)).join("")}</div>`:"");
 }
 ACT.submitBuild=()=>{
   const t=S.team,you=t.leaders.filter(x=>x!=null),supp=t.supp.slice(),msg=$("#b_msg");
@@ -5199,12 +5282,20 @@ function pageTeams(args){
     const ids=r=>r.team.concat(teamDraws(r.team)?r.supp||[]:[]);
     if(onlyMine)rows=rows.filter(r=>r.team.every(id=>OWN.has(id)));
     if(easy)rows=rows.filter(r=>teamEase(ids(r))[0]<=1);
-    list.innerHTML=rows.length?rows.map((r,i)=>ovRow(r,i,view)).join(""):`<div class="callout">No team in the ranking matches these filters. Try the per-chapter teams on the <a href="#/story">Story</a> page, or the team search in the simulator.</div>`;
+    OV_FULL=i=>ovRow(rows[i],i,view);   // top 5 in full, the rest as one-line rows that open on click
+    list.innerHTML=rows.length?rows.slice(0,5).map((r,i)=>ovRow(r,i,view)).join("")+(rows.length>5?`<div class="bweak_h small muted">More teams</div><div class="bweak">${rows.slice(5).map((r,k)=>ovMini(r,5+k,view)).join("")}</div>`:""):`<div class="callout">No team in the ranking matches these filters. Try the per-chapter teams on the <a href="#/story">Story</a> page, or the team search in the simulator.</div>`;
   }
   const om=$("#ov_mine");if(om)om.onchange=e=>{S.ui.ovMine=e.target.checked;save();pageTeams([]);};
   $("#ov_easy").onchange=e=>{S.ui.ovEasy=e.target.checked;save();pageTeams([]);};
 }
 ACT.ovView=el=>{S.ui.ovView=el.dataset.v;save();pageTeams([]);};
+let OV_FULL=null;
+ACT.ovopen=el=>{if(!OV_FULL)return;const d=document.createElement("div");d.innerHTML=OV_FULL(+el.dataset.i);const c=d.firstElementChild;c.classList.add("bopened");el.replaceWith(c);};
+function ovMini(r,i,view){
+  const seasons=view==="both"?[1,2]:[view==="s1"?1:2];
+  const cl=seasons.reduce((a,sn)=>a+(r["s"+sn]?r["s"+sn].clears:0),0),cn=seasons.reduce((a,sn)=>a+(r["s"+sn]?r["s"+sn].n:0),0);
+  return`<button type="button" class="bmini" data-act="ovopen" data-i="${i}" aria-expanded="false"><span class="bm_rank">#${i+1}</span><span class="bm_av">${r.team.map(id=>av(id,"sm")).join("")}</span><span class="bm_nm">${r.team.map(id=>esc(shortName(CARDS[id]))).join(" · ")}</span><span class="bm_sc ${cn?"w_"+winInfo(cl/cn).cls:"faint"}">${cn?`${cl} of ${cn}`:""}</span></button>`;
+}
 function ovRow(r,i,view){
   const supp=teamDraws(r.team)?(r.supp||[]).filter(id=>!r.team.includes(id)):[];
   const own=OWN.size?ownCount(r.team):null;
@@ -5559,7 +5650,7 @@ function fValue(){
   return`<div class="stack">
   <div class="card"><h2>What a fish sells for</h2>
     <div class="stats fi_dec">
-      <div class="stat good"><div class="v">21×</div><div class="k"><b>Celestial fish (+2000%)</b> sells for 21 times its base price.</div></div>
+      <div class="stat good"><div class="v">21×</div><div class="k"><b>Celestial fish (+2,000%)</b> sells for 21 times its base price.</div></div>
       <div class="stat"><div class="v">${FI.upgrade_cost} points</div><div class="k"><b>= 1 upgrade.</b> Your total minigame score buys upgrade rolls.</div></div>
       <div class="stat"><div class="v">+1.05</div><div class="k"><b>Per GREAT at difficulty 10.</b> Only +0.15 at difficulty 1.</div></div>
       <div class="stat"><div class="v">NP is fixed</div><div class="k"><b>Per species.</b> For feeding only the species matters, not the quality.</div></div>
@@ -5630,8 +5721,8 @@ function fRods(){
   <div class="card"><h3>Getting a Time Acceleration VI+ rod</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Crate</th><th>Price</th><th>Chance per crate</th><th>Expected cost</th></tr></thead><tbody>
     ${taOdds.map(([n,pr,p])=>{const b=cheap&&n===cheap[0];return`<tr${b?' class="best"':""}><td>${esc(n)}${b?' <span class="tag good">Cheapest</span>':""}</td><td>${fnum(pr)} FL</td><td>${(p*100).toFixed(1)}%</td><td><b>${fnum(pr/p)} FL</b></td></tr>`;}).join("")}</tbody></table></div>
     <p class="small faint">Each crate rolls a rarity, then any rod of that rarity with equal chance.</p></div>
-  <div class="card"><h3>Every rod effect</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Effect</th><th>What it does</th><th>Values by level</th></tr></thead><tbody>
-    ${Object.entries(E).map(([k,e])=>`<tr><td><b>${esc(e.label)}</b></td><td class="small muted">${esc(descOf(k))}</td><td class="small">${e.vals.map((v,i)=>`${ROMAN[i]}: ${v}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="card"><h3>Every rod effect</h3><details class="adv" style="margin-top:8px"><summary>All ${Object.keys(E).length} effects, with values by level</summary><div class="in"><div class="tblwrap"><table class="tbl"><thead><tr><th>Effect</th><th>What it does</th><th>Values by level</th></tr></thead><tbody>
+    ${Object.entries(E).map(([k,e])=>`<tr><td><b>${esc(e.label)}</b></td><td class="small muted">${esc(descOf(k))}</td><td class="small">${e.vals.map((v,i)=>`${ROMAN[i]}: ${v}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div></div></details></div>
   </div>`;
 }
 function fGames(){
@@ -5689,8 +5780,10 @@ function fLevels(){
       <div class="stat"><div class="v">${X.storage_up} XP</div><div class="k">per backpack upgrade</div></div>
     </div></div>
   <div class="card"><h3>Level rewards</h3><p class="small muted" style="margin:4px 0 10px">The first levels unlock harder spots. After level ${LV.length}, every <span class="hl">${fnum(X.endless_step)} XP</span> gives an Ocean Crate.</p>
-    <div class="tblwrap" style="max-height:340px;overflow:auto"><table class="tbl"><thead><tr><th>Level</th><th>XP</th><th>Reward</th></tr></thead><tbody>
-    ${LV.map((l,i)=>{const u=/^Unlock/i.test(l.reward);return`<tr${u?' class="rowgood"':""}><td><b>${i+1}</b></td><td class="mono">${fnum(l.xp)}</td><td>${u?`<b>${esc(l.reward)}</b> <span class="tag good">New spots</span>`:esc(l.reward)}</td></tr>`;}).join("")}</tbody></table></div></div>
+    ${(()=>{const row=(l,i)=>{const u=/^Unlock/i.test(l.reward);return`<tr${u?' class="rowgood"':""}><td><b>${i+1}</b></td><td class="mono">${fnum(l.xp)}</td><td>${u?`<b>${esc(l.reward)}</b> <span class="tag good">New spots</span>`:esc(l.reward)}</td></tr>`;},
+      H=`<thead><tr><th>Level</th><th>XP</th><th>Reward</th></tr></thead>`,key=LV.map((l,i)=>[l,i]).filter(([l,i])=>/^Unlock/i.test(l.reward)||i===LV.length-1);
+      return`<div class="tblwrap"><table class="tbl">${H}<tbody>${key.map(([l,i])=>row(l,i)).join("")}</tbody></table></div>
+      <details class="adv" style="margin-top:8px"><summary>All ${LV.length} levels</summary><div class="in"><div class="tblwrap"><table class="tbl">${H}<tbody>${LV.map(row).join("")}</tbody></table></div></div></details>`;})()}</div>
   <div class="card"><h3>Backpack and shop</h3><ul class="muted fi_list">
     <li>The backpack starts with <span class="hl">${S.backpack_start}</span> slots and grows with fishing levels. It can't go past <span class="hl">${S.backpack_max}</span>.</li>
     <li>You can buy up to ${S.storage_max} more slots: ${fnum(S.storage_base)} FL, then ${S.storage_step} FL more for each one.</li>
@@ -5925,6 +6018,7 @@ function pageGuide(args){
   if(sec==="scan"&&SKIN&&SKIN.scan){SCAN.mode="guide";scanWire($("#g_body"));if(SCAN.items.length&&SCAN.img)scanRender();}
   if(sec==="ranked-dist")loadRanked().then(R=>{const el=$("#rk_dist");if(el&&R)el.innerHTML=rankedDist(R);});
   if(sec==="gambling"||sec==="gambling-race")renderRacePicker();
+  if(sec==="gambling-hilo")wireHilo();
   if(sec==="statuses"){const q=$("#gs_q");q.oninput=()=>{const v=q.value.toLowerCase();$$("#gs_list tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?"":"none");};}
 }
 ACT.guideCat=el=>go(el.dataset.h);
@@ -5964,7 +6058,7 @@ function wireSyn(){
 const gStats=()=>`<h2>Stats</h2>
   <p class="rule">Damage = the attacker's attack × the <a href="#/guide/elements">element</a> bonus + flat bonuses from abilities and statuses.</p>
   <h3>Health (HP)</h3>
-  <ul class="tight"><li>A leader falls at 0. Health in battle is capped at <b>999</b>.</li>
+  <ul class="tight"><li>A leader falls at 0. Survive-at-1 and revive effects can't raise health above <b>999</b>.</li>
   <li>Healing can go up to <b>120%</b> of max health (overheal). In overtime all healing is halved.</li></ul>
   <h3>Attack (ATK)</h3>
   <ul class="tight"><li><b>10%</b> crit chance for <b>+5</b> damage (20% when Lucky).</li>
@@ -6260,7 +6354,7 @@ function gEvHol26(){
   <details class="adv"><summary>How it adds up</summary><div class="in"><div class="tblwrap"><table class="tbl"><tbody id="hc_rows"></tbody></table></div></div></details>`:""}
   <h3>Earning Candy Canes</h3>
   <div class="tblwrap"><table class="tbl"><thead><tr><th>Source</th><th>Candy Canes</th></tr></thead><tbody>
-    ${ev("<b>Winter Crates</b><br><span class=\"small muted\">Fastest if you have SL$ to spare: about 50,000 an hour with Quick Open All.</span>","1 a crate")}
+    ${ev("<b>Winter Crates</b><br><span class=\"small muted\">Fastest if you have SL$ to spare: about 50,000 Candy Canes an hour with Quick Open All.</span>","1 a crate")}
     ${ev("<b>Ranked Season 2 win</b><br><span class=\"small muted\">Plus 150 the first time you reach each tier.</span>","25")}
     ${ev("Any other battle win","9")}
     ${ev("Fish, Common to Legendary","1 / 3 / 5 / 8 / 12")}
@@ -6283,7 +6377,7 @@ function gEvHol26(){
   <p class="small faint">21 presents and 8,000 Candy Canes if you claim every day. Missed days are gone.</p>
   <h3>Shop</h3>
   <div class="tblwrap"><table class="tbl"><thead><tr><th>Item</th><th>Price</th><th>Notes</th></tr></thead><tbody>
-    <tr><td><b>Present</b></td><td>60</td><td>A holiday card you don't have yet: Rare 70%, Ultra-Rare 25%, Legendary 5%. Once a rarity is complete it rolls again from what's left.</td></tr>
+    <tr><td><b>Present</b></td><td>60</td><td>A holiday card you don't have yet: Rare 70%, Ultra-Rare 25%, Legendary 5%. Once the rolled rarity is complete you get any card you're still missing, all equally likely.</td></tr>
     <tr><td><b>Christmas Cookie</b></td><td>840</td><td>Counts as 3 duplicates toward leveling a card of any rarity (other cookies give at most 2). 5 a day.</td></tr>
     <tr><td><b>+15% PvP reward points</b></td><td>420</td><td>1 hour. Ranked Season 2 wins only, streak bonus included, rounded up. Losses are unchanged.</td></tr>
     <tr><td><b>2x fishing XP</b></td><td>720</td><td>1 hour. Multiplies with the Supporter Bundle #2 2x and the Fishing Shop XP Boost, up to 8x.</td></tr>
@@ -6360,7 +6454,7 @@ function gEvPast(){
   const rows=[...EV_PAGES.filter(e=>e[3]&&e[3]<=now).map(e=>[e[1],e[4],EV_SKINS[e[0]]||[],e[0]]),
     ...EV_PAST.map(([n,d,sk])=>[n,d+", 2026",sk.map(([id,how])=>[[id],how]),null])];
   return`<div class="evpage"><h2>Past events</h2>
-  <p class="muted" style="margin-top:0">None of these skins can be gotten anymore. Events with a link still have their full page.</p>
+  <p class="muted" style="margin-top:0">None of these skins are obtainable anymore. Events with a link still have their full page.</p>
   <div class="tblwrap"><table class="tbl"><thead><tr><th>Event</th><th>Dates</th><th>Skins</th></tr></thead><tbody>
   ${rows.map(([n,d,sk,sec])=>`<tr><td><b>${sec?`<a href="#/guide/${sec}">${esc(n)}</a>`:esc(n)}</b></td><td>${esc(d)}</td><td><div class="stack" style="gap:6px">${sk.map(([ids,how])=>`<div class="row tight" style="flex-wrap:wrap">${ids?ids.map(id=>cchip(id,{own:true})).join(""):""}<span class="small muted">${esc(how)}</span></div>`).join("")}</div></td></tr>`).join("")}
   </tbody></table></div></div>`;
@@ -6393,7 +6487,7 @@ function gDlc(){
   <ul class="tight">
     <li>The bonus achievements count only if you own that DLC, so they don't affect your 100% without it. Some can still pop up without it.</li>
     <li>When you install it, Steam can unlock many of them at once, which can lag the game for a moment.</li>
-    <li>Owning all three paid DLCs adds a bonus skin.</li>
+    <li>Owning all three paid DLCs adds the 7 skins that come only from owning all of them.</li>
   </ul>`;
 }
 function gBans(){
@@ -6435,7 +6529,8 @@ function gAbout(){   // the game's history (Steam store + news, game code main.g
     ["Oct 22 to Nov 3","Halloween 2026 event: 9 event cards from a crate bought with Pumpkins (v195)"],
     ["Nov 25 to 29","Thanksgiving 2026: a free turkey leg card for everyone who plays (v200)"],
     ["Nov 29 to Dec 8","150,000 players celebration: a free Legendary card, plus an Egg card for five quests (v202)"],
-    ["Dec 9 to 15","MOGAW collaboration with Murder On Geary And Webster: five cards for event quests (v205)"]];
+    ["Dec 9 to 15","MOGAW collaboration with Murder On Geary And Webster: five cards for event quests (v205)"],
+    ["Dec 18 to Jan 2","Holiday Festival: 53 holiday cards from presents bought with Candy Canes (v212)"]];
   return`<h2>About</h2>
   <p class="lead" style="margin-top:6px"><a href="https://store.steampowered.com/app/4368350/" target="_blank" rel="noopener"><b>Silly Linguine Cat Simulator Deluxe Online</b></a> is a free-to-play Godot game by Brody Seyranian. ${DATA.game_version?`The current version is ${esc(DATA.game_version)}.`:""}</p>
   <div class="tblwrap" style="margin:10px 0 14px;max-width:640px"><table class="tbl"><tbody>${T.map(([d,t])=>`<tr><td style="white-space:nowrap"><b>${d}</b></td><td>${t}</td></tr>`).join("")}</tbody></table></div>
@@ -6456,10 +6551,19 @@ function gCrates(){
   const grp=(t,list,k="")=>{if(!list.length)return"";const sh=list.length>1?list[0].obtain.filter(o=>list.every(c=>c.obtain.includes(o))):[];
     return`<tr class="grp ${k}"><td colspan="9">${t}${sh.length?`<div class="crsh">All from: ${sh.map(esc).join(" · ")}</div>`:""}</td></tr>${list.map(c=>row(c,sh,k)).join("")}`;};
   const top=d.up.length?d.up[d.up.length-1]:null;
+  // compact view: one bar for the rarity split (Common lightest to Legendary darkest), the exact table behind a click
+  const RN=["Common","Uncommon","Rare","Ultra Rare","Legendary"];
+  const bar=c=>`<div class="crbar" title="${c.odds.map((o,i)=>o?`${RN[i]} ${pctS(o)}`:"").filter(Boolean).join(" · ")}">${c.odds.map((o,i)=>o?`<i class="q${i}" style="flex:${o}"></i>`:"").join("")}</div>`;
+  const crow=(c,sh=[],k="")=>`<tr class="${k}${c===best?" best":""}"><td class="crnm"><b>${esc(c.n)}</b>${c===best?` <span class="tag acc">Best for Legendary</span>`:""}</td><td>${bar(c)}</td><td class="num${c.odds[4]?"":" faint"}"><b>${c.odds[4]?pctS(c.odds[4]):"-"}</b></td><td class="small">${esc(priceS(c.price))}</td><td class="num slcol"><b>${crateDupeSl(c).toFixed(1)}</b>${c.n.startsWith("Gold")&&GD.gold_key?"*":""}</td></tr>`;
+  const cgrp=(t,list,k="")=>{if(!list.length)return"";const sh=list.length>1?list[0].obtain.filter(o=>list.every(c=>c.obtain.includes(o))):[];
+    return`<tr class="grp ${k}"><td colspan="5">${t}</td></tr>${list.map(c=>crow(c,sh,k)).join("")}`;};
+  const chead=`<thead><tr><th>Crate</th><th style="min-width:180px">Rarity split</th><th class="num">Legendary</th><th>Price</th><th class="num slcol">SL$ back</th></tr></thead>`;
+  const legend=`<div class="crleg small muted">${RN.map((n,i)=>`<span><i class="q${i}"></i>${n}</span>`).join("")}</div>`;
   return`<h2>Crates</h2>
   ${best&&isFinite(perL(best))?`<p class="lead" style="margin-top:6px">For a Legendary card, the <b>${esc(best.n)}</b> gives the most per SL$: <span class="hl">${pctS(best.odds[4])}</span> for ${best.price.amt} SL$, about <span class="hl">${Math.round(perL(best))} SL$</span> per Legendary on average.${cheap&&cheap!==best?` The ${esc(cheap.n)} gives one only ${pctS(cheap.odds[4])} of the time.`:""}</p>`:""}
   <p class="muted">A crate rolls a rarity, then a card of that rarity from its pool. The nine Common to Legendary crates share one pool and differ only in the chances. Seasonal, Gold, Daily and Ocean crates have their own (a card's "How to get it" says which).</p>
-  <div class="tblwrap" style="margin:12px 0"><table class="tbl crtbl">${head}<tbody>${grp("Normal pool: same cards, different chances",norm,"cr_n")}${grp("Their own card pools",own,"cr_o")}</tbody></table></div>
+  ${legend}<div class="tblwrap" style="margin:6px 0 10px"><table class="tbl crtbl crcomp">${chead}<tbody>${cgrp("Normal pool: same cards, different chances",norm,"cr_n")}${cgrp("Their own card pools",own,"cr_o")}</tbody></table></div>
+  <details class="adv" style="margin:0 0 12px"><summary>Exact odds and where each crate comes from</summary><div class="in"><div class="tblwrap"><table class="tbl crtbl">${head}<tbody>${grp("Normal pool: same cards, different chances",norm,"cr_n")}${grp("Their own card pools",own,"cr_o")}</tbody></table></div></div></details>
   <p class="small faint" style="margin:-4px 0 12px">SL$ back: average SL$ from opening one when every pull is a duplicate (new cards pay nothing).${GD.gold_key?` * Plus a key: ${GD.gold_key.price_sl} SL$ (${GD.gold_key.dlc1_price} with DLC 1).`:""} Whether to open or sell one: <a href="#/guide/earning">Earning SL$</a>.</p>
   <p class="small muted" style="margin:0 0 12px">Looking for fishing crates? <a href="#/guide/fishing/gear">Fishing › Gear</a></p>
   <section class="gblock">
@@ -6512,7 +6616,7 @@ function gRanked(){   // Ranked > How it works
     <li><b>Overtime</b>: from turn 12 every leader loses 8% of its max health each turn (16% on turn 13, 24% on turn 14, and so on), and all healing is halved.</li>
     <li><b>Both teams fall at once</b>: the team with the larger share of its max health left at the start of that turn wins.</li>
     <li><b>Reset:</b> below ${R.start} you can reset to ${R.start} for ${Number(R.reset_cost).toLocaleString()} SL$.</li></ul>
-  <div class="callout warn" data-k="Watch out" style="margin:12px 0">Leaving a ranked battle, or closing the game during one, counts as a loss. A win only counts once you click Continue.</div>`;}
+  <div class="callout warn" data-k="Watch out" style="margin:12px 0">Leaving a ranked battle, or closing the game during one, counts as a loss. The result is saved when the fight finishes playing, before the result screen.</div>`;}
 function gRankedRating(){   // Ranked > Rating
   const c=rkCommon();if(!c)return rkNone();const{R,sb,wlo,whi,llo,lhi}=c;
   return`<h2>How your rating changes</h2>
@@ -6622,13 +6726,13 @@ function gGambling(sub="overview"){
     race:`  ${rcFix?sec("Race",`Skip it: you get back ${+one(rcFix.rtp)} of every 100 SL$, the worst of every game.`,[
     `The winner is drawn the moment you bet: your racer wins ${Math.round(rcFix.planned_win*100)}% of the time and pays ${rcFix.payout}×. The race you watch only plays that result out.`,
     "Your racers' levels and stats don't matter. The help text says every racer has the same chance: yours actually has a little less than each of the other three.",
-    "Bet an even amount: with an odd bet, a win loses the half SL$."]):""}
+    "Bet an even amount: with an odd bet, a win loses half an SL$."]):""}
   ${rc?sec("Race","Bet on the racer that's clearly the highest level, or skip the lineup.",[
     "The four racers are your own skins, and a higher level makes a skin faster. The race screen only shows names, so use the picker above.",
     `With equal levels you get back only about <span class="hl">80 of 100</span>. One level 3 skin against three level 1 skins already makes a profit, and a level 19 against level 1s wins about <span class="hl good">19 races in 20</span>.`,
     "No racer stands out? Leave and reopen the race for a new lineup.",
     "The help text says every racer has the same chance. That's wrong.",
-    "Bet an even amount: with an odd bet, a win loses the half SL$."]):""}`,
+    "Bet an even amount: with an odd bet, a win loses half an SL$."]):""}`,
     coinflip:`  ${cf?sec("Coin Flip",`Cash out by the ${cf.cap_wins}th win.`,[
     "A true 50/50 that doubles your payout with each correct guess, so on average you get back every SL$ you bet. Heads or tails makes no difference, and you can switch mid-streak.",
     `Where you stop only changes the risk: 1 to 3 wins pays off often, ${cf.cap_wins-1} or ${cf.cap_wins} is a lottery.`,
@@ -6676,7 +6780,9 @@ function gGambling(sub="overview"){
     "Cash out unlocks after the first correct guess. The first guess's multiplier isn't shown in game: it's in the table below.",
     "From 1, Higher always wins at 1× (from 100, Lower does): a free new number, and you can cash out your bet.",
     "Higher from 2 or 3 and Lower from 98 or 99 pay 1×: a small chance to lose and nothing to win."])+
-    tb(["Start","Higher","Lower"],S.map(n=>[`<b>${n}</b>`,c(hi(n)),c(lo(n))]));})():""}`,
+    `<div class="hl_pick" data-r="${jattr(Array.from({length:100},(_,k)=>[c(hi(k+1)),c(lo(k+1))]))}"><label class="hl_lab" for="hl_n">Your number <b id="hl_v">50</b></label><input type="range" id="hl_n" min="1" max="100" value="50">
+      <div class="hl_out"><div class="stat"><div class="k">Higher</div><div class="v" id="hl_hi"></div></div><div class="stat"><div class="k">Lower</div><div class="v" id="hl_lo"></div></div></div></div>`+
+    `<details class="adv"><summary>All starting numbers</summary><div class="in">${tb(["Start","Higher","Lower"],S.map(n=>[`<b>${n}</b>`,c(hi(n)),c(lo(n))]))}</div></details>`;})():""}`,
     crash:`  ${cr?(()=>{const r=cr.rtp,g=cr.growth||0.22,T=[1.1,1.2,1.5,2,3,5,10,20,50,100,1000,cr.cap];
     const sec_=x=>Math.log(x)/g;
     return sec("Crash",`Any cash-out point pays back ${+one(r)} of 100, so the target only decides how often you win.`,[
@@ -6685,7 +6791,8 @@ function gGambling(sub="overview"){
     `The cap is ${cr.cap.toLocaleString()}×, reached once in ${Math.round(cr.cap/r).toLocaleString()} rounds after about ${Math.round(sec_(cr.cap))} seconds.`,
     "The row of past results mixes your own cash-out points with crash points, and past rounds never affect the next one.",
     "Payouts round down from the real multiplier: with a bet of 50, 1.01× pays 50 and 1.02× pays 51. Below about 1.05× small bets gain almost nothing."])+
-    tb(["Cash out at","Chance","Once in","Reached after"],T.map(x=>[`<b>${x>=1000?x.toLocaleString():x}×</b>${x===cr.cap?' <span class="faint small">(cap)</span>':""}`,odds(r/x),`${(x/r)<10?(x/r).toFixed(2):Math.round(x/r).toLocaleString()} rounds`,`${sec_(x).toFixed(1)} s`]));})():""}`,
+    (()=>{const row=x=>[`<b>${x>=1000?x.toLocaleString():x}×</b>${x===cr.cap?' <span class="faint small">(cap)</span>':""}`,odds(r/x),`${(x/r)<10?(x/r).toFixed(2):Math.round(x/r).toLocaleString()} rounds`,`${sec_(x).toFixed(1)} s`],H=["Cash out at","Chance","Once in","Reached after"];
+      return tb(H,[2,10,100,cr.cap].map(row))+`<details class="adv"><summary>All cash-out points</summary><div class="in">${tb(H,T.map(row))}</div></details>`;})();})():""}`,
     mines:`  ${G.mines?(()=>{const M=G.mines,N=M.grid,r=M.rtp;
     const surv=(k,m)=>{let q=1;for(let i=0;i<k;i++)q*=(N-m-i)/(N-i);return q;};
     const last=(m,t)=>{let k=0;while(k<N-m&&surv(k+1,m)>=t)k++;return k;};
@@ -6700,7 +6807,8 @@ function gGambling(sub="overview"){
   <h3>When to cash out</h3>
   <p class="small muted" style="margin:0 0 4px">The most safe clicks you can make while the chance to get there stays at that level, with the multiplier you'd cash out at.</p>
   ${guide}
-  <h3>Every click</h3>${per}`;})():""}`,
+  <h3>Every click</h3><div class="seg mn_seg" role="tablist">${M.mine_options.map((m,k)=>`<button type="button" class="${k?"":"on"}" data-act="minesSel" data-m="${m}">${m} mine${m>1?"s":""}</button>`).join("")}</div>
+  ${M.mine_options.map((m,k)=>`<div class="mn_tbl" data-m="${m}"${k?" hidden":""}>${tb(["Safe clicks","Chance","Multiplier"],Array.from({length:N-m},(_,i)=>[i+1,odds(surv(i+1,m)),mx(r/surv(i+1,m))]))}</div>`).join("")}`;})():""}`,
     slots:`  ${sl?(()=>{const fr=sl.free||[];
     return sec("Slots",`${rcFix?"A 5% cut":"The biggest cut"}: ${+one(sl.rtp)} of 100.`,[
     `A 3×3 grid where every cell is drawn on its own, and ${sl.lines} lines pay: 3 rows, 3 columns and 2 diagonals. Wins on different lines add up.`,
@@ -6744,6 +6852,13 @@ function raceWinChance(RC,spd,pick,n,seed){
     if(fin===pick)wins++;
   }
   return wins/n;
+}
+ACT.minesSel=el=>{const m=el.dataset.m;$$(".mn_seg button").forEach(b=>b.classList.toggle("on",b===el));$$(".mn_tbl").forEach(t=>t.hidden=t.dataset.m!==m);};
+function wireHilo(){   // Higher or Lower: both bets for the number you start from
+  const box=$(".hl_pick"),inp=$("#hl_n");if(!box||!inp)return;
+  let R=[];try{R=JSON.parse(box.dataset.r);}catch(e){return;}
+  const up=()=>{const n=+inp.value;$("#hl_v").textContent=n;$("#hl_hi").innerHTML=R[n-1][0];$("#hl_lo").innerHTML=R[n-1][1];};
+  inp.oninput=up;up();
 }
 function renderRacePicker(){
   const box=$("#rp"),RC=GD&&GD.gambling&&GD.gambling.race;if(!box||!RC)return;
@@ -6792,12 +6907,15 @@ const gNumbers=()=>`<h2>About the numbers</h2>
   <div class="tblwrap" style="margin:8px 0 4px;max-width:520px"><table class="tbl"><thead><tr><th>Letter</th><th class="num">Average</th><th class="num">Worst team</th><th class="num">Best team</th></tr></thead><tbody>
   ${[["S",69,50,90],["A",45,32,65],["B",28,18,37],["C",19,13,26],["D",11,0,20]].map(([l,a,w,b])=>`<tr><td><span class="tier t_${l}">${l}</span></td><td class="num"><b>${a}%</b></td><td class="num">${w}%</td><td class="num">${b}%</td></tr>`).join("")}</tbody></table></div>
   <p class="muted">The weakest all-S team still beat the strongest all-B team.</p>`;
-const SITE_UPDATES=[["2026-12-19 · Site update",[
+const SITE_UPDATES=[["2026-12-20 · Site update",[
+  `<b>Shorter pages.</b> Community builds two per row with the weaker ones as one-line rows, Best teams shows the top 5 in full, and the long tables on Crash, Higher or Lower, Mines, Gear, Fishing levels and Crates sit behind a click.`,
+  `<b>Story tiles</b> show each chapter's boss and only the EXTREME result (Normal shows only when it isn't 100%).`,
+  `<b>Fixes:</b> results in Story Season 1 say the season caps cards at level 15 (the game does). Ranked results are saved when the fight finishes playing, not on Continue. All three paid DLCs give 7 skins, not one. The 999 health cap only applies to survive and revive effects. Holiday presents pick evenly among all missing cards once the rolled rarity is complete.`]],
+  ["2026-12-19 · Site update",[
   `<b>Holiday Festival.</b> What you still need for every holiday card, how to earn Candy Canes, the shop and boosts, and where all 30 hidden candy canes are: <a href="#/guide/events-hol26">Guide › Events</a>.`,
   `<b>Redeem codes.</b> Every public code that still works and what it gives, MAX for Linguine (Max) included: <a href="#/guide/codes">Guide › General</a>.`,
   `<b>Winter theme.</b> The snowflake next to light/dark: snow, red and green, and 11 candy canes hidden around the site until January 2.`,
   `<b>Guide:</b> the section chips stay at the top while you scroll. <a href="#/guide/bans">Account status</a> handles custom profile links.`,
-  `<b>Winter theme.</b> The snowflake next to the light/dark switch: pine green and cranberry, candy stripes, light snow, and 11 candy canes hidden around the site until January 2.`,
   `<b>Ended events</b> moved out of the Events row into <a href="#/guide/events-past">Past events</a>. Their pages are still there.`,
 ]],["2026-12-19 · Game update Beta v212",[
   `<b>Updated for Beta v212.</b> 53 new holiday cards from the Holiday Festival presents, plus Linguine (Max), which comes from a redeem code. Every recommended team was re-tested with the new data; a full new search is running.`,
