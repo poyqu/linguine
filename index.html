@@ -405,8 +405,9 @@ details.adv>.in{padding:0 16px 16px}
 .findadv_in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:var(--r2);background:var(--surface2)}
 .findadv_in label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:var(--text3)}.findadv_in label .faint{font-weight:700}.findadv_in .input{width:100%}.findadv_in label.check{flex-direction:row;align-items:center;justify-content:flex-start}
 .mustchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:12px;padding-right:2px;background:var(--surface2)}
+.findcards{flex-wrap:wrap}.findcards:empty{display:none}.skipchip{border-style:dashed;opacity:.8}.livebest{gap:6px;margin:3px 0;flex-wrap:wrap}
 .xbtn.sm{width:30px;height:30px}
-@media(max-width:700px){.findctl .seg{width:100%;display:flex}.findctl .seg button{flex:1;padding:7px 8px}.findctl>.select{flex:1 1 100%}}.pk_sf .select{flex:1 1 140px;min-width:0}
+@media(max-width:700px){.findctl .seg{width:100%;display:flex}.findctl .seg button{flex:1;padding:7px 8px}.findctl>.select{flex:1 1 40%}}.pk_sf .select{flex:1 1 140px;min-width:0}
 @media(max-width:700px){.filters .modeseg{width:100%;display:flex}.filters .modeseg button{flex:1}
   .filters>.select{flex:1 1 calc(50% - 4px);min-width:0}}
 @media (max-width:600px){.rk_tbl thead{display:none}.rk_tbl tbody tr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -917,7 +918,7 @@ h3{font-size:17px;font-weight:800}
 @media (max-width:560px){.tb_k{width:100%}}
 .tb_k{width:100%}.tb_team .cchip{width:auto;max-width:100%}
 .chstep{font-size:20px;line-height:1;padding:0 12px;min-width:38px}
-.chstep{border:2px solid var(--line)!important;font-family:system-ui,sans-serif;font-size:22px;height:40px;color:var(--text)}.chstep:hover{border-color:var(--line2)!important}
+.chstep{border:2px solid var(--line)!important;font-family:system-ui,sans-serif;font-size:22px;height:40px;color:var(--text)}.chstep:hover{border:2px solid var(--line2)!important}
 :root .modeseg button.on,:root[data-theme="light"] .modeseg button.on{background:var(--surface2);color:var(--text);box-shadow:inset 0 0 0 2px var(--line2)}
 @media(max-width:960px){.h_side{display:contents}.h_team{order:-2}.h_find{order:-1}}
 .chbest{gap:14px;justify-content:flex-start;flex-wrap:wrap}.chpair{display:inline-flex;align-items:baseline;gap:6px}.chpair .chlab{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}.chv.sm{font-size:.8em;opacity:.85}
@@ -1139,6 +1140,32 @@ h3{font-size:17px;font-weight:800}
 :root[data-theme="winter"] .btn.primary:hover{background:#f26a72;border-color:#5c1a20}
 /* EXTREME is red (--bad) against the orange accent in light/dark; in winter the accent is already red, so the two near-reds clashed */
 :root[data-theme="winter"] .seg button.on.hard{background:var(--acc)}
+
+/* screenshot reader: pick the right card by picture (Dec 20) */
+.scan_who{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:2px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.scan_car{font-style:normal;color:var(--text3)}
+.scan_who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scan_who:hover,.scan_who[aria-expanded="true"]{border-color:var(--acc)}
+.scan_alts{display:flex;gap:14px;align-items:flex-start;padding:12px;margin-top:-4px;border:2px solid var(--line);border-top:0;border-radius:0 0 var(--r2) var(--r2);background:var(--bg2)}
+.scan_big{margin:0;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scan_big img{width:96px;height:150px;object-fit:contain;border:2px solid var(--acc);border-radius:var(--r);background:var(--surface)}
+.scan_big figcaption{font-size:12px;color:var(--text3)}
+.scan_altgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.scan_alt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--text2);font:inherit;font-size:12px;line-height:1.25;text-align:center;cursor:pointer}
+.scan_alt .sprfig{width:88px;height:120px}
+.scan_alt:hover .sprfig,.scan_alt.on .sprfig{border-color:var(--acc)}
+.scan_alt.on{color:var(--text);font-weight:700}
+@media (max-width:560px){.scan_alts{flex-direction:column}.scan_big{flex-direction:row}.scan_big img{width:64px;height:100px}}
+.scan_otherbox{display:flex!important;align-items:center;justify-content:center;color:var(--text3);background:var(--surface);border:2px solid var(--line2)!important}
+.scan_otherbox svg{width:28px;height:28px}
+.scan_alt.other:hover .scan_otherbox{color:var(--text)}
+
+.scan_keep{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.scan_kchip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 6px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);font-size:13px;font-weight:600}
+.scan_kchip .btn{padding:2px}
+
+/* long reward tags ("Card name: Season 2 Chapter 18 EXTREME") wrap inside team rows instead of running out of the card */
+.teamrow .tag{white-space:normal;max-width:100%;text-align:left;overflow-wrap:break-word}
 
 </style>
 </head>
@@ -2986,21 +3013,23 @@ window.addEventListener("scroll",hideTip,{passive:true});
 let WK=null,WK_FAIL=false,GEN=0,RUN=0;const PEND=new Set();   // RUN: id of each batch run, echoed back by the workers
 const HARNESS=`
 let CW=null;
-function deckIds(j){const d=j.ids.map(id=>applyPlayerLevel(CW[id],j.lvl||10));for(const id of j.supp||[])d.push(Object.assign({},CW[id]));return d;}
+function deckIds(j,lv){const d=j.ids.map(id=>applyPlayerLevel(CW[id],lv&&lv[id]?Math.min(lv[id],j.lvl||20):(j.lvl||10)));for(const id of j.supp||[])d.push(Object.assign({},CW[id]));return d;}
 function runOne(j,m){
-  const pd=j.pd||(j.ids?deckIds(j):m.pd), ed=j.ed||(j.e!=null&&m.eds?m.eds[j.e]:null)||(j.eids?deckIds({ids:j.eids,supp:j.esupp,lvl:j.elvl}):m.ed);
-  let w=0,l=0,d=0,tw=0;const deaths={},firsts={};
+  const pd=j.pd||(j.ids?deckIds(j,m.lv):m.pd), ed=j.ed||(j.e!=null&&m.eds?m.eds[j.e]:null)||(j.eids?deckIds({ids:j.eids,supp:j.esupp,lvl:j.elvl}):m.ed);
+  let ehp=0;for(let i=0;i<3;i++)if(ed[i])ehp+=ed[i].hp;ehp=Math.max(1,ehp);
+  let w=0,l=0,d=0,tw=0,f=0,dm=0;const deaths={},firsts={};   // f: win 1 to 1.3 by speed, else 0.8 x enemy health removed (s2_search); dm: health removed
   for(let s=0;s<j.n;s++){
     const S=new Sim((j.seed+s*13)>>>0,null,m.mode!=="pvp");   // story_mode is on for every non-PvP fight
     const r=S.run(pd.map(x=>x&&Object.assign({},x)),ed.map(x=>x&&Object.assign({},x)));
     const[a0,a1]=S.aliveAfter();
-    if(m.mode==="pvp"){if(a1===0&&a0>0){w++;tw+=S.turn;}else if(a0===0&&a1>0)l++;else d++;}
-    else if(r===0){w++;tw+=S.turn;}
-    else{if(a0===0)l++;else d++;}
+    let left=0;for(const x of S.teams[1])left+=Math.max(0,x.hp);const rm=Math.max(0,Math.min(1,1-left/ehp));dm+=rm;
+    const won=m.mode==="pvp"?(a1===0&&a0>0):r===0;
+    if(won){w++;tw+=S.turn;f+=1+.3*Math.max(0,1-S.turn/30);}
+    else{f+=.8*rm;if(m.mode==="pvp"?(a0===0&&a1>0):a0===0)l++;else d++;}
     if(j.detail&&r!==0){let first=null;for(const L of S.teams[0])if(!L.alive){deaths[L.name]=(deaths[L.name]||0)+1;if(L.deathNo&&(!first||L.deathNo<first.deathNo))first=L;}
       if(first)firsts[first.name]=(firsts[first.name]||0)+1;}
   }
-  return{k:j.k,w,l,d,n:j.n,tw,deaths,firsts};
+  return{k:j.k,w,l,d,n:j.n,tw,f,dm,deaths,firsts};
 }
 self.onmessage=e=>{const m=e.data;if(m.type==="init"){CW=m.cards;return;}
   const out=[];for(const j of m.jobs)out.push(runOne(j,m));self.postMessage({id:m.id,run:m.run,out});};`;
@@ -3050,7 +3079,7 @@ async function runJobsNow(jobs,shared,onprog,mode){
     const R=[];let sent=0,mid=0;const run=++RUN;   // a cancelled run's workers still answer: those answers carry its old id
     const per=Math.max(1,Math.ceil(jobs.length/(ws.length*8)));
     const chunks=[];for(let i=0;i<jobs.length;i+=per)chunks.push(jobs.slice(i,i+per));
-    const feed=w=>{if(sent<chunks.length)w.postMessage({id:mid++,run,jobs:chunks[sent++],pd:shared.pd,ed:shared.ed,eds:shared.eds,mode});};
+    const feed=w=>{if(sent<chunks.length)w.postMessage({id:mid++,run,jobs:chunks[sent++],pd:shared.pd,ed:shared.ed,eds:shared.eds,lv:shared.lv,mode});};
     // one listener per run (two runs can overlap, e.g. "Try it" during a search): each run only reads its own answers
     const hs=[],done=()=>{ws.forEach((w,i)=>{w.removeEventListener("message",hs[i]);w.removeEventListener("error",errH);});PEND.delete(rej);};
     const errH=err=>{done();WK_FAIL=true;rej(err.message||"worker error");};
@@ -3102,14 +3131,14 @@ function oppDeck(){
   if(S.opp.kind==="chapter")return chapterDeck(S.opp.ch,S.opp.diff,S.opp.suppOv[S.opp.ch+S.opp.diff]);
   return playerDeck(S.opp.pvp);
 }
-async function simulate(pd,ed,n,onprog,mode){
-  const base=S.fixedSeed?((+S.seed||1)*7919+5):(1+Math.floor(Math.random()*2e9));
+async function simulate(pd,ed,n,onprog,mode,seedBase){
+  const base=seedBase||(S.fixedSeed?((+S.seed||1)*7919+5):(1+Math.floor(Math.random()*2e9)));
   const per=Math.max(20,Math.ceil(n/(wc()*4)));
   const jobs=[];for(let s=0;s<n;s+=per)jobs.push({k:s,seed:(base+s*13)>>>0,n:Math.min(per,n-s),detail:true});
   const out=await runJobs(jobs,{pd,ed},(d,t)=>onprog&&onprog(d/t),mode);
   const agg={w:0,l:0,d:0,n:0,tw:0,deaths:{},firsts:{}};
   for(const r of out){agg.w+=r.w;agg.l+=r.l;agg.d+=r.d;agg.n+=r.n;agg.tw+=r.tw;for(const k in r.deaths)agg.deaths[k]=(agg.deaths[k]||0)+r.deaths[k];for(const k in r.firsts||{})agg.firsts[k]=(agg.firsts[k]||0)+r.firsts[k];}
-  return agg;
+  agg.base=base;return agg;
 }
 
 // =====================================================================================
@@ -3241,6 +3270,7 @@ function teamAdd(id,role,t=S.team){
   if(role==="L"){const i=t.leaders.indexOf(null);if(i<0){toast("You already have 3 leaders. Remove one first.");return false;}t.leaders[i]=id;}
   else{if(t.supp.length>=4){toast("Up to 4 supporters.");return false;}t.supp.push(id);}
   if(role==="L"&&t===S.team&&S.ownLv[id])t.levels[id]=S.ownLv[id];   // your real level, if you imported it
+  if(role==="L"&&t!==S.team&&!t.levels[id])t.levels[id]=20;   // opponents: ranked teams are nearly all level 20
   save();renderTeamPill();return true;
 }
 function setTeam(lead,supp,lvl,lvArr){   // lvArr: exact level per leader (wins over everything)
@@ -3266,13 +3296,13 @@ ACT.useTeam=el=>{   // load a team (+ optional chapter) into the simulator and r
   toast("Team loaded into the simulator.",undo);
 };
 ACT.fightTeam=el=>{
-  const j=J(el);if(!j)return;
+  const j=J(el);if(!j)return;const undo=oppUndo();S.opp.more=[];
   j.team=(j.team||[]).map(id=>CARDS[id]?id:null);j.supp=(j.supp||[]).filter(id=>CARDS[id]);
   S.opp.kind="pvp";S.opp.pvp={leaders:[j.team[0]??null,j.team[1]??null,j.team[2]??null],supp:(j.supp||[]).slice(0,4),levels:j.lv?Object.fromEntries(j.team.map((id,i)=>[id,j.lv[i]])):{}};
   save();
   if(PAGE==="team"){renderOppPanel();renderAdvanced();clearResult(true);if(S.team.leaders.every(x=>x!=null))runSim();else{const op=$("#opp_panel");if(op)op.scrollIntoView({behavior:"smooth",block:"start"});}}
   else{AUTO_RUN=S.team.leaders.every(x=>x!=null)?"sim":false;go("#/team");}
-  toast("Loaded as your opponent.");
+  toast("Loaded as your opponent.",undo);
 };
 ACT.go=el=>go(el.dataset.h);
 ACT.toggleOwn=el=>{
@@ -3561,8 +3591,8 @@ function homeTeamBox(){
   const t=S.team,L=t.leaders.filter(x=>x!=null);
   if(!L.length){const st=starterTeam();
     return`<div class="hb_empty"><p class="muted small">No team yet.</p><div class="row tight">
-      ${st?`<button class="btn sm" data-act="useTeam" data-j="${jattr({team:st.team,supp:st.supp,lvl:10,auto:"none"})}" title="${esc(st.why)}">Starter team</button>`:""}<a class="btn sm ghost" href="#/team">Build one</a></div></div>`;}
-  const ev=S.lastEval&&S.lastEval.sig===sigOf(t)?S.lastEval.res:null;
+      ${st?`<button class="btn sm" data-act="useTeam" data-j="${jattr({team:st.team,supp:st.supp,lvl:st.lvl,auto:"none"})}" title="${esc(st.why)}">Starter team</button>`:""}<a class="btn sm ghost" href="#/team">Build one</a></div></div>`;}
+  const ev=S.lastEval&&S.lastEval.sig===sigLv(t)?S.lastEval.res:null;
   let evl="";
   if(ev){const ids=Object.keys(ev).filter(id=>ev[id]&&ev[id].hard!=null);const won=ids.filter(id=>ev[id].hard>=.95).length;
     if(ids.length)evl=`<div class="small muted" style="margin-top:8px">Last full check: wins ${won} of ${ids.length} EXTREME fights at 95%+.</div>`;}
@@ -3691,7 +3721,7 @@ function pageStory(args){
   if(args[0]&&CHM[args[0]]){location.replace(chHref(args[0]));return;}   // old internal-id links (#/story/S2E20)
   const s=SEASONS.includes(S.ui.season)?S.ui.season:SEASONS[0];
   const list=CH_BY_SEASON[s]||[];
-  let evalOk=S.lastEval&&S.lastEval.sig===sigOf(S.team)?S.lastEval.res:null;
+  let evalOk=S.lastEval&&S.lastEval.sig===sigLv(S.team)?S.lastEval.res:null;
   if(evalOk&&!list.some(ch=>evalOk[ch.id]))evalOk=null;
   const anyRec=list.some(ch=>REC[ch.id]);
   const allRel=anyRec&&list.every(ch=>{const r=bestRec(ch.id,"hard");return r!=null&&r>=.95;});   // then a per-card "Reliable clear" says nothing
@@ -3920,97 +3950,112 @@ function findAllowed(c,src){
   if(src==="easy")return e<=1&&k!=="story";
   return true;
 }
-// search settings (all pools). R marks the recommended value; the defaults are the recommended ones.
-// search settings (every pool). Free numbers, no maximum: the player decides how long a search may run.
-// [key, label, recommended, minimum, help]
+// search settings. Search time picks a preset; Expert settings shows its numbers, and editing one makes it "Custom".
+// [key, label, recommended (Normal), minimum, help]
 const FIND_ADV=[
   ["keep","Cards in the full search",30,3,"After screening, this many cards go into the full search, where every team of 3 is tried. The number of teams grows with the cube: 30 cards make 4,060 teams, 100 make 161,700, 300 make 4.5 million. Type a number as big as the pool to skip screening and try every team."],
-  ["tries","Screening battles per card",10,1,"How often each card is tried in random teams to decide if it makes the full search. More is steadier."],
+  ["tries","Screening battles per card",10,1,"How often each card is tried in random teams to decide if it makes the full search. Cards are scored by wins, how fast they win and how much enemy health they remove, so even a fight nothing wins sorts them well."],
   ["quickN","Quick pass battles per team",8,1,"Every team in the full search gets this many battles. More means fewer good teams are missed by bad luck."],
-  ["checkTeams","Teams double-checked",50,1,"The best teams from the quick pass are checked again with many more battles."],
-  ["checkN","Battles per double-check",250,10,"The final win rates come from these battles. 250 is accurate to about plus or minus 3%, 1,000 to about plus or minus 1.5%."],
+  ["tune","Teams with tuned supporters",20,0,"The best teams that draw supporters try each strong supporter alone, then the best pairs, threes and fours, and keep what works best."],
+  ["checkTeams","Teams double-checked",50,1,"The best teams from the quick pass are checked again with many more battles. The search stops early once 5 clearly different teams win every battle."],
+  ["checkN","Battles per double-check",250,10,"The final win rates come from these battles, the same dice for every team. With 250 a win rate is good to about plus or minus 6% around 50% and 4% around 90%; 1,000 halves that."],
   ["polish","Final polish rounds",1,0,"Takes the best teams and tries every allowed card in each of their 3 slots, so every card gets a chance, not just the ones in the full search. Each round starts from the new best teams."],
   ["polishTeams","Teams to polish",10,1,"How many of the best teams the final polish works on."],
   ["wild","Random extra cards",0,0,"Adds this many random cards that did NOT make the cut to the full search. Screening tries cards with random partners, so a card that only works with one special partner can be cut; random extras give such combos a chance. Different every search."]];
-const FIND_PKG=[["all","All supporter packages (recommended)"],["best","Best package only"],["none","No supporters"]];
+const FIND_PKG=[["all","Tune supporters (recommended)"],["best","Best package only"],["none","No supporters"]];
+const FIND_TIME=[["quick","Quick"],["normal","Normal"],["thorough","Thorough"],["custom","Custom"]];
+const FIND_PRESET={quick:{keep:20,tries:6,quickN:6,tune:8,checkTeams:25,checkN:150,polish:0,polishTeams:6,wild:0},
+  normal:{keep:30,tries:10,quickN:8,tune:20,checkTeams:50,checkN:250,polish:1,polishTeams:10,wild:0},
+  thorough:{keep:45,tries:16,quickN:10,tune:30,checkTeams:80,checkN:400,polish:2,polishTeams:15,wild:15}};
 const findAdvDefault=()=>Object.fromEntries(FIND_ADV.map(([k,,r])=>[k,r]).concat([["unob",false],["pkg","all"]]));
 const findAdv=()=>{const a=Object.assign(findAdvDefault(),S.ui.findAdv||{});
   for(const[k,,r,min]of FIND_ADV){const v=Math.round(+a[k]);a[k]=Number.isFinite(v)?Math.max(min,v):r;}
   if(!FIND_PKG.some(x=>x[0]===a.pkg))a.pkg="all";a.unob=!!a.unob;return a;};
+const findTime=()=>(FIND_PRESET[S.ui.findTime]||S.ui.findTime==="custom")?S.ui.findTime:"normal";
+const findCfg=t=>{const a=findAdv();return t==="custom"?a:Object.assign(a,FIND_PRESET[t]||FIND_PRESET.normal);};
 function findPoolSize(pool,src,unob,ch){   // cards the search would start from (for the estimate)
   if(pool==="mine")return OWN.size;
   const ok=id=>{const c=CARDS[id];return c&&(unob||!unobtainable(c))&&findAllowed(c,src)&&!(ch&&rewardLate([id],ch));};
   return(pool==="strong"?strongPool():Object.keys(CARDS).map(Number)).filter(ok).length;
 }
-function findEstimate(pool,src,must,ch){   // rough number of battles (drawing teams try several supporter packages)
-  const a=findAdv(),n=findPoolSize(pool,src,a.unob,ch);
-  const seeds=ch&&pool!=="mine"?new Set(recTeams(ch,"hard").concat(recTeams(ch,"normal")).flatMap(t=>[t.team,...(t.alts||[]).map(x=>x.team)]).flat()).size:0;   // recommended-team cards always join (upper bound)
+function findEstimate(pool,src,must,ch,time,nSkip){   // rough number of battles, stage by stage like teamSearch
+  const a=findCfg(time),n=Math.max(0,findPoolSize(pool,src,a.unob,ch)-(nSkip||0));
+  const seeds=ch?new Set(recTeams(ch,"hard").concat(recTeams(ch,"normal")).flatMap(t=>[t.team,...(t.alts||[]).map(x=>x.team)]).flat()).size:0;   // recommended-team cards always join (upper bound)
   const keep=Math.min(n,a.keep+(must!=null?10:0)+a.wild+Math.round(seeds*.6));
-  let b=0;if(n>120)b+=n*Math.round(a.tries*.6)*3;if(n>keep)b+=Math.min(n,Math.max(90,keep*3))*a.tries*4;
-  const t=must!=null?keep*(keep-1)/2:keep*(keep-1)*(keep-2)/6,pk=a.pkg==="all"?3:a.pkg==="best"?1.5:1;
-  b+=t*pk*a.quickN+a.checkTeams*a.checkN+a.polish*a.polishTeams*(must!=null?2:3)*n*pk*a.quickN*.5;
-  const secs=b/(S.ui.findBps||15000);
-  return{n,battles:Math.round(b),secs};
+  let b=0;if(n>120)b+=n*Math.max(3,Math.round(a.tries*.6))*3;if(n>keep)b+=Math.min(n,Math.max(90,keep*3))*a.tries*4;
+  const t=must!=null?keep*(keep-1)/2:keep*(keep-1)*(keep-2)/6,pk=a.pkg==="all"?4.5:1;   // about 2 of 3 teams draw and try ~7 distinct packages (measured Dec 20)
+  b+=t*pk*a.quickN+a.polish*a.polishTeams*(must!=null?2:3)*n*a.quickN*.5+(a.pkg==="none"?0:a.tune*22*24)+(a.checkTeams+10)*a.checkN+3000+(seeds?4000:0);
+  return{n,keep,battles:Math.round(b),secs:b/(S.ui.findBps||15000)};
 }
+const LEAVE_OUT=new Set();   // "Leave out" cards of the team finder (this visit)
 function findControls(pre,lvl,maxLvl){
-  const mineOk=OWN.size>=3,FO=Object.assign({pool:mineOk?"mine":"strong",src:""},S.ui.findOpts||{});
-  if(FO.pool==="mine"&&!mineOk)FO.pool="strong";
+  const mineOk=OWN.size>=3,FO=Object.assign({pool:mineOk?"mine":"all",src:""},S.ui.findOpts||{});
+  if(FO.pool!=="mine"||!mineOk)FO.pool="all";   // "Strong cards" is gone: fitness screening makes Every card reliable
+  const hasLv=Object.keys(S.ownLv||{}).length>0,lvMine=hasLv&&FO.lv!=="fixed",mx=maxLvl||20,tm=findTime();
   return`<div class="findctl">
-      <div class="seg" id="${pre}_pool" role="group" aria-label="Cards to use">${[["mine",`My cards (${OWN.size})`],["strong","Strong cards"],["all","Every card"]].map(([v,l])=>`<button class="${FO.pool===v?"on":""}" data-p="${v}" ${v==="mine"&&!mineOk?'disabled title="Mark at least 3 cards as yours first"':""}>${l}</button>`).join("")}</div>
+      <div class="seg" id="${pre}_pool" role="group" aria-label="Cards to use">${[["mine",`My cards (${OWN.size})`],["all","Every card"]].map(([v,l])=>`<button class="${FO.pool===v?"on":""}" data-p="${v}" ${v==="mine"&&!mineOk?'disabled title="Mark at least 3 cards as yours first"':""}>${l}</button>`).join("")}</div>
       <select class="select" id="${pre}_src" aria-label="How hard the cards may be to get" title="How hard the cards may be to get">${FIND_SRC.map(([v,l])=>`<option value="${v}" ${FO.src===v?"selected":""}>${l}</option>`).join("")}</select>
-      <label class="small muted row tight" title="Use the level your cards are actually at">Level <select class="select" id="${pre}_lvl">${Array.from({length:maxLvl||20},(_,i)=>i+1).map(x=>`<option ${x===lvl?"selected":""}>${x}</option>`).join("")}</select></label>
-      <span id="${pre}_must"></span>
+      <select class="select" id="${pre}_lvl" aria-label="Card level" title="${hasLv?`My levels: each card at your imported level (at most ${mx}), cards without one at ${mx}`:"Every leader at this level"}">${hasLv?`<option value="mine" ${lvMine?"selected":""}>My levels</option>`:""}${Array.from({length:mx},(_,i)=>mx-i).map(x=>`<option value="${x}" ${!lvMine&&x===Math.min(lvl,mx)?"selected":""}>Level ${x}</option>`).join("")}</select>
+      <select class="select" id="${pre}_time" aria-label="Search time" title="Search time">${FIND_TIME.map(([v,l])=>`<option value="${v}" ${tm===v?"selected":""}>${l}</option>`).join("")}</select>
       <button class="btn primary" id="${pre}_go">${ic("search")}Search</button>
     </div>
+    <div class="row tight findcards" style="margin-top:8px"><span id="${pre}_must"></span><span id="${pre}_skip" class="row tight"></span></div>
     <p class="small faint" id="${pre}_hint" style="margin-top:6px"></p>
-    <details class="findadv" id="${pre}_adv"><summary>Search settings <span class="faint" id="${pre}_est"></span></summary>
+    <details class="findadv" id="${pre}_adv"><summary>Expert settings</summary>
       <div class="findadv_in">
-        ${(()=>{const a=findAdv();return FIND_ADV.map(([k,l,r,min,h])=>`<label title="${esc(h)}">${l} <span class="faint">(recommended ${r})</span><input class="input" type="number" inputmode="numeric" min="${min}" step="1" data-adv="${k}" value="${a[k]}"></label>`).join("")
-          +`<label title="Teams that draw supporters are tried with several supporter packages (heals, attack boosts, enemy debuffs...). Fewer packages make big searches faster.">Supporters to try<select class="select" data-adv="pkg">${FIND_PKG.map(([v,t])=>`<option value="${v}" ${a.pkg===v?"selected":""}>${t}</option>`).join("")}</select></label>`
-          +`<label class="check" title="Cards from past events that can't be obtained anymore, and the developer-only card. Only for Strong cards and Every card."><input type="checkbox" data-adv="unob" ${a.unob?"checked":""}> Include cards you can't get anymore</label>`;})()}
-        <div class="row tight" style="grid-column:1/-1"><button class="btn sm ghost" data-advreset="1">Back to recommended</button><span class="small faint">Hover a setting to see what it does. There is no limit: bigger numbers find more but take longer, and you can stop a search at any time.</span></div>
+        ${(()=>{const a=findCfg(tm);return FIND_ADV.map(([k,l,r,min,h])=>`<label title="${esc(h)}">${l} <span class="faint">(Normal: ${r})</span><input class="input" type="number" inputmode="numeric" min="${min}" step="1" data-adv="${k}" value="${a[k]}"></label>`).join("")
+          +`<label title="Teams that draw supporters are tried with several supporter packages (heals, attack boosts, enemy debuffs...), then the best teams get their supporters tuned one by one.">Supporters<select class="select" data-adv="pkg">${FIND_PKG.map(([v,t])=>`<option value="${v}" ${a.pkg===v?"selected":""}>${t}</option>`).join("")}</select></label>`
+          +`<label class="check" title="Cards from past events that can't be obtained anymore, and the developer-only card. Only for Every card."><input type="checkbox" data-adv="unob" ${a.unob?"checked":""}> Include cards you can't get anymore</label>`;})()}
+        <div class="row tight" style="grid-column:1/-1"><button class="btn sm ghost" data-advreset="1">Back to Normal</button><span class="small faint">Hover a setting to see what it does. Changing a number switches Search time to Custom.</span></div>
       </div></details>`;
 }
-function wireFindControls(pre,onGo,ctxCh){   // ctxCh: chapter id (story rewards from later chapters are left out)
-  const FO=Object.assign({pool:OWN.size>=3?"mine":"strong",src:""},S.ui.findOpts||{});
+function wireFindControls(pre,onGo,ctxCh,cap){   // ctxCh: chapter id (story rewards from later chapters are left out); cap: highest card level
+  const FO=Object.assign({pool:OWN.size>=3?"mine":"all",src:""},S.ui.findOpts||{});
+  if(FO.pool!=="mine"||OWN.size<3)FO.pool="all";
   let must=PENDING_MUST;PENDING_MUST=null;   // card menu "Find teams with it"
-  const pool=$("#"+pre+"_pool"),hint=$("#"+pre+"_hint");
+  if(must!=null)LEAVE_OUT.delete(must);
+  const pool=$("#"+pre+"_pool"),hint=$("#"+pre+"_hint"),tsel=$("#"+pre+"_time");
   const cur=()=>pool.querySelector(".on").dataset.p;
-  const setHint=()=>{const p=cur();hint.innerHTML=p==="mine"?""
-    :p==="strong"?"Starts from the cards in recommended, ranked and community teams, screens them against this fight and searches the best ones (see Search settings). Cards from this fight's recommended teams always take part."
-    :`Screens every card you can get against this fight, then tries every team of 3 from the best ones (see Search settings). Cards from this fight's recommended teams always take part, and Final polish tries every card in the best teams.${OWN.size<3?` Tip: <a href="#/cards">mark the cards you own</a> to search only teams you can build.`:""}`;};
-  const paintMust=()=>{$("#"+pre+"_must").innerHTML=must?`<span class="mustchip">${cchip(must)}<button class="xbtn sm" data-mx="1" aria-label="Remove the must-use card">${ic("x")}</button></span>`
+  const paintMust=()=>{$("#"+pre+"_must").innerHTML=must!=null?`<span class="mustchip">${cchip(must)}<button class="xbtn sm" data-mx="1" aria-label="Remove the must-use card">${ic("x")}</button></span>`
     :`<button class="btn ghost sm" data-mp="1">${ic("plus")}Must use a card</button>`;};
-  $("#"+pre+"_must").addEventListener("click",e=>{
-    if(e.target.closest("[data-mx]")){must=null;paintMust();return;}
-    if(e.target.closest("[data-mp]"))pickCard("Must use this card",id=>{must=id;paintMust();est();},{mine:cur()==="mine"});});
-  pool.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b||b.disabled)return;pool.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));S.ui.findOpts=Object.assign(FO,{pool:b.dataset.p});save();setHint();});
-  $("#"+pre+"_src").addEventListener("change",e=>{S.ui.findOpts=Object.assign(FO,{src:e.target.value});save();});
-  const adv=$("#"+pre+"_adv"),est=()=>{const e=findEstimate(cur(),$("#"+pre+"_src").value,must,ctxCh);
+  const paintSkip=()=>{$("#"+pre+"_skip").innerHTML=[...LEAVE_OUT].filter(id=>CARDS[id]).map(id=>`<span class="mustchip skipchip" title="Left out">${cchip(id)}<button class="xbtn sm" data-sx="${id}" aria-label="Use this card again">${ic("x")}</button></span>`).join("")
+    +`<button class="btn ghost sm" data-sp="1">Leave out a card</button>`;};
+  const est=()=>{const e=findEstimate(cur(),$("#"+pre+"_src").value,must,ctxCh,tsel.value,LEAVE_OUT.size);
     {const m=pre==="fb"&&S.opp.kind==="pvp"?oppTeams().length:1;if(m>1){e.battles*=m;e.secs*=m;}}   // several opponents: every team fights all of them
     const tm=e.secs<60?`${Math.max(5,Math.round(e.secs/5)*5)} seconds`:e.secs<3600?`${Math.round(e.secs/60)} minute${Math.round(e.secs/60)===1?"":"s"}`:`${(e.secs/3600).toFixed(1)} hours`;
-    $("#"+pre+"_est").textContent=`(${e.n} card${e.n===1?"":"s"}, about ${e.battles>=1e6?(e.battles/1e6).toFixed(1)+" million":Math.max(1,Math.round(e.battles/1000))+" thousand"} battles, roughly ${tm}${S.ui.findBps?" on this device":""})`;};
-  const advSet=e=>{const k=e.target.dataset.adv;if(!k)return;const a=findAdv();a[k]=k==="unob"?e.target.checked:k==="pkg"?e.target.value:+e.target.value;S.ui.findAdv=a;save();est();};
+    hint.innerHTML=`About ${tm}${S.ui.findBps?" on this device":""}: ${e.n.toLocaleString()} card${e.n===1?"":"s"}${e.n>e.keep?`, the best ${e.keep} after screening go into the full search`:""}.${cur()!=="mine"&&OWN.size<3?` <a href="#/cards">Mark your cards</a> to search only teams you can build.`:""}`;};
+  $("#"+pre+"_must").addEventListener("click",e=>{
+    if(e.target.closest("[data-mx]")){must=null;paintMust();est();return;}
+    if(e.target.closest("[data-mp]"))pickCard("Must use this card",id=>{must=id;LEAVE_OUT.delete(id);paintMust();paintSkip();est();},{mine:cur()==="mine"});});
+  $("#"+pre+"_skip").addEventListener("click",e=>{const x=e.target.closest("[data-sx]");if(x){LEAVE_OUT.delete(+x.dataset.sx);paintSkip();est();return;}
+    if(e.target.closest("[data-sp]"))pickCard("Leave this card out",id=>{if(id===must){must=null;paintMust();}LEAVE_OUT.add(id);paintSkip();est();},{mine:cur()==="mine",exclude:[...LEAVE_OUT]});});
+  pool.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b||b.disabled)return;pool.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));S.ui.findOpts=Object.assign(FO,{pool:b.dataset.p});save();est();});
+  $("#"+pre+"_src").addEventListener("change",e=>{S.ui.findOpts=Object.assign(FO,{src:e.target.value});save();est();});
+  $("#"+pre+"_lvl").addEventListener("change",e=>{S.ui.findOpts=Object.assign(FO,{lv:e.target.value==="mine"?"mine":"fixed"});save();});
+  const adv=$("#"+pre+"_adv");
+  const fill=()=>{const a=findCfg(tsel.value);adv.querySelectorAll("[data-adv]").forEach(x=>{const v=a[x.dataset.adv];if(x.type==="checkbox")x.checked=v;else x.value=v;});};
+  tsel.addEventListener("change",()=>{S.ui.findTime=tsel.value;save();fill();est();if(tsel.value==="custom")adv.open=true;});
+  const advSet=e=>{const k=e.target.dataset.adv;if(!k)return;
+    if(k==="unob"||k==="pkg"){const a=findAdv();a[k]=k==="unob"?e.target.checked:e.target.value;S.ui.findAdv=a;save();est();return;}
+    const a=findCfg(tsel.value);a[k]=+e.target.value;S.ui.findAdv=a;S.ui.findTime="custom";tsel.value="custom";save();est();};   // a changed number: the preset's numbers become Custom
   adv.addEventListener("change",e=>{advSet(e);const k=e.target.dataset.adv;if(k&&e.target.type==="number")e.target.value=findAdv()[k];});   // show the cleaned value (whole number, at least the minimum)
   adv.addEventListener("input",e=>{if(e.target.type==="number"&&e.target.value!=="")advSet(e);});
-  adv.addEventListener("click",e=>{if(!e.target.closest("[data-advreset]"))return;S.ui.findAdv=findAdvDefault();save();
-    adv.querySelectorAll("[data-adv]").forEach(x=>{const v=S.ui.findAdv[x.dataset.adv];if(x.type==="checkbox")x.checked=v;else x.value=v;});est();});
-  pool.addEventListener("click",()=>setTimeout(est,0));$("#"+pre+"_src").addEventListener("change",est);$("#"+pre+"_must").addEventListener("click",()=>setTimeout(est,400));
-  $("#"+pre+"_go").addEventListener("click",()=>onGo({pool:cur(),src:$("#"+pre+"_src").value,must,lvl:+$("#"+pre+"_lvl").value,adv:findAdv()}));
-  setHint();paintMust();est();
+  adv.addEventListener("click",e=>{if(!e.target.closest("[data-advreset]"))return;S.ui.findTime="normal";tsel.value="normal";save();fill();est();});
+  $("#"+pre+"_go").addEventListener("click",()=>{const lv=$("#"+pre+"_lvl").value,c=cap||20;
+    onGo({pool:cur(),src:$("#"+pre+"_src").value,must,lvl:lv==="mine"?c:Math.min(c,+lv),lvMine:lv==="mine",skip:[...LEAVE_OUT].filter(id=>id!==must),adv:findCfg(tsel.value),cap:c});});
+  paintMust();paintSkip();est();
 }
 function searchCard(ch,diff,lvl){
-  const mineOk=OWN.size>=3;
   return`<div class="card" id="srch">
     <div class="card_head"><div><h3>Find a team yourself</h3>
-      <div class="card_sub">Tries thousands of teams against this fight and re-checks the best ones. 10 to 60 seconds.</div></div></div>
-    ${findControls("sr",lvl,20)}
+      <div class="card_sub">Screens the cards against this fight, tries every team of 3 from the best ones, tunes their supporters and double-checks the winners.</div></div></div>
+    ${findControls("sr",Math.min(lvl,capOf(ch.id)),capOf(ch.id))}
     <div id="sr_out" style="margin-top:12px"></div>
   </div>`;
 }
 function wireSearch(ch,diff){
   if(!$("#sr_pool"))return;
-  wireFindControls("sr",o=>teamSearch({ed:chapterDeck(ch.id,diff),pool:o.pool,src:o.src,must:o.must,adv:o.adv,lvl:Math.min(capOf(ch.id),o.lvl),out:$("#sr_out"),btn:$("#sr_go"),ctx:{ch:ch.id,diff}}),ch.id);
+  wireFindControls("sr",o=>teamSearch({...o,ed:chapterDeck(ch.id,diff),out:$("#sr_out"),btn:$("#sr_go"),ctx:{ch:ch.id,diff}}),ch.id,capOf(ch.id));
 }
 
 // =====================================================================================
@@ -4059,111 +4104,230 @@ function diverseGroups(list,maxGroups,altsPer,cap=2){
   for(const g of rest){if(out.length>=Math.min(maxGroups,3))break;if(!near(g.members[0].team))out.push(g);}
   return out;
 }
-ACT.cancelSearch=()=>{cancelWork();toast("Search stopped.");};
-async function teamSearch({ed,eds,goal,pool,src,must,adv,lvl,out,btn,ctx,mode,baseline}){
-  const my=GEN;adv=adv||findAdv();
-  // several enemy teams (eds): each job runs against all of them; the score is the average win share, or the worst
-  // matchup (goal "worst", the average as tie-break). r.per keeps each matchup for the result rows.
+ACT.cancelSearch=()=>{cancelWork();};
+ACT.useLive=el=>{const j=J(el);if(!j)return;cancelWork();ACT.useTeam({dataset:{j:el.dataset.j}});};   // a "Best so far" team: stop the search (keeps the list), then load it
+// 95% range of a win rate from n battles (Wilson): lo = at least, hi = at most
+const wrLo=(p,n)=>{if(!n)return 0;const z=3.8416,d=1+z/n;return Math.max(0,(p+z/(2*n)-Math.sqrt(z*(p*(1-p)/n+z/(4*n*n))))/d);};
+const wrHi=(p,n)=>{if(!n)return 1;const z=3.8416,d=1+z/n;return Math.min(1,(p+z/(2*n)+Math.sqrt(z*(p*(1-p)/n+z/(4*n*n))))/d);};
+const trioKey=t=>t.slice().sort((a,b)=>a-b).join(",");
+// finder order: teams that can't be told apart from the best (95% ranges overlap, at most 1.5 points below) come first,
+// sorted by cards you own, easy-to-get cards, the lowest level needed, faster wins, fewer supporters; the rest by win rate
+function searchRank(list,chId,owned){
+  if(!list.length)return[];
+  const ids=t=>t.team.concat(teamDraws(t.team)?t.supp||[]:[]);
+  const top=list.reduce((a,t)=>!a||wrLo(t.wr,t.n)>wrLo(a.wr,a.n)?t:a,null);
+  const cut=Math.min(top.wr-.015,wrLo(top.wr,top.n)),inb=t=>t.wr>=top.wr-.015&&wrHi(t.wr,t.n)>=cut;
+  const tier=t=>(teamEase(ids(t))[0]>=2||rewardLate(ids(t),chId))?1:0;
+  const miss=t=>owned?t.team.filter(id=>!OWN.has(id)).length:0,turns=t=>t.w?t.tw/t.w:99;
+  return list.slice().sort((a,b)=>{const ia=inb(a),ib=inb(b);if(ia!==ib)return ia?-1:1;
+    if(ia){let d=miss(a)-miss(b);if(d)return d;d=tier(a)-tier(b);if(d)return d;
+      if(a.min!=null&&b.min!=null&&a.min!==b.min)return a.min-b.min;
+      d=teamEase(ids(a))[0]-teamEase(ids(b))[0];if(d)return d;
+      d=turns(a)-turns(b);if(Math.abs(d)>.3)return d;
+      d=ids(a).length-ids(b).length;if(d)return d;}
+    return b.wr-a.wr;});
+}
+async function teamSearch(o){
+  const{ed,eds,goal,pool,src,lvl,out,btn,ctx,mode,baseTeam}=o;
+  let must=o.must;
+  const adv=o.adv||findCfg("normal"),cap=o.cap||20,LV=o.lvMine&&Object.keys(S.ownLv||{}).length?S.ownLv:null,skip=new Set(o.skip||[]),more=o.more||0;
+  const my=GEN,chk=()=>{if(GEN!==my)throw"cancelled";};
+  // several enemy teams (eds): each job runs against all of them; the score is the average, or the worst matchup
+  // (goal "worst", the average as tie-break). r.per keeps each matchup for the result rows.
   const E=eds&&eds.length>1?eds:null,one=r=>(r.w+(mode==="pvp"?r.d*.5:0))/r.n;
-  const wrOf=r=>r.sc!=null?r.sc:one(r);
+  const wrOf=r=>r.sc!=null?r.sc:one(r),fitOf=r=>r.fs!=null?r.fs:r.f/r.n;   // fit: win 1 to 1.3 by speed, else 0.8 x enemy health removed
   const RJ=async(jobs,prog)=>{
-    if(!E)return runJobs(jobs,{ed},prog,mode);
+    if(!E)return runJobs(jobs,{ed,lv:LV},prog,mode);
     const xj=[];jobs.forEach((j,i)=>{for(let e=0;e<E.length;e++)xj.push({...j,k:i*E.length+e,e});});
-    const res=await runJobs(xj,{eds:E.map(x=>x.ed)},prog,mode),by=[];
-    for(const r of res){const i=Math.floor(r.k/E.length),e=r.k%E.length;const b=by[i]||(by[i]={k:jobs[i].k,w:0,l:0,d:0,n:0,per:Array(E.length).fill(0)});b.w+=r.w;b.l+=r.l;b.d+=r.d;b.n+=r.n;b.per[e]=one(r);}
-    return by.filter(Boolean).map(b=>{const avg=b.per.reduce((a,x)=>a+x,0)/E.length,worst=Math.min(...b.per);b.sc=goal==="worst"?worst+avg*.001:avg+worst*.001;return b;});
+    const res=await runJobs(xj,{eds:E.map(x=>x.ed),lv:LV},prog,mode),by=[],mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+    for(const r of res){const i=Math.floor(r.k/E.length),e=r.k%E.length;const b=by[i]||(by[i]={k:jobs[i].k,w:0,l:0,d:0,n:0,f:0,tw:0,dm:0,per:Array(E.length).fill(0),pf:Array(E.length).fill(0)});
+      b.w+=r.w;b.l+=r.l;b.d+=r.d;b.n+=r.n;b.f+=r.f;b.tw+=r.tw;b.dm+=r.dm;b.per[e]=one(r);b.pf[e]=r.f/r.n;}
+    return by.filter(Boolean).map(b=>{const av=mean(b.per),wo=Math.min(...b.per),fa=mean(b.pf),fw=Math.min(...b.pf);
+      b.sc=goal==="worst"?wo+av*.001:av+wo*.001;b.fs=goal==="worst"?fw+fa*.001:fa+fw*.001;b.nt=b.n;b.n=Math.round(b.n/E.length);return b;});
   };
   if(pool==="strong")await loadRanked();
-  // cards you could have: not unobtainable, allowed by the source option, and (in a chapter) no story reward from this chapter or later
-  const can=id=>{const c=CARDS[id];return c&&(pool==="mine"||((adv.unob||!unobtainable(c))&&findAllowed(c,src)))&&!(ctx&&ctx.ch&&rewardLate([id],ctx.ch));};
+  // cards you could have: not left out, not unobtainable, allowed by the source option, and (in a chapter) no story reward from this chapter or later
+  const can=id=>{const c=CARDS[id];return c&&!skip.has(id)&&(pool==="mine"||((adv.unob||!unobtainable(c))&&findAllowed(c,src)))&&!(ctx&&ctx.ch&&rewardLate([id],ctx.ch));};
   const allowed=new Set((pool==="mine"?[...OWN]:Object.keys(CARDS).map(Number)).filter(can));
-  let P=(pool==="mine"?[...OWN]:pool==="strong"?strongPool():Object.keys(CARDS).map(Number)).filter(id=>allowed.has(id));
-  if(must!=null){P=P.filter(id=>id!==must);if(!CARDS[must]){must=null;}}
+  if(must!=null&&!CARDS[must])must=null;
+  let P=(pool==="mine"?[...OWN]:pool==="strong"?strongPool():Object.keys(CARDS).map(Number)).filter(id=>allowed.has(id)&&id!==must);
   const pkgs=suppPkgs(allowed);
+  // PvP decks need exactly 4 supporters (online_battle.gd: "3 leaders + 4 supporters"): packages are filled up from the strongest supporters
+  const SUPC=mode==="pvp"?[...allowed].filter(id=>CARDS[id]&&suppInfo(CARDS[id])).sort((a,b)=>suppRank(CARDS[b])-suppRank(CARDS[a])||(REC_SUPP[b]||0)-(REC_SUPP[a]||0)).slice(0,30):[];
+  const fill=(p,team)=>{const x=(p||[]).filter(id=>!team.includes(id)).slice(0,4);if(mode==="pvp")for(const id of SUPC){if(x.length>=4)break;if(!team.includes(id)&&!x.includes(id))x.push(id);}return x;};
   btn.disabled=true;
-  const prog=(label,f)=>{out.innerHTML=`<div class="row between"><div class="small muted row tight"><span class="spin"></span>${label}</div><button class="btn xs ghost" data-act="cancelSearch">Stop</button></div><div class="progress" style="margin-top:8px"><i style="width:${Math.round(f*100)}%"></i></div>`;};
+  const live=new Map();let scored=[];   // live: every team with a real check so far (survives Stop); scored: the quick pass
+  const liveTop=k=>[...live.values()].sort((a,b)=>wrLo(b.wr,b.n)-wrLo(a.wr,a.n)||b.f-a.f).slice(0,k);
+  const rec=(r,team,supp)=>({team,supp,wr:wrOf(r),f:fitOf(r),n:r.n,w:r.w,l:r.l,d:r.d,tw:r.tw,dm:r.dm/(r.nt||r.n),per:r.per});
+  const note=(r,team,supp)=>{const k=trioKey(team),x=live.get(k);if(x&&x.n>r.n)return x;const t=rec(r,team,supp);live.set(k,t);return t;};
+  out.onclick=null;
+  out.innerHTML=`<div class="srun"><div class="row between"><div class="small muted row tight"><span class="spin"></span><span class="srun_l">Starting...</span></div><button class="btn xs ghost" data-act="cancelSearch">Stop</button></div><div class="progress" style="margin-top:8px"><i style="width:0%"></i></div><div class="srun_best"></div></div>`;
+  const prog=(label,f)=>{if(GEN!==my)return;const l=out.querySelector(".srun_l"),b=out.querySelector(".progress i");if(l)l.textContent=label;if(b)b.style.width=Math.round(Math.min(1,f)*100)+"%";};
+  const showLive=()=>{const el=out.querySelector(".srun_best");if(!el||GEN!==my)return;const top=liveTop(3);
+    el.innerHTML=top.length?`<div class="small faint" style="margin:10px 0 4px">Best so far</div>${top.map(t=>`<div class="row tight livebest">${t.team.map(id=>cchip(id,{own:true})).join("")}${pill(t.wr)}<span class="small faint">${t.n} battles</span><button class="btn xs" data-act="useLive" data-j="${jattr({team:t.team,supp:teamDraws(t.team)?(t.supp||[]).filter(id=>!t.team.includes(id)):[],ch:ctx&&ctx.ch,diff:ctx&&ctx.diff,lvl})}" title="Stops the search and loads this team">Use</button></div>`).join("")}`:"";};
+  const lvTxt=LV?"your card levels":`level ${lvl}`;
   try{
     let base=null;
-    if(baseline){prog("Checking your current team first...",0);const r=await RJ([{k:0,pd:baseline,seed:4242,n:250}],null);base=E?(goal==="worst"?Math.min(...r[0].per):r[0].per.reduce((a,x)=>a+x,0)/E.length):wrOf(r[0]);}
+    if(baseTeam){prog("Checking your current team first...",0);const r=await RJ([{k:0,ids:baseTeam.ids,supp:baseTeam.supp,lvl,seed:4242,n:250}],null);chk();base=wrOf(r[0]);}   // same levels as the candidates
+    // known teams first (this fight's recommended teams and their swaps that pass the options): instant best-so-far, and
+    // they take part in the double-check, so the search never ends below them
+    const seedT=[];
+    if(ctx&&ctx.ch){const seen=new Set();
+      for(const d of[ctx.diff||"hard","hard"])for(const t of recTeams(ctx.ch,d))for(const a of[t,...(t.alts||[])]){const tm=a.team;
+        if(!tm||seen.has(trioKey(tm))||!tm.every(id=>allowed.has(id)||id===must)||(must!=null&&!tm.includes(must)))continue;seen.add(trioKey(tm));
+        seedT.push({team:tm,supp:teamDraws(tm)?(a.supp||[]).filter(id=>allowed.has(id)&&!tm.includes(id)):[],min:!LV&&lvl>=cap&&a.min!=null?a.min:null});}}   // rated at the cap: its lowest level is known
+    if(seedT.length){seedT.length=Math.min(seedT.length,40);prog(`Checking ${seedT.length} known team${seedT.length>1?"s":""}...`,.01);
+      const r=await RJ(seedT.map((t,i)=>({k:i,ids:t.team,supp:t.supp,lvl,seed:9001,n:100})));chk();
+      for(const x of r)note(x,seedT[x.k].team,seedT[x.k].supp);showLive();}
     const keep=adv.keep+(must!=null?10:0);   // with a must-use card only pairs are searched, so more cards fit
-    const screen=async(list,tries,n,keepN,from,span)=>{   // each card in random trios (with the must-use card when set); keep the best
-      const rng=mulberry32(12345+list.length),jobs=[],sp=pkgs[0]||[];
+    const screen=async(list,tries,n,keepN,from,span)=>{   // each card in random trios (with the must-use card when set); keep the best by fitness
+      const rng=mulberry32(12345+list.length+more*7919),jobs=[],sp=pkgs[0]||[];
       for(const c of list)for(let r=0;r<tries;r++){const a=must!=null?must:list[Math.floor(rng()*list.length)],b=list[Math.floor(rng()*list.length)];if(a===c||b===c||a===b)continue;
-        jobs.push({k:c,ids:[c,a,b],supp:sp.filter(id=>id!==c&&id!==a&&id!==b),lvl,seed:31+r*997,n});}
-      const res=await RJ(jobs,(d,t)=>prog(`Screening ${list.length} cards...`,from+d/t*span));
-      const sc={};for(const r of res)sc[r.k]=(sc[r.k]||0)+wrOf(r);
-      return list.slice().sort((a,b)=>(sc[b]||0)-(sc[a]||0)).slice(0,keepN);
+        jobs.push({k:c,ids:[c,a,b],supp:fill(sp,[c,a,b]),lvl,seed:31+r*997+more*101,n});}
+      const res=await RJ(jobs,(d,t)=>prog(`Screening ${list.length} cards...`,from+d/t*span));chk();
+      const sc={},cnt={};for(const r of res){sc[r.k]=(sc[r.k]||0)+fitOf(r);cnt[r.k]=(cnt[r.k]||0)+1;}
+      const avg=c=>cnt[c]?sc[c]/cnt[c]:0;
+      return list.slice().sort((a,b)=>avg(b)-avg(a)).slice(0,keepN);
     };
     const P0=P.slice();
-    if(P.length>120)P=await screen(P,Math.max(3,Math.round(adv.tries*.6)),3,Math.max(90,keep*3),0,.12);
-    if(P.length>keep)P=await screen(P,adv.tries,4,keep,.12,.13);
+    if(P.length>120)P=await screen(P,Math.max(3,Math.round(adv.tries*.6)),3,Math.max(90,keep*3),.03,.1);
+    if(P.length>keep)P=await screen(P,adv.tries,4,keep,.13,.12);
     // cards from this fight's recommended teams are proven winners: they always join, so screening luck can't cut them
-    if(ctx&&ctx.ch&&pool!=="mine"){const inP=new Set(P);
+    if(ctx&&ctx.ch){const inP=new Set(P);
       for(const t of recTeams(ctx.ch,ctx.diff||"hard"))for(const tm of[t.team,...(t.alts||[]).map(a=>a.team)])for(const id of tm||[])
         if(!inP.has(id)&&allowed.has(id)&&id!==must){P.push(id);inP.add(id);}}
-    if(adv.wild>0){const inP=new Set(P),rest=P0.filter(id=>!inP.has(id));   // random extras from the cards that were cut
-      for(let i=0;i<adv.wild&&rest.length;i++)P.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);}
-    if(GEN!==my)return;
+    const xtra=Math.max(10,Math.round(adv.keep/2)),wild=adv.wild+(more?xtra:0);   // each "Search more teams" round: other screening dice plus random cut cards
+    if(wild>0){const inP=new Set(P),rest=P0.filter(id=>!inP.has(id));
+      for(let i=0;i<wild&&rest.length;i++)P.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);}
+    chk();
     if(P.length<(must!=null?2:3)){out.innerHTML=`<div class="callout">Not enough cards to search with these options. ${pool==="mine"?"Mark more cards as yours, or":"Try"} a wider source option.</div>`;return;}
-    // full search, streamed in batches: teams are generated as they run and only the best results are kept,
-    // so memory stays flat however many cards the player puts in
+    // full search, streamed in batches: teams are generated as they run and only the best results are kept
     const nT=must!=null?P.length*(P.length-1)/2:P.length*(P.length-1)*(P.length-2)/6;
     const pk=adv.pkg==="none"?[[]]:adv.pkg==="best"?[pkgs[0]||[]]:pkgs;
     function* teams(){
       if(must!=null){for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)yield[must,P[i],P[j]];return;}
       for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)for(let m=j+1;m<P.length;m++)yield[P[i],P[j],P[m]];
     }
-    const KEEP_BEST=3000,BATCH=60000,tq=performance.now();
-    let scored=[],done=0,tDone=0,tPend=0,batch=[];   // done = battles setups run; tDone/tPend = teams finished / in this batch
+    const KEEP_BEST=3000,BATCH=8000,tq=performance.now(),promoted=new Set();
+    let done=0,tDone=0,tPend=0,batch=[];   // done = battle setups run; tDone/tPend = teams finished / in this batch
     const fmtT=x=>x<60?`${Math.max(1,Math.round(x))} s`:x<3600?`${Math.round(x/60)} min`:`${(x/3600).toFixed(1)} h`;
     const flush=async()=>{
       const res=await RJ(batch,(d,t)=>{const el=(performance.now()-tq)/1000,cnt=tDone+Math.round(d/t*tPend),f=Math.min(1,cnt/Math.max(1,nT));
-        prog(`Trying every team of 3: ${cnt.toLocaleString()} of ${Math.round(nT).toLocaleString()}${el>3&&cnt?`, about ${fmtT(el/cnt*Math.max(0,nT-cnt))} left`:""}...`,.25+f*.5);});
-      if(GEN!==my)throw"cancelled";
-      for(const r of res){const j=batch[r.k];const wr=wrOf(r);if(wr>0)scored.push({team:j.team,supp:j.supp,wr,per:r.per});}
-      if(scored.length>KEEP_BEST*2){scored.sort((a,b)=>b.wr-a.wr);scored.length=KEEP_BEST;}
+        prog(`Trying every team of 3: ${cnt.toLocaleString()} of ${Math.round(nT).toLocaleString()}${el>3&&cnt?`, about ${fmtT(el/cnt*Math.max(0,nT-cnt))} left`:""}...`,.25+f*.4);});
+      chk();
+      for(const r of res){const j=batch[r.k];scored.push(rec(r,j.team,j.supp));}
+      scored.sort((a,b)=>b.f-a.f);if(scored.length>KEEP_BEST)scored.length=KEEP_BEST;
       done+=batch.length;tDone+=tPend;tPend=0;batch=[];
+      // a quick-pass 100% means little (a 70% team wins 8 of 8 one time in 17): the 2 best new teams get 100 battles now
+      const pr=[];for(const s of scored){if(pr.length>=2||promoted.size>=12)break;const k=trioKey(s.team);if(promoted.has(k)||live.has(k))continue;promoted.add(k);pr.push(s);}
+      if(pr.length){const r=await RJ(pr.map((s,i)=>({k:i,ids:s.team,supp:s.supp,lvl,seed:4243,n:100})));chk();r.forEach(x=>note(x,pr[x.k].team,pr[x.k].supp));showLive();}
     };
     for(const team of teams()){
       const use=teamDraws(team)?pk:[[]];   // supporters can't matter if no leader draws them
-      for(const p of use)batch.push({k:batch.length,team,ids:team,supp:p.filter(id=>!team.includes(id)),lvl,seed:5,n:adv.quickN});
+      const sk=new Set();for(const p of use){const sp=fill(p,team),kk=sp.join();if(sk.has(kk))continue;sk.add(kk);batch.push({k:batch.length,team,ids:team,supp:sp,lvl,seed:5,n:adv.quickN});}
       tPend++;
       if(batch.length>=BATCH)await flush();
     }
     if(batch.length)await flush();
-    if(GEN!==my)return;
     {const sec=(performance.now()-tq)/1000;if(sec>1){const bps=done*adv.quickN*(E?E.length:1)/sec;S.ui.findBps=Math.round(S.ui.findBps?S.ui.findBps*.5+bps*.5:bps);save();}}   // for the time estimate
-    scored.sort((a,b)=>b.wr-a.wr);
     const seen=new Set(),uniq=[];
-    for(const r of scored){if(r.wr<=0)break;const key=r.team.slice().sort((a,b)=>a-b).join(",");if(seen.has(key))continue;seen.add(key);uniq.push(r);if(uniq.length>=300)break;}
-    if(adv.polish>0&&uniq.length){   // final polish: try every allowed card in each slot of the 10 best teams
-      const A=[...allowed],key=t=>t.slice().sort((a,b)=>a-b).join(","),known=new Set(uniq.map(r=>key(r.team)));
-      let base=uniq.slice(0,adv.polishTeams);
-      for(let round=1;round<=adv.polish&&base.length;round++){
+    for(const r of scored){const k=trioKey(r.team);if(seen.has(k))continue;seen.add(k);uniq.push(r);if(uniq.length>=300)break;}
+    if(adv.polish>0&&uniq.length){   // final polish: try every allowed card in each slot of the best teams
+      const A=[...allowed],known=new Set(uniq.map(r=>trioKey(r.team)));
+      let pb=uniq.slice(0,adv.polishTeams);
+      for(let round=1;round<=adv.polish&&pb.length;round++){
         const pj=[];
-        for(const t of base)for(let sl=0;sl<3;sl++){if(must!=null&&t.team[sl]===must)continue;
-          for(const id of A){if(t.team.includes(id))continue;const team=t.team.slice();team[sl]=id;const kk=key(team);if(known.has(kk))continue;known.add(kk);
-            const sp=teamDraws(team)?((t.supp&&t.supp.length?t.supp:pkgs[0])||[]).filter(x=>!team.includes(x)):[];
+        for(const t of pb)for(let sl=0;sl<3;sl++){if(must!=null&&t.team[sl]===must)continue;
+          for(const id of A){if(t.team.includes(id))continue;const team=t.team.slice();team[sl]=id;const kk=trioKey(team);if(known.has(kk))continue;known.add(kk);
+            const sp=fill(teamDraws(team)?(t.supp&&t.supp.length?t.supp:pkgs[0]):[],team);
             pj.push({k:pj.length,team,ids:team,supp:sp,lvl,seed:5,n:adv.quickN});}}
-        const pr=await RJ(pj,(d,t)=>prog(`Final polish${adv.polish>1?` (round ${round} of ${adv.polish})`:""}: every card in every slot of the best ${base.length} teams, ${pj.length.toLocaleString()} teams...`,.75+(round-1+d/t)/adv.polish*.1));
-        if(GEN!==my)return;
-        const found=pr.map(r=>({team:pj[r.k].team,supp:pj[r.k].supp,wr:wrOf(r),per:r.per})).filter(x=>x.wr>0).sort((a,b)=>b.wr-a.wr).slice(0,80);
-        uniq.push(...found);uniq.sort((a,b)=>b.wr-a.wr);
-        const cut=uniq[Math.min(uniq.length,adv.polishTeams)-1];base=found.filter(f=>f.wr>=cut.wr).slice(0,adv.polishTeams);   // next round starts from new teams that reach the top
+        const pr=await RJ(pj,(d,t)=>prog(`Final polish${adv.polish>1?` (round ${round} of ${adv.polish})`:""}: every card in every slot of the best ${pb.length} teams, ${pj.length.toLocaleString()} teams...`,.65+(round-1+d/t)/adv.polish*.1));
+        chk();
+        const found=pr.map(r=>rec(r,pj[r.k].team,pj[r.k].supp)).sort((a,b)=>b.f-a.f).slice(0,80);
+        uniq.push(...found);uniq.sort((a,b)=>b.f-a.f);
+        const cut=uniq[Math.min(uniq.length,adv.polishTeams)-1];pb=found.filter(f=>f.f>=cut.f).slice(0,adv.polishTeams);   // next round starts from new teams that reach the top
       }
     }
-    if(!uniq.length){out.innerHTML=`<div class="callout warn"><b>Nothing won in the quick pass.</b> This fight is very hard for these cards${pool==="mine"?". Try \"Strong cards\" or \"Every card\" to see what would work":pool==="strong"?". Try \"Every card\" for unusual picks":""}, or raise the card level.</div>`;return;}
-    const val=[],vs=new Set();
-    for(const g of diverseGroups(uniq,Math.ceil(adv.checkTeams/5),5,3))for(const r of g.members){const key=r.team.slice().sort((a,b)=>a-b).join(",");if(!vs.has(key)){vs.add(key);val.push(r);}}
-    const vjobs=val.map((r,i)=>({k:i,ids:r.team,supp:r.supp,lvl,seed:(1+Math.floor(Math.random()*2e9))>>>0,n:adv.checkN}));
-    const fin=await RJ(vjobs,(d,t)=>prog(`Double-checking the best ${val.length} teams...`,.85+d/t*.15));
-    if(GEN!==my)return;
-    const res=rankTeams(fin.map(r=>({...val[r.k],wr:E?(goal==="worst"?Math.min(...r.per):r.per.reduce((a,x)=>a+x,0)/E.length):wrOf(r),per:r.per})).sort((a,b)=>b.wr-a.wr));
-    const groups=diverseGroups(res,6,8).map(g=>({team:g.members[0].team,supp:g.members[0].supp,wr:g.members[0].wr,per:g.members[0].per,lead:g.pair,alts:g.members.slice(1)}));
-    out.innerHTML=`${base!=null?`<div class="callout ${groups[0]&&groups[0].wr>base+.02?"good":""}" style="margin-bottom:10px">Your current team: <b>${pct(base)}</b>. ${groups[0]&&groups[0].wr>base+.02?`The best team below wins ${pct(groups[0].wr)}.`:"Nothing found clearly beats it."}</div>`:""}
-      <div class="small muted" style="margin-bottom:8px">Best teams found at level ${lvl}${pool==="mine"?" from your cards":pool==="all"?" from every card":""}${must!=null?` with ${esc(shortName(CARDS[must]))}`:""}${src?` (${esc(FIND_SRC.find(x=>x[0]===src)[1].toLowerCase())})`:""}${E?`, ${goal==="worst"?"rated by the worst":"rated by the average"} of ${E.length} opponents`:""}${mode==="pvp"?" (a draw counts as half a win)":""}:</div>
-      <div class="stack">${groups.map((t,i)=>teamRowHtml(t,{best:i===0,ch:ctx&&ctx.ch,diff:ctx&&ctx.diff,lvl,eds:E})).join("")}</div>`;
-  }catch(e){out.innerHTML=e==="cancelled"?`<div class="small faint">Search stopped.</div>`:`<div class="callout warn">The search stopped: ${esc(e&&e.message||e)}</div>`;}
+    // supporter tuning: the best drawing teams try each strong supporter alone (and none, and their package), then pairs,
+    // threes and fours of their 4 best singles; same dice for every option, fewer supporters win ties
+    const tt=adv.pkg==="none"?[]:uniq.filter(t=>teamDraws(t.team)).slice(0,adv.tune);
+    if(tt.length){
+      const sc=[...new Set(pkgs.slice(0,5).flatMap(p=>p.slice(0,2)).concat([...allowed].filter(id=>REC_SUPP[id]&&CARDS[id]&&suppInfo(CARDS[id])).sort((a,b)=>REC_SUPP[b]-REC_SUPP[a]).slice(0,4)))];
+      const tune=async(cfgs,label,f0)=>{const jobs=[];tt.forEach((t,i)=>cfgs(t,i).forEach(s=>jobs.push({k:jobs.length,i,ids:t.team,supp:s,lvl,seed:77,n:24})));
+        const r=await RJ(jobs,(d,n)=>prog(label,f0+d/n*.035));chk();
+        const by=tt.map(()=>[]);for(const x of r){const j=jobs[x.k];by[j.i].push({s:j.supp,v:fitOf(x)-.002*j.supp.length,r:x});}return by;};
+      const pvp=mode==="pvp";   // PvP keeps 4 supporters: try every strong card in each of the 4 slots instead
+      const one1=await tune(t=>{if(pvp){const cur=fill(t.supp,t.team),c=[cur];for(let i=0;i<cur.length;i++)for(const id of sc)if(!cur.includes(id)&&!t.team.includes(id)){const x=cur.slice();x[i]=id;c.push(x);}return c;}
+        const c=[[],(t.supp||[]).slice()];for(const id of sc)if(!t.team.includes(id))c.push([id]);return c;},`Tuning supporters for the best ${tt.length} teams...`,.75);
+      const one2=pvp?tt.map(()=>[]):await tune((t,i)=>{const s=one1[i].filter(x=>x.s.length===1).sort((a,b)=>b.v-a.v).slice(0,4).map(x=>x.s[0]),c=[];
+        for(let a=0;a<s.length;a++)for(let b=a+1;b<s.length;b++)c.push([s[a],s[b]]);if(s.length>=3)c.push(s.slice(0,3));if(s.length>=4)c.push(s.slice(0,4));return c;},"Tuning supporters: pairs, threes and fours...",.785);
+      tt.forEach((t,i)=>{const b=one1[i].concat(one2[i]).sort((a,b)=>b.v-a.v)[0];if(b)Object.assign(t,rec(b.r,t.team,b.s));});
+      uniq.sort((a,b)=>b.f-a.f);
+    }
+    // double-check in rounds of 10 with the same dice for every team; stop once 5 clearly different teams (at most one
+    // card in common) won every battle: more teams like that can't be told apart by win rate anyway
+    const val=[],vs=new Set(),add=r=>{const k=trioKey(r.team);if(!vs.has(k)){vs.add(k);val.push(r);}};
+    seedT.forEach(add);liveTop(12).forEach(add);
+    for(const g of diverseGroups(uniq,Math.ceil(adv.checkTeams/5),5,3))for(const r of g.members)add(r);
+    val.length=Math.min(val.length,adv.checkTeams+12+seedT.length);
+    const seedC=(1+Math.floor(Math.random()*2e9))>>>0,fin=[],perf=[];let ceiling=false;
+    for(let i=0;i<val.length&&!ceiling;i+=10){
+      const part=val.slice(i,i+10);
+      const r=await RJ(part.map((t,j)=>({k:j,ids:t.team,supp:t.supp||[],lvl,seed:seedC,n:adv.checkN})),(d,n)=>prog(`Double-checking the best teams: ${Math.min(val.length,i+Math.round(d/n*part.length))} of ${val.length}, ${adv.checkN} battles each...`,.82+(i+d/n*part.length)/val.length*.13));
+      chk();
+      for(const x of r){const t=rec(x,part[x.k].team,part[x.k].supp||[]);if(part[x.k].min!=null)t.min=part[x.k].min;live.set(trioKey(t.team),t);fin.push(t);
+        if(adv.checkN>=100&&t.wr>=1&&perf.every(p=>p.team.filter(id=>t.team.includes(id)).length<=1))perf.push(t);}
+      showLive();if(perf.length>=5)ceiling=true;
+    }
+    for(const t of o.prev||[]){const k=trioKey(t.team);if(!fin.some(x=>trioKey(x.team)===k))fin.push(t);}   // earlier rounds of "Search more teams"
+    const owned=OWN.size>=3&&pool!=="mine";
+    let res=searchRank(fin,ctx&&ctx.ch,owned);
+    // lowest level: for the 6 best teams, the lowest level (all 3 leaders) that still wins about as often (within 5
+    // points, at least 50%), found by halving the range with 100 battles a step
+    if(!LV&&lvl>1){const top=res.slice(0,6).filter(t=>t.wr>=.5&&t.min==null);
+      if(top.length){const lo=top.map(()=>1),hi=top.map(()=>lvl),tgt=top.map(t=>Math.max(.5,t.wr-.05));
+        for(let step=0;step<6;step++){const jobs=[];top.forEach((t,i)=>{if(lo[i]<hi[i])jobs.push({k:i,ids:t.team,supp:t.supp||[],lvl:Math.floor((lo[i]+hi[i])/2),seed:seedC,n:100});});if(!jobs.length)break;
+          const r=await RJ(jobs,(d,n)=>prog("Finding the lowest level the best teams need...",.95+(step+d/n)/6*.05));chk();
+          for(const x of r){const j=jobs.find(q=>q.k===x.k);if(wrOf(x)>=tgt[x.k])hi[x.k]=j.lvl;else lo[x.k]=j.lvl+1;}}
+        top.forEach((t,i)=>t.min=hi[i]);res=searchRank(fin,ctx&&ctx.ch,owned);}}
+    const bestWr=Math.max(0,...res.map(t=>t.wr));
+    // nothing wins most battles: show the closest teams anyway and what would change it
+    let weak="";
+    if(bestWr<.5){
+      let capTxt="";
+      if(!LV&&lvl<cap&&res.length){const r=await RJ(res.slice(0,3).map((t,i)=>({k:i,ids:t.team,supp:t.supp||[],lvl:cap,seed:seedC,n:100})),(d,n)=>prog(`Checking the closest teams at level ${cap}...`,.99));chk();
+        capTxt=` At level ${cap} the best of them wins ${pct(Math.max(...r.map(wrOf)))}.`;}
+      const b=res[0],lossTxt=b&&!E?` It lost ${b.l} of ${b.n} battles outright and ran out of turns in ${b.d}.`:"";
+      const again=[];
+      if(!LV&&lvl<cap)again.push([{lvl:cap},`Search at level ${cap}`]);
+      if(pool==="mine")again.push([{pool:"all"},"Search every card"]);
+      if(must!=null)again.push([{must:null},`Search without ${shortName(CARDS[must])}`]);
+      if(src)again.push([{src:""},"Search any source"]);
+      if(skip.size)again.push([{skip:[]},"Search without leaving cards out"]);
+      weak=`<div class="callout warn" style="margin-bottom:10px"><b>No team won most of its battles.</b> The closest ones are below; the best removes about ${b?Math.round(b.dm*100):0}% of the enemy's health on average.${lossTxt}${capTxt}
+        ${again.length?`<div class="row tight" style="margin-top:8px">${again.map(([ov,l])=>`<button class="btn sm" data-again="${esc(JSON.stringify(ov))}">${esc(l)}</button>`).join("")}</div>`:""}</div>`;
+    }
+    const groups=diverseGroups(res,6,8).map(g=>({...g.members[0],lead:g.pair,alts:g.members.slice(1).map(a=>({...a,min_level:a.min}))}));
+    const b0=groups[0],moe=b0&&b0.n?Math.max(1,Math.round(196*Math.sqrt(b0.wr*(1-b0.wr)/b0.n))):0;
+    const by=[owned?"cards you own":"",LV?"":"lowest level needed","easiest cards"].filter(Boolean).join(", ");
+    const prevWr=o.prev&&o.prev.length?Math.max(...o.prev.map(t=>t.wr)):null,better=prevWr!=null&&bestWr>prevWr+.005;
+    out.innerHTML=`${base!=null?`<div class="callout ${b0&&b0.wr>base+.02?"good":""}" style="margin-bottom:10px">Your current team at ${lvTxt}: <b>${pct(base)}</b>. ${b0&&b0.wr>base+.02?`The best team below wins ${pct(b0.wr)}.`:"Nothing found clearly beats it."}</div>`:""}${weak}
+      ${ceiling?`<div class="callout good" style="margin-bottom:10px"><b>${perf.length} clearly different teams won all ${adv.checkN} battles</b>, so the search stopped there. Teams that always win are sorted by ${by}.</div>`:""}
+      ${more&&prevWr!=null?`<div class="small muted" style="margin-bottom:8px">${better?`Round ${more+1} found a better team: ${pct(bestWr)}, up from ${pct(prevWr)}.`:`No better team in round ${more+1}.`}</div>`:""}
+      <div class="small muted" style="margin-bottom:8px">Best teams at ${lvTxt}${pool==="mine"?" from your cards":" from every card"}${must!=null?` with ${esc(shortName(CARDS[must]))}`:""}${src?` (${esc(FIND_SRC.find(x=>x[0]===src)[1].toLowerCase())})`:""}${skip.size?`, ${skip.size} card${skip.size>1?"s":""} left out`:""}${E?`, ${goal==="worst"?"rated by the worst":"rated by the average"} of ${E.length} opponents`:""}${mode==="pvp"?" (a draw counts as half a win)":""}. ${adv.checkN} battles each${b0&&!ceiling&&b0.wr<1?`, good to about plus or minus ${moe}%`:""}.</div>
+      <div class="stack">${groups.map((t,i)=>teamRowHtml(t,{best:i===0&&bestWr>=.5,ch:ctx&&ctx.ch,diff:ctx&&ctx.diff,lvl,eds:E})).join("")}</div>
+      <div class="row tight" style="margin-top:12px"><button class="btn sm ghost" data-again="${esc(JSON.stringify({more:more+1}))}">${ic("search")}Search more teams</button><span class="small faint">Screens again with other dice, adds ${xtra} cards it cut and keeps these results.</span></div>`;
+    out.onclick=e=>{const b=e.target.closest("[data-again]");if(!b||btn.disabled)return;const ov=JSON.parse(b.dataset.again);
+      if(ov.more)ov.prev=res;else{ov.more=0;ov.prev=null;}
+      teamSearch({...o,...ov});};
+  }catch(e){
+    if(e==="cancelled"){   // Stop keeps what was found so far
+      let top=liveTop(3),rough=top.some(t=>t.n<100);
+      if(!top.length&&scored.length){top=scored.slice(0,3);rough=true;}
+      out.innerHTML=top.length?`<div class="small muted" style="margin-bottom:8px">Search stopped. Best teams so far${rough?" (some had only a few battles, so those numbers are rough)":""}:</div>
+        <div class="stack">${top.map((t,i)=>teamRowHtml(t,{best:i===0&&t.wr>=.5,ch:ctx&&ctx.ch,diff:ctx&&ctx.diff,lvl,eds:E})).join("")}</div>`:`<div class="small faint">Search stopped.</div>`;
+    }else out.innerHTML=`<div class="callout warn">The search stopped: ${esc(e&&e.message||e)}</div>`;
+  }
   finally{btn.disabled=false;}
 }
 
@@ -4190,7 +4354,7 @@ function pageTeam(){
   const auto=AUTO_RUN;AUTO_RUN=false;
   if(auto&&auto!=="none")setTimeout(()=>{
     if(auto==="eval")ACT.evalAll($('[data-act="evalAll"]'));
-    else if(auto==="pvp"){if(S.team.supp.length===4)ACT.pvpCheck($('[data-act="pvpCheck"]'));else toast("PvP check needs exactly 4 supporters. Fill the supporter slots, then run it from More with this team.");}
+    else if(auto==="pvp"){if(S.team.supp.length===4||!S.team.leaders.some(id=>id!=null&&drawsSupporters(id)))ACT.pvpCheck($('[data-act="pvpCheck"]'));else toast("PvP check needs exactly 4 supporters. Fill the supporter slots, then run it from More with this team.");}
     else runSim();
   },60);
 }
@@ -4210,9 +4374,9 @@ function slotHtml(t,id,role,idx,side){
 }
 const sideTeam=side=>side==="opp"?S.opp.pvp:S.team;
 function starterTeam(){   // a sensible team to start from: the current chapter's best, else the best one-team pick
-  if(S.opp.kind==="chapter"){const t=rankTeams(recTeams(S.opp.ch,S.opp.diff).length?recTeams(S.opp.ch,S.opp.diff):recTeams(S.opp.ch,"hard"),S.opp.ch)[0];if(t)return{team:t.team,supp:teamDraws(t.team)?t.supp:[],why:`the best known team for ${chName(CHM[S.opp.ch])}`};}
+  if(S.opp.kind==="chapter"){const t=rankTeams(recTeams(S.opp.ch,S.opp.diff).length?recTeams(S.opp.ch,S.opp.diff):recTeams(S.opp.ch,"hard"),S.opp.ch)[0];if(t)return{team:t.team,supp:teamDraws(t.team)?t.supp:[],lvl:REC_LEVEL((CHM[S.opp.ch]||{}).season||1),why:`the best known team for ${chName(CHM[S.opp.ch])}`};}
   const w=WIDE.slice().sort((a,b)=>(b.clears-a.clears)||(b.mean-a.mean))[0];
-  return w?{team:w.team,supp:teamDraws(w.team)?w.supp:[],why:"a team that clears most of Season 1"}:null;
+  return w?{team:w.team,supp:teamDraws(w.team)?w.supp:[],lvl:REC_LEVEL(1),why:"a team that clears most of Season 1"}:null;
 }
 function renderTeamPanel(){
   const t=S.team,el=$("#team_panel");if(!el)return;
@@ -4227,7 +4391,7 @@ function renderTeamPanel(){
       <div class="row tight">${S.opp.kind==="pvp"&&(nL||(S.opp.pvp.leaders||[]).some(x=>x!=null))?`<button class="btn sm ghost" data-act="swapTeams" title="Your team becomes the opponent and the opponent becomes your team, with levels and supporters">⇄ Swap sides</button>`:""}${nL?`<select class="select" id="setall" aria-label="Set every level" style="padding:6px 10px"><option value="">Set all levels</option>${Object.keys(S.ownLv).length?'<option value="mine">My levels</option>':""}${[1,5,10,15,20].map(x=>`<option>${x}</option>`).join("")}</select>
       <button class="btn sm ghost" data-act="clearTeam">Clear</button>`:""}</div></div>
     ${st?`<div class="row between starter" style="margin-bottom:10px"><span class="small muted">Empty. Start from ${esc(st.why)}?</span>
-      <button class="btn sm" data-act="useTeam" data-j="${jattr({team:st.team,supp:st.supp,lvl:10,auto:"none"})}">${ic("plus")}Load it</button></div>`:""}
+      <button class="btn sm" data-act="useTeam" data-j="${jattr({team:st.team,supp:st.supp,lvl:st.lvl,auto:"none"})}">${ic("plus")}Load it</button></div>`:""}
     <div class="slots">${t.leaders.map((id,i)=>slotHtml(t,id,"L",i,"you")).join("")}</div>
     <h3 style="margin-top:18px">Supporters <span class="faint" style="font-weight:700;font-size:14px">up to 4</span></h3>
     <p class="small muted" style="margin:4px 0 10px">${suppNote}</p>
@@ -4274,7 +4438,7 @@ function renderOppPanel(){
   }else{
     const t=o.pvp;
     body=`<div class="row between" style="gap:8px;flex-wrap:wrap;margin:10px 0"><p class="small muted" style="margin:0;flex:1;min-width:200px">Both sides use player levels, and a battle that hits 30 turns counts as a draw, like ranked.</p>
-      <div class="row tight">${SKIN&&SKIN.scan?`<button class="btn sm ghost" data-act="scanOpen">${ic("search")}Read a screenshot</button>`:""}${(t.leaders||[]).some(x=>x!=null)||(t.supp||[]).length?`<button class="btn sm ghost" data-act="clearOpp">Clear</button>`:""}</div></div>
+      <div class="row tight">${(t.leaders||[]).some(x=>x!=null)?`<select class="select" id="oppsetall" aria-label="Set every opponent level" style="padding:6px 10px"><option value="">Set all levels</option>${[1,5,10,15,20].map(x=>`<option>${x}</option>`).join("")}</select>`:""}${SKIN&&SKIN.scan?`<button class="btn sm ghost" data-act="scanOpen">${ic("search")}Read a screenshot</button>`:""}${(t.leaders||[]).some(x=>x!=null)||(t.supp||[]).length?`<button class="btn sm ghost" data-act="clearOpp">Clear</button>`:""}</div></div>
     <div class="slots">${t.leaders.map((id,i)=>slotHtml(t,id,"L",i,"opp")).join("")}</div>
     <details style="margin-top:10px" id="opp_supp" ${S.ui.oppSuppOpen?"open":""}><summary class="small" style="cursor:pointer;color:var(--text2);font-weight:800">Their supporters (${t.supp.length}/4)</summary>
       <div class="slots" style="margin-top:8px">${t.supp.map((id,i)=>slotHtml(t,id,"S",i,"opp")).join("")}${t.supp.length<4?slotHtml(t,null,"S",0,"opp"):""}</div></details>
@@ -4288,6 +4452,8 @@ function renderOppPanel(){
   const sel=$("#opp_ch");if(sel){sel.addEventListener("change",e=>{S.opp.ch=e.target.value;if(!CHM[S.opp.ch].hard.length)S.opp.diff="normal";save();renderOppPanel();renderAdvanced();clearResult();});
     sel.insertAdjacentHTML("afterend",`<button class="btn sm ghost chstep" data-act="oppStep" data-d="1" aria-label="Next chapter" title="Next chapter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></button>`);}
   const ds=$("#opp_supp");if(ds)ds.addEventListener("toggle",()=>{S.ui.oppSuppOpen=ds.open;save();});
+  const osa=$("#oppsetall");if(osa)osa.addEventListener("change",e=>{const v=+e.target.value,t=S.opp.pvp;if(!v||!t)return;
+    for(const id of t.leaders)if(id!=null)t.levels[id]=v;save();renderOppPanel();clearResult();});
 }
 ACT.clearOpp=()=>{const prev=JSON.stringify([S.opp.pvp,S.opp.more]);S.opp.pvp={leaders:[null,null,null],supp:[],levels:{}};S.opp.more=[];save();renderOppPanel();renderTeamPanel();clearResult();
   toast("Opponent cleared.",()=>{[S.opp.pvp,S.opp.more]=JSON.parse(prev);save();renderOppPanel();renderTeamPanel();});};
@@ -4296,6 +4462,7 @@ const blankTeam=()=>({leaders:[null,null,null],supp:[],levels:{}});
 const teamOk=t=>!!t&&(t.leaders||[]).some(id=>id!=null&&CARDS[id]);
 function oppMore(){if(!Array.isArray(S.opp.more))S.opp.more=[];return S.opp.more;}
 function oppTeams(){return[S.opp.pvp,...oppMore()].filter(teamOk);}   // every opponent team, the edited one first
+function oppFix(){if(S.opp.kind==="pvp"&&!teamOk(S.opp.pvp)&&oppMore().length){S.opp.pvp=oppMore().shift();save();renderOppPanel();}}   // empty edited slot: edit the next team
 const oppChanged=()=>{save();renderOppPanel();renderAdvanced();clearResult();};
 const oppUndo=()=>{const prev=JSON.stringify([S.opp.kind,S.opp.pvp,S.opp.more]);return()=>{[S.opp.kind,S.opp.pvp,S.opp.more]=JSON.parse(prev);if(PAGE==="team")oppChanged();else save();};};
 ACT.oppAddNew=()=>{if(teamOk(S.opp.pvp))oppMore().push(S.opp.pvp);S.opp.pvp=blankTeam();oppChanged();};
@@ -4323,7 +4490,7 @@ ACT.oppDiff=el=>{S.opp.diff=el.dataset.d;save();renderOppPanel();renderAdvanced(
 let SIM_BUSY=false;
 function renderRunPanel(){
   const el=$("#run_panel");if(!el)return;
-  const mine=S.team.leaders.every(x=>x!=null),oppOk=S.opp.kind!=="pvp"||(S.opp.pvp.leaders||[]).some(x=>x!=null),ready=mine&&oppOk;
+  const mine=S.team.leaders.every(x=>x!=null),oppOk=S.opp.kind!=="pvp"||oppTeams().length>0,ready=mine&&oppOk;
   el.innerHTML=`<div class="row between"><div><h3><span class="stepn">3</span>${ready?esc(oppLabel()):"Simulate"}</h3><div class="card_sub ${ready?"":"needs"}">${ready?`${S.simN} battles`:!mine?`Needs ${3-S.team.leaders.filter(x=>x!=null).length} more leader${S.team.leaders.filter(x=>x!=null).length===2?"":"s"}`:"Needs an opponent leader"}</div></div>
     <button class="btn primary lg${SIM_BUSY?" busy":""}" id="runbtn" data-act="runSim" ${ready&&!SIM_BUSY?"":"disabled"}>${ic("play")}${SIM_BUSY?"Running...":"Simulate"}</button></div>
     <div id="run_prog" style="margin-top:12px;${SIM_BUSY?"":"display:none"}" class="progress"><i></i></div>`;
@@ -4336,53 +4503,78 @@ function clearResult(keepTools){const r=$("#result_panel");if(r)r.innerHTML="";i
 function oppLabel(){
   if(S.opp.kind==="chapter"){const ch=CHM[S.opp.ch];return`Season ${ch.season||1} ${chName(ch)} (${S.opp.diff==="hard"?"EXTREME":"Normal"})`;}
   const L=(S.opp.pvp&&S.opp.pvp.leaders||[]).filter(id=>id!=null&&CARDS[id]),m=oppMore().filter(teamOk).length;
-  if(m)return`${m+(L.length?1:0)} player teams`;
+  if(m+(L.length?1:0)>1)return`${m+(L.length?1:0)} player teams`;
+  if(!L.length&&m)return teamName(oppMore().find(teamOk).leaders.filter(id=>id!=null));
   return L.length?L.map(id=>shortName(CARDS[id])).join(" + "):"the player team";
 }
 const oppSig=()=>JSON.stringify(S.opp.kind==="chapter"?[S.opp.ch,S.opp.diff,S.opp.suppOv&&S.opp.suppOv[S.opp.ch+S.opp.diff]]:[S.opp.pvp.leaders,S.opp.pvp.supp,S.opp.pvp.levels,S.opp.more]);
 async function runSim(){
   const t=S.team;
   if(t.leaders.filter(x=>x!=null).length<3){toast("Add 3 leaders first.");return;}
-  if(S.opp.kind==="pvp"&&S.opp.pvp.leaders.filter(x=>x!=null).length<1){toast("Give the opponent at least one leader.");return;}
+  oppFix();
+  if(S.opp.kind==="pvp"&&!oppTeams().length){toast("Give the opponent at least one leader.");return;}
   if(SIM_BUSY)return;
   SIM_BUSY=true;renderRunPanel();
   const pd=playerDeck(t,S.opp.kind==="chapter"?capOf(S.opp.ch):20),ed=oppDeck(),n=S.simN,mode=S.opp.kind==="pvp"?"pvp":"story";
   const label=oppLabel(),stamp=sigLv(t)+JSON.stringify(S.opp);   // results belong to these inputs
+  // same dice as the last run when only your team changed, so the difference is the team, not luck
+  const sameDice=!S.fixedSeed&&PREV_RES&&PREV_RES.o===oppSig()&&PREV_RES.t!==sigLv(t)?PREV_RES.base:null;
+  const onp=f=>{const p=$("#run_prog i");if(p)p.style.width=Math.round(f*100)+"%";};
   try{
-    const r=await simulate(pd,ed,n,f=>{const p=$("#run_prog i");if(p)p.style.width=Math.round(f*100)+"%";},mode);
+    if(mode==="pvp"&&oppTeams().length>1){const m=await multiRun(pd,n,onp);if(stamp!==sigLv(S.team)+JSON.stringify(S.opp)&&!$("#result_panel"))return;renderMulti(m,stamp,pd);return;}
+    const r=await simulate(pd,ed,n,onp,mode,sameDice);
     if(stamp!==sigLv(S.team)+JSON.stringify(S.opp)&&!$("#result_panel"))return;
-    renderResult(r,mode,label,stamp,pd,ed);
-    if(mode==="pvp"&&oppTeams().length>1)await multiResult(pd,stamp);
+    renderResult(r,mode,label,stamp,pd,ed,!!sameDice);
     const rp=$("#result_panel");
     if(rp){const b=rp.getBoundingClientRect();if(b.top<0||b.top>innerHeight*.6)rp.scrollIntoView({behavior:"smooth",block:"start"});}
   }catch(e){if(e!=="cancelled"&&$("#result_panel"))$("#result_panel").innerHTML=`<div class="callout warn">The run stopped: ${esc(e&&e.message||e)}</div>`;}
   finally{SIM_BUSY=false;renderRunPanel();}
 }
-async function multiResult(pd,stamp){   // several opponent teams: one row per team, the big result above is the edited one
-  const T=oppTeams(),n=Math.min(S.simN,500),el=$("#result_panel");if(!el||T.length<2)return;
-  const box=document.createElement("div");box.className="card fadein";box.style.marginTop="12px";
-  box.innerHTML=`<div class="small muted row tight"><span class="spin"></span>Fighting all ${T.length} opponent teams...</div>`;el.appendChild(box);
-  const res=await runJobs(T.map((t,i)=>({k:i,ed:playerDeck(t),seed:777+i*31,n})),{pd},null,"pvp");
-  if(stamp!==sigLv(S.team)+JSON.stringify(S.opp)||!box.isConnected)return;
-  const rows=res.sort((a,b)=>a.k-b.k).map(r=>({t:T[r.k],i:r.k,p:pct3(r.w,r.l,r.d,r.n),s:(r.w+r.d*.5)/r.n}));
-  const avg=rows.reduce((a,r)=>a+r.s,0)/rows.length,worst=rows.reduce((a,r)=>r.s<a.s?r:a);
-  box.innerHTML=`<div class="card_head"><div><h3>Against all ${rows.length} teams</h3><div class="card_sub">Average <b>${pct(avg)}</b> (a draw counts as half a win), worst <b class="w_${winInfo(worst.s).cls}">${pct(worst.s)}</b>. ${n} battles each.</div></div></div>
-    <div class="tblwrap"><table class="tbl"><thead><tr><th>Opponent</th><th>Win</th><th>Loss</th><th>Draw</th></tr></thead><tbody>
-    ${rows.map(r=>{const L=r.t.leaders.filter(id=>id!=null);return`<tr><td><div class="row tight">${L.map(id=>av(id,"sm")).join("")}<span>${esc(teamName(L))}</span>${r.i===0?'<span class="tag">editing</span>':""}</div></td>
-      <td><span class="pctpill w_${winInfo(r.p[0]/100).cls}">${r.p[0]}%</span></td><td class="muted">${r.p[1]}%</td><td class="faint">${r.p[2]}%</td></tr>`;}).join("")}
-    </tbody></table></div>`;
+// several opponent teams: every team fights each opponent with the same battle count and the same dice; the table is the result
+async function multiRun(pd,n,onp){
+  const T=oppTeams(),base=S.fixedSeed?((+S.seed||1)*7919+5):(1+Math.floor(Math.random()*2e9)),per=Math.max(20,Math.ceil(n/(wc()*2))),jobs=[];
+  T.forEach((t,i)=>{const ed=playerDeck(t);for(let s=0;s<n;s+=per)jobs.push({k:i+"|"+s,ed,seed:(base+s*13)>>>0,n:Math.min(per,n-s)});});
+  const out=await runJobs(jobs,{pd},(d,t)=>onp(d/t),"pvp"),by=T.map((t,i)=>({t,i,w:0,l:0,d:0,n:0,tw:0}));
+  for(const r of out){const b=by[+String(r.k).split("|")[0]];b.w+=r.w;b.l+=r.l;b.d+=r.d;b.n+=r.n;b.tw+=r.tw;}
+  return by;
 }
+function renderMulti(rows,stamp,pd){
+  const el=$("#result_panel");if(!el)return;
+  LAST_DECKS={pd,ed:playerDeck(rows[0].t),pvp:true};
+  const p=r=>r.w/r.n,avg=rows.reduce((a,r)=>a+p(r),0)/rows.length,worst=rows.reduce((a,r)=>p(r)<p(a)?r:a),w=winInfo(avg);
+  const stale=stamp&&stamp!==sigLv(S.team)+JSON.stringify(S.opp),n=rows[0].n;
+  const tnames=pd.slice(0,3).filter(Boolean).map(c=>esc(shortName(c))+(c.level?` <span>Lv ${c.level}</span>`:"")).join(" + ");
+  const resCol={good:"--good",ok:"--ok",mid:"--mid",bad:"--bad"}[w.cls];
+  el.innerHTML=`<div class="card result fadein"${resCol?` style="--rescol:var(${resCol})"`:""}>
+    ${stale?`<div class="callout warn">You changed the team or opponent while this was running. These numbers are for the previous setup. Press Run again.</div>`:""}
+    <div class="res_for">${tnames} <span>vs</span> ${rows.length} player teams</div>
+    <div class="row" style="gap:22px;align-items:center">
+      <div class="res_num"><span class="bigpct w_${w.cls}">${pct(avg)}</span><span class="res_pm">average</span></div>
+      <div style="flex:1;min-width:220px"><div class="verdict w_${w.cls}">${w.word}</div>
+        <div class="muted">Worst matchup <b class="w_${winInfo(p(worst)).cls}">${pct(p(worst))}</b> against ${esc(teamName(worst.t.leaders.filter(id=>id!=null)))}. ${n} battles per team, the same dice for each.</div></div>
+      <div class="row tight"><button class="btn ghost" data-act="runSim">${ic("refresh")}Run again</button></div>
+    </div>
+    <div class="tblwrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Opponent</th><th>Win</th><th>Loss</th><th>Draw</th><th></th></tr></thead><tbody>
+    ${rows.map(r=>{const L=r.t.leaders.filter(id=>id!=null),q=pct3(r.w,r.l,r.d,r.n);return`<tr><td><div class="row tight">${L.map(id=>av(id,"sm")).join("")}<span>${esc(teamName(L))}</span><span class="faint small">Lv ${L.map(id=>r.t.levels[id]||10).join("/")}</span>${r.i===0?'<span class="tag">editing</span>':""}</div></td>
+      <td><span class="pctpill w_${winInfo(p(r)).cls}">${q[0]}%</span></td><td class="muted">${q[1]}%</td><td class="faint">${q[2]}%</td><td><button class="btn xs ghost" data-act="watchOpp" data-i="${r.i}">${ic("eye")}Watch</button></td></tr>`;}).join("")}
+    </tbody></table></div>
+    <div id="watch_out"></div>
+  </div>`;
+}
+ACT.watchOpp=el=>{const T=oppTeams(),t=T[+el.dataset.i];if(!t||!LAST_DECKS)return;LAST_DECKS={pd:LAST_DECKS.pd,ed:playerDeck(t),pvp:true};ACT.watch();};
 let LAST_DECKS=null;   // the decks the shown result was computed with (for "Watch a battle")
 // the previous result against the same opponent, so a swap shows at once whether it helped (Dec 12)
 let PREV_RES=null;
-function renderResult(r,mode,label,stamp,pd,ed){
+function renderResult(r,mode,label,stamp,pd,ed,sameDice){
   if(pd&&ed)LAST_DECKS={pd,ed,pvp:mode==="pvp"};
   const el=$("#result_panel");if(!el)return;
-  const p=mode==="pvp"?(r.w+r.d*.5)/r.n:r.w/r.n,w=winInfo(r.w/r.n);
+  const p=r.w/r.n,w=winInfo(p);
   const tsig=sigLv(S.team),osig=oppSig(),prev=PREV_RES&&PREV_RES.o===osig?PREV_RES:null;
   let cmp="";
-  if(prev&&prev.t!==tsig){const d=Math.round((p-prev.p)*100);cmp=` <span class="rescmp ${d>0?"up":d<0?"down":""}" title="Your previous team against the same opponent: ${esc(prev.names)}">${d>0?"+":""}${d} vs last team (${pct(prev.p)})</span>`;}
-  PREV_RES={o:osig,t:tsig,p,names:S.team.leaders.filter(x=>x!=null).map(id=>shortName(CARDS[id])).join(" + ")};
+  if(prev&&prev.t!==tsig){   // the change counts only when it is bigger than the luck of both runs (about 1 error with the same dice, 2 without)
+    const d=Math.round((p-prev.p)*100),noise=(sameDice?1:1.96)*Math.sqrt(Math.max(p*(1-p),.0025)/r.n+Math.max(prev.p*(1-prev.p),.0025)/prev.n),clear=Math.abs(p-prev.p)>Math.max(.01,noise);
+    cmp=` <span class="rescmp ${clear?(d>0?"up":"down"):""}" title="Your previous team against the same opponent${sameDice?", with the same dice":""}: ${esc(prev.names)}">${clear?`${d>0?"+":""}${d} vs last team`:"About the same as your last team"} (${pct(prev.p)})</span>`;}
+  PREV_RES={o:osig,t:tsig,p,n:r.n,base:r.base,names:S.team.leaders.filter(x=>x!=null).map(id=>shortName(CARDS[id])).join(" + ")};
   const ci=1.96*Math.sqrt(Math.max(p*(1-p),.0001)/r.n);
   const deaths=Object.entries(r.deaths).sort((a,b)=>b[1]-a[1]),firsts=Object.entries(r.firsts||{}).sort((a,b)=>b[1]-a[1]),nFirst=firsts.reduce((a,x)=>a+x[1],0);
   const lossN=r.n-r.w;
@@ -4424,10 +4616,11 @@ ACT.watch=async el=>{
   const pd=D.pd,ed=D.ed,pvp=D.pvp;
   const wo=$("#watch_out");if(wo&&want)wo.innerHTML=`<div class="divider"></div><div class="small muted row tight"><span class="spin"></span>Looking for a ${want}...</div>`;
   let log,sim,r,tries=0,base=S.fixedSeed&&!want&&!WATCH_N?((+S.seed||1)*7919+5):(1+Math.floor(Math.random()*2e9));WATCH_N++;
+  const kind=()=>{if(!pvp)return r===0?"win":"loss";const[a0,a1]=sim.aliveAfter();return a1===0&&a0>0?"win":a0===0&&a1>0?"loss":"draw";};
   do{log=[];sim=new Sim((base+tries*7919)>>>0,log,!pvp);r=sim.run(pd.map(x=>x&&Object.assign({},x)),ed.map(x=>x&&Object.assign({},x)));tries++;if(tries%15===0)await sleep(0);}
-  while(want&&tries<300&&((want==="win")!==(r===0)));
+  while(want&&tries<300&&kind()!==want);
   if(!$("#watch_out"))return;
-  const found=!want||(want==="win")===(r===0);
+  const found=!want||kind()===want;
   // the engine log cuts names to 22/28 characters: map every variant back to the readable short name + side
   const reps=new Map();
   [[pd,"you"],[ed,"foe"]].forEach(([deck,side])=>deck.forEach(c=>{if(!c)return;for(const v of[c.name,c.name.slice(0,28),c.name.slice(0,22)])if(!reps.has(v))reps.set(v,{s:shortName(c),side});}));
@@ -4441,9 +4634,10 @@ ACT.watch=async el=>{
   const cls=l=>l.includes("💀")?"death":/ drew \[/.test(l)?"draw":"";
   const[a0,a1]=sim.aliveAfter();
   const outcome=r===0?["good",sim.wonOnHealth?"You won on health":"You won"]:sim.wonOnHealth?["bad","You lost on health"]:(a0>0&&a1>0)?(pvp?["mid","Draw: time ran out"]:["bad","You lost: time ran out"]):["bad","You lost"];
-  $("#watch_out").innerHTML=`<div class="divider"></div><div class="row between"><h3>One battle, turn by turn</h3>
+  const vsTxt=pvp&&oppTeams().length>1?` against ${esc(ed.slice(0,3).filter(Boolean).map(c=>shortName(c)).join(" + "))}`:"";
+  $("#watch_out").innerHTML=`<div class="divider"></div><div class="row between"><h3>One battle${vsTxt}, turn by turn</h3>
       <div class="row tight"><span class="tag ${outcome[0]}">${outcome[1]} on turn ${sim.turn}</span>
-      <button class="btn xs" data-act="watch" data-want="win">Show a win</button><button class="btn xs" data-act="watch" data-want="loss">Show a loss</button><button class="btn xs ghost" data-act="watch">Another</button></div></div>
+      <button class="btn xs" data-act="watch" data-want="win">Show a win</button><button class="btn xs" data-act="watch" data-want="loss">Show a loss</button>${pvp?`<button class="btn xs" data-act="watch" data-want="draw">Show a draw</button>`:""}<button class="btn xs ghost" data-act="watch">Another</button></div></div>
     ${found?"":`<div class="callout" style="margin:8px 0">No ${want} in 300 tries. Showing a typical battle.</div>`}
     <p class="small muted"><b class="bn_you">Your leaders</b> and <b class="bn_foe">the enemy</b> are colored. Supporter draws are dimmed.</p>
     <div class="blog">${turns.filter(t=>t.n||t.lines.length).map((t,i,a)=>{const falls=t.lines.filter(l=>l.includes("💀")).length;
@@ -4490,9 +4684,10 @@ ACT.evalAll=async el=>{
       if(!live())return;
       if(sigLv(S.team)!==stamp){out.innerHTML=`<div class="callout warn">You changed your team while the check was running, so its results were dropped. Run the check again.</div>`;return;}
       const R={};for(const r of res){const[c,d]=String(r.k).split("|");(R[c]=R[c]||{})[d]=r.w/r.n;}
-      const sg=sigOf(t);S.lastEval={sig:sg,res:Object.assign({},S.lastEval&&S.lastEval.sig===sg?S.lastEval.res:{},R)};save();
+      const sg=sigLv(t);S.lastEval={sig:sg,res:Object.assign({},S.lastEval&&S.lastEval.sig===sg?S.lastEval.res:{},R)};save();
       const topLv=Math.max(...t.leaders.map(id=>t.levels[id]||10));
-      const lowNote=season>=2&&topLv<16?`<div class="callout warn" style="margin-top:10px">Season 2 enemies are level 9 to 25 and the recommended Season 2 teams are rated with cards at level 20, so a team at level ${topLv} looks much weaker here. Set your real levels above.</div>`:"";
+      const eLv=(CH_BY_SEASON[season]||[]).flatMap(c=>c.normal.concat(c.hard).map(x=>x[1])),eLo=Math.min(...eLv),eHi=Math.max(...eLv);
+      const lowNote=season>=2&&topLv<16?`<div class="callout warn" style="margin-top:10px">Season 2 enemies are level ${eLo} to ${eHi} and the recommended Season 2 teams are rated with cards at level 20, so a team at level ${topLv} looks much weaker here. Set your real levels above.</div>`:"";
       const hard=chs.map(c=>R[c.id]&&R[c.id].hard).filter(x=>x!=null);
       const cleared=hard.filter(x=>Math.round(x*100)>=95).length;
       const lvls=[...new Set(t.leaders.map(id=>Math.min(SEASON_CAP[season]||20,t.levels[id]||10)))];
@@ -4513,16 +4708,17 @@ ACT.openFight=el=>{S.opp.kind="chapter";S.opp.ch=el.dataset.ch;S.opp.diff=el.dat
 ACT.findBest=el=>{
   const {out}=toolStart(el);
   const ready=S.team.leaders.every(x=>x!=null);
-  const lv=ready?Math.round(S.team.leaders.reduce((a,id)=>a+(S.team.levels[id]||10),0)/3):S.opp.kind==="chapter"?capOf(S.opp.ch):20;   // no team yet: the fight's level cap
+  const fcap=S.opp.kind==="chapter"?capOf(S.opp.ch):20;
+  const lv=ready?Math.min(fcap,Math.round(S.team.leaders.reduce((a,id)=>a+(S.team.levels[id]||10),0)/3)):fcap;   // no team yet: the fight's level cap
   const multi=()=>S.opp.kind==="pvp"&&oppTeams().length>1;
   out.innerHTML=`<div class="card"><div class="card_head"><div><h3>Find a team against ${esc(oppLabel())}</h3><div class="card_sub">${multi()?`Every team fights all ${oppTeams().length} opponents (${oppTeams().length}x the time).`:""}</div></div>
     ${multi()?`<select class="select" id="fb_goal" aria-label="What counts as best">${[["avg","Best average"],["worst","Best worst matchup"]].map(([v,l])=>`<option value="${v}" ${(S.ui.multiGoal||"avg")===v?"selected":""}>${l}</option>`).join("")}</select>`:""}</div>
-    ${findControls("fb",lv,20)}<div id="fb_out" style="margin-top:12px"></div></div>`;
+    ${findControls("fb",lv,fcap)}<div id="fb_out" style="margin-top:12px"></div></div>`;
   {const g=$("#fb_goal");if(g)g.onchange=()=>{S.ui.multiGoal=g.value;save();};}
-  wireFindControls("fb",o=>{if(S.opp.kind==="pvp"&&!S.opp.pvp.leaders.some(x=>x!=null))return toast("Give the opponent at least one leader first.");
+  wireFindControls("fb",o=>{oppFix();if(S.opp.kind==="pvp"&&!oppTeams().length)return toast("Give the opponent at least one leader first.");
     const fo=$("#fb_out");if(fo)fo.dataset.opp=oppSig();const h=out.querySelector("h3");if(h)h.textContent="Find a team against "+oppLabel();
-    teamSearch({ed:oppDeck(),eds:multi()?oppTeams().map(t=>({ed:playerDeck(t),t:t.leaders.filter(id=>id!=null)})):null,goal:S.ui.multiGoal||"avg",pool:o.pool,src:o.src,must:o.must,adv:o.adv,lvl:Math.min(S.opp.kind==="chapter"?capOf(S.opp.ch):20,o.lvl),out:$("#fb_out"),btn:$("#fb_go"),
-    ctx:S.opp.kind==="chapter"?{ch:S.opp.ch,diff:S.opp.diff}:null,mode:S.opp.kind==="pvp"?"pvp":"story",baseline:ready?playerDeck(S.team,S.opp.kind==="chapter"?capOf(S.opp.ch):20):null});},S.opp.kind==="chapter"?S.opp.ch:null);
+    teamSearch({...o,ed:oppDeck(),eds:multi()?oppTeams().map(t=>({ed:playerDeck(t),t:t.leaders.filter(id=>id!=null)})):null,goal:S.ui.multiGoal||"avg",out:$("#fb_out"),btn:$("#fb_go"),
+    ctx:S.opp.kind==="chapter"?{ch:S.opp.ch,diff:S.opp.diff}:null,mode:S.opp.kind==="pvp"?"pvp":"story",baseTeam:ready?{ids:S.team.leaders.slice(),supp:S.team.supp.slice()}:null});},S.opp.kind==="chapter"?S.opp.ch:null,fcap);
   showOut(out);
 };
 const META_TEAMS=[
@@ -4556,8 +4752,9 @@ function pct3(w,l,d,n){   // three percentages that always add up to 100
 ACT.pvpCheck=async el=>{
   const t=S.team;
   if(t.leaders.filter(x=>x!=null).length<3){toast("Add 3 leaders first.");return;}
-  if(t.supp.length!==4){toast("Ranked uses exactly 4 supporters. Fill all 4 supporter slots first.");return;}
-  const {out,live}=toolStart(el),pd=playerDeck(t),stamp=sigLv(t);
+  const drawsAny=t.leaders.some(id=>id!=null&&drawsSupporters(id));
+  if(t.supp.length!==4&&drawsAny){toast("Ranked uses exactly 4 supporters. Fill all 4 supporter slots first.");return;}
+  const {out,live}=toolStart(el),pd=playerDeck(t.supp.length===4?t:{...t,supp:pad4(t.supp,t.leaders)}),stamp=sigLv(t);
   out.innerHTML=`<div class="card"><div class="small muted row tight"><span class="spin"></span>Loading the ranked teams...</div></div>`;showOut(out);
   let FIELD;try{FIELD=await pvpField();}catch(e){FIELD=null;}
   if(!live())return;
@@ -4574,7 +4771,7 @@ ACT.pvpCheck=async el=>{
     const ranked=!!FIELD[0].lv;
     const fav=rows.filter(r=>r.net>=.1).length,lose=rows.filter(r=>r.net<=-.1).length;
     out.innerHTML=`<div class="card fadein"><div class="card_head"><div><h3>PvP check</h3>
-      <div class="card_sub"><b class="w_good">${fav} favorable</b> · <b class="w_mid">${rows.length-fav-lose} even</b> · <b class="w_bad">${lose} losing</b>. Worst matchups first. ${ranked?`Opponents are the best teams of the <a href="#/ranked">ranked top 100</a> (updated ${agoText(RANKED.ts)}), at their real levels.`:"Opponents are at level 10."} A 30-turn timeout counts as a draw.</div></div></div>
+      <div class="card_sub"><b class="w_good">${fav} favorable</b> · <b class="w_mid">${rows.length-fav-lose} even</b> · <b class="w_bad">${lose} losing</b>. Worst matchups first. ${ranked?`Opponents are the best teams of the <a href="#/ranked">ranked top 100</a> (updated ${agoText(RANKED.ts)}), at their real levels.`:"The ranked list couldn't be loaded, so these are well-known teams at level 20."} A 30-turn timeout counts as a draw.</div></div></div>
       <div class="tblwrap"><table class="tbl"><thead><tr><th>Opponent</th><th>Win</th><th>Loss</th><th>Draw</th><th></th></tr></thead><tbody>
       ${rows.map(r=>`<tr><td><div class="row tight">${r.m.rank?`<span class="faint small">#${r.m.rank}</span>`:""}${r.m.t.map(id=>av(id,"sm")).join("")}<span>${esc(r.m.n)}</span></div></td>
         <td><span class="pctpill w_${winInfo(r.p[0]/100).cls}">${r.p[0]}%</span></td><td class="muted">${r.p[1]}%</td><td class="faint">${r.p[2]}%</td>
@@ -5221,7 +5418,7 @@ function agoText(ts){
 // the opponents PvP check fights: the 30 best distinct teams of the ranked board (real levels), or the old list
 async function pvpField(){
   const R=await loadRanked();
-  if(!R||!R.top.length)return META_TEAMS.map(m=>{const sp=pad4(m.s,m.t);return{n:m.n,t:m.t,s:sp,ed:playerDeck({leaders:m.t,supp:sp,levels:Object.fromEntries(m.t.map(id=>[id,10]))})};});
+  if(!R||!R.top.length)return META_TEAMS.map(m=>{const sp=pad4(m.s,m.t);return{n:m.n,t:m.t,s:sp,ed:playerDeck({leaders:m.t,supp:sp,levels:Object.fromEntries(m.t.map(id=>[id,20]))})};});
   const seen=new Set(),out=[];
   for(const e of R.top){const k=e.t.join()+"|"+e.lv.join()+"|"+e.s.join();if(seen.has(k))continue;seen.add(k);
     out.push({n:teamName(e.t),t:e.t,s:e.s,lv:e.lv,rank:e.r,ed:rankedDeck(e)});if(out.length>=30)break;}
@@ -6908,7 +7105,14 @@ const gNumbers=()=>`<h2>About the numbers</h2>
   <div class="tblwrap" style="margin:8px 0 4px;max-width:520px"><table class="tbl"><thead><tr><th>Letter</th><th class="num">Average</th><th class="num">Worst team</th><th class="num">Best team</th></tr></thead><tbody>
   ${[["S",69,50,90],["A",45,32,65],["B",28,18,37],["C",19,13,26],["D",11,0,20]].map(([l,a,w,b])=>`<tr><td><span class="tier t_${l}">${l}</span></td><td class="num"><b>${a}%</b></td><td class="num">${w}%</td><td class="num">${b}%</td></tr>`).join("")}</tbody></table></div>
   <p class="muted">The weakest all-S team still beat the strongest all-B team.</p>`;
-const SITE_UPDATES=[["2026-12-20 · Site update",[
+const SITE_UPDATES=[["2026-12-20 · Team finder and simulator",[
+  `<b>Team finder finds better teams.</b> Cards are screened by wins, win speed and enemy health removed, so hard fights no longer cut good cards at random. Known teams for the fight are checked first, supporters are tuned per team, and PvP teams always get 4.`,
+  `<b>Best so far</b> shows while it runs, each with a Use button, and Stop keeps it. The search ends early once 5 clearly different teams win every battle; teams that always win are sorted by cards you own, the lowest level they need and how easy the cards are.`,
+  `<b>Simpler options:</b> My cards or Every card, source, level (My levels once imported), Must use, Leave out, and Quick, Normal or Thorough. The raw numbers moved to Expert settings. When nothing wins it shows the closest teams, the odds at the level cap and one-click reruns; Search more teams adds a round.`,
+  `<b>Several opponent teams:</b> the result is the table, with the average, the worst matchup, the same dice for every team and Watch per opponent. Running a changed team uses the same dice as the last run, and "vs last team" only shows changes bigger than luck.`,
+  `<b>Screenshot reader:</b> reads cards it missed before, shows a picture picker for the other options, and adding supporters keeps the ones you have. Opponent leaders start at level 20, with Set all levels.`,
+  `<b>Fixes:</b> Fight it replaces every opponent team. In PvP, Show a loss shows a real loss. Starter teams load at the level they are rated at. The PvP check runs teams whose leaders never draw without 4 supporters.`]],
+  ["2026-12-20 · Site update",[
   `<b>Shorter pages.</b> Community builds two per row with the weaker ones as one-line rows, Best teams shows the top 5 in full, and the long tables on Crash, Higher or Lower, Mines, Gear, Fishing levels and Crates sit behind a click.`,
   `<b>Winter theme on by default</b> until January 2. The snowflake or the light/dark button switches it off.`,
   `<b>Story tiles</b> show each chapter's boss and only the EXTREME result (Normal shows only when it isn't 100%).`,
@@ -7410,12 +7614,12 @@ function scanDetect(cv,ref){
         for(let t=0;t<P;t++){const rm=M[o+t],cm=CM[t],bo=rm<cm?rm:cm;const vu=V[o+t];su+=vu>cm?vu:cm;
           if(bo>0){const rr=(o+t)*3;sd+=(Math.abs(R[rr]-C[t*3])+Math.abs(R[rr+1]-C[t*3+1])+Math.abs(R[rr+2]-C[t*3+2]))/3*bo;sb+=bo;}}
         const v=sd/(sb+1)+60*(1-sb/(su+1))+40*Math.abs(Math.log(asp[k]/ap))+extra;if(v<scores[k]){scores[k]=v;bestCut[k]=ci;}}}
-    const ord=[...scores.keys()].sort((a,b)=>scores[a]-scores[b]).slice(0,12);
+    const ord=[...scores.keys()].sort((a,b)=>scores[a]-scores[b]).slice(0,40);
     const s0=scores[ord[0]];if(s0>48||(s0>34&&scores[ord[1]]-s0<8))return;   // UI leftovers, badges, cut-off sprites; 34-48 only when clearly ahead (Potato, Halo)
     // leader: a name plate right under the sprite (not the HP bar green: the Green background is that colour)
     // squat leaders (Linguitrio) end far above their plate: look down by 90% of the width too
     let hit=0,area=0;for(let y=Y1+1;y<Math.min(h,Y1+1+Math.round(Math.max(BH*0.45,BW*0.9)));y++)for(let x=X0;x<=X1;x++){area++;if(isPlate(y*w+x))hit++;}
-    found.push({x:X0,y:Y0,w:BW,h:BH,id:ids[ord[0]],alts:ord.slice(1).map(k=>ids[k]).filter(id=>CARDS[id]),score:scores[ord[0]],near:ord.filter(k=>scores[k]<=scores[ord[0]]+SCAN_NEAR).length,geo:geos[bestCut[ord[0]]],bg:pal[0],role:area&&hit>0.03*area?"L":"S"});});
+    found.push({x:X0,y:Y0,w:BW,h:BH,id:ids[ord[0]],alts:ord.slice(1).map(k=>ids[k]).filter(id=>CARDS[id]),score:scores[ord[0]],dbg:SCAN.debug?ord.map(k=>[ids[k],+scores[k].toFixed(1)]):null,near:ord.filter(k=>scores[k]<=scores[ord[0]]+SCAN_NEAR).length,geo:geos[bestCut[ord[0]]],bg:pal[0],role:area&&hit>0.03*area?"L":"S"});});
   return found.sort((a,b)=>(a.role===b.role?0:a.role==="L"?-1:1)||(Math.abs(a.y-b.y)>Math.min(a.h,b.h)/2?a.y-b.y:a.x-b.x));
 }
 // second pass: the top 6 guesses drawn from their full-size art onto the background colour, at the piece's own size
@@ -7436,8 +7640,9 @@ function scanSpr(id){
 }
 async function scanRerank(cv,items){
   for(const f of items){const g=f.geo;if(!g)continue;
-    // 6 guesses, up to 12 when more are about as close: the plain cat has ~20 eye-colour versions (Happy, Green Eyes...)
-    const ids=[f.id,...f.alts].slice(0,Math.min(12,Math.max(6,f.near||0))),sp=await Promise.all(ids.map(scanSpr));
+    // 6 guesses, up to 32 when more are about as close: the plain cat has ~25 near-identical versions (Happy, the eye colours,
+    // Retro Pixelized), and at small sizes the coarse pass can't order them (Dec 20: Retro Pixelized came 25th, 0.5 behind)
+    const ids=[f.id,...f.alts].slice(0,Math.min(32,Math.max(6,f.near||0))),sp=await Promise.all(ids.map(scanSpr));
     const bw=g.x1-g.x0+1,real=g.Y1-g.y0+1,bh=real+g.pad,k=Math.min(1,96/bh),W=Math.max(8,Math.round(bw*k)),H=Math.max(8,Math.round(bh*k)),top=Math.round(g.pad*k);
     const mk=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.fillStyle=`rgb(${f.bg.join(",")})`;x.fillRect(0,0,W,H);return x;};
     const px=mk();px.drawImage(cv,g.x0,g.y0,bw,real,0,top,W,H-top);const P=px.getImageData(0,0,W,H).data;
@@ -7466,7 +7671,8 @@ async function scanFile(file){
     const s=Math.min(1,1600/Math.max(bmp.width,bmp.height)),cv=document.createElement("canvas");cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
     cv.getContext("2d",{willReadFrequently:true}).drawImage(bmp,0,0,cv.width,cv.height);SCAN.img=cv;
     await new Promise(r=>setTimeout(r,0));
-    SCAN.items=(await scanRerank(cv,scanDetect(cv,ref))).map(f=>Object.assign(f,{src:scanThumb(f)}));
+    SCAN.items=(await scanRerank(cv,scanDetect(cv,ref))).map(f=>Object.assign(f,{src:scanThumb(f)}));SCAN.open=null;
+    SCAN.keep=SCAN.mode==="team"&&S.opp.kind==="pvp"&&S.opp.pvp?(S.opp.pvp.supp||[]).slice():[];
     scanRender();
   }catch(e){box.innerHTML=`<p class="callout warn">Couldn't read it (${esc(e.message||String(e))}).</p>`;}
 }
@@ -7484,14 +7690,17 @@ function scanRender(){
       ${`<select class="select scan_sel" data-i="${i}" aria-label="Other guesses for ${esc(shortName(ALLC[f.id]))}"><option value="" selected>Not this one?</option>${f.alts.map(id=>`<option value="${id}">${esc(shortName(ALLC[id]))}</option>`).join("")}<option value="pick">Other card…</option></select>`}</div>`).join("")}</div>`;
     wire();return;}
   const nL=it.filter(f=>f.role==="L").length,nS=it.filter(f=>f.role==="S").length;
+  const keep=(SCAN.keep||[]).filter(id=>!it.some(f=>f.role==="S"&&f.id===id)),addMode=!nL&&nS>0&&keep.length>0,fits=keep.length+nS<=4;
+  const keepHTML=addMode?`<div class="scan_keep"><span class="small muted">Opponent's supporters${fits?"":`: remove ${keep.length+nS-4} to add ${nS===1?"this one":"these"} instead of replacing them`}</span>
+      <div class="row tight">${keep.map(id=>`<span class="scan_kchip">${av(id,"sm")}<span>${esc(shortName(ALLC[id]))}</span><button type="button" class="btn xs ghost" data-act="scanKeepRm" data-id="${id}" aria-label="Remove ${esc(shortName(ALLC[id]))}">${ic("x")}</button></span>`).join("")}</div></div>`:"";
   box.innerHTML=`<div class="scan_list">${it.map((f,i)=>`<div class="scan_row${f.score>20?" unsure":""}">
       <img class="scan_crop" src="${f.src}" alt="">${av(f.id,"sm")}
-      <select class="select scan_sel" data-i="${i}" aria-label="Card">${[f.id,...f.alts].map(id=>`<option value="${id}" ${id===f.id?"selected":""}>${esc(shortName(ALLC[id]))}</option>`).join("")}</select>
+      <button type="button" class="scan_who" data-act="scanAlts" data-i="${i}" aria-expanded="${SCAN.open===i}"><span>${esc(shortName(ALLC[f.id]))}</span><i class="scan_car" aria-hidden="true">${SCAN.open===i?"▴":"▾"}</i></button>
       <div class="seg scan_role"><button class="${f.role==="L"?"on":""}" data-act="scanRole" data-i="${i}" data-r="L">Leader</button><button class="${f.role==="S"?"on":""}" data-act="scanRole" data-i="${i}" data-r="S">Supporter</button></div>
-      <button class="btn xs ghost scan_rm" data-act="scanRm" data-i="${i}" aria-label="Remove" title="Remove">${ic("x")}</button></div>`).join("")}</div>
+      <button class="btn xs ghost scan_rm" data-act="scanRm" data-i="${i}" aria-label="Remove" title="Remove">${ic("x")}</button></div>${SCAN.open===i?scanAltsHTML(f,i):""}`).join("")}</div>${keepHTML}
     <div class="row between" style="margin-top:14px;gap:10px;flex-wrap:wrap">
       <span class="small ${nL>3||nS>4?"bad":"muted"}">${nL} leader${nL===1?"":"s"}, ${nS} supporter${nS===1?"":"s"}${nL>3||nS>4?" (a team has at most 3 leaders and 4 supporters)":""}</span>
-      <button class="btn primary" data-act="scanUse" ${nL>3||nS>4||!it.length?"disabled":""}>Use as opponent</button></div>`;
+      <button class="btn primary" data-act="scanUse" ${nL>3||nS>4||!it.length?"disabled":""}>${addMode?(fits?"Add to opponent":"Replace supporters"):"Use as opponent"}</button></div>`;
   wire();
 }
 ACT.scanOpen=()=>{
@@ -7535,15 +7744,28 @@ ACT.scanEx=async()=>{try{const b=await (await fetch(SKIN.base+"scan_example.webp
 ACT.odClose=()=>{S.ui.odSeen=1;save();const n=document.querySelector(".nd_note");if(n)n.remove();};
 // picking a design is remembered: index.html sends "old" to old.html before it loads (site_shell_skin.html head)
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="old.html"]');if(a)try{localStorage.setItem("design","old");}catch(_){}},true);
+// side-by-side picker: the screenshot crop next to the full art of the best guesses (Paul, Dec 20: the text list was hard to choose from)
+function scanAltsHTML(f,i){
+  return`<div class="scan_alts"><figure class="scan_big"><img src="${f.src}" alt=""><figcaption>Screenshot</figcaption></figure>
+    <div class="scan_altgrid">${[f.id,...f.alts].map(id=>`<button type="button" class="scan_alt${id===f.id?" on":""}" data-act="scanSet" data-i="${i}" data-id="${id}" aria-pressed="${id===f.id}">${av(id,"xl")}<span>${esc(shortName(ALLC[id]))}</span></button>`).join("")}
+    <button type="button" class="scan_alt other" data-act="scanOther" data-i="${i}"><span class="sprfig scan_otherbox" aria-hidden="true">${ic("search")}</span><span>Other card…</span></button></div></div>`;
+}
+ACT.scanAlts=b=>{const i=+b.dataset.i;SCAN.open=SCAN.open===i?null:i;scanRender();};
+ACT.scanSet=b=>{const f=SCAN.items[+b.dataset.i],id=+b.dataset.id;if(!f||!id)return;if(id!==f.id){f.alts=f.alts.map(x=>x===id?f.id:x);f.id=id;f.score=0;}SCAN.open=null;scanRender();};
+ACT.scanOther=b=>{const f=SCAN.items[+b.dataset.i];if(!f)return;pickCard("Which card is it?",nid=>{f.alts=[f.id,...f.alts.filter(x=>x!==nid)];f.id=nid;f.score=0;SCAN.open=null;scanRender();});};
+ACT.scanKeepRm=b=>{const id=+b.dataset.id;SCAN.keep=(SCAN.keep||[]).filter(x=>x!==id);scanRender();};
 ACT.scanRole=b=>{const f=SCAN.items[+b.dataset.i];if(f){f.role=b.dataset.r;scanRender();}};
-ACT.scanRm=b=>{SCAN.items.splice(+b.dataset.i,1);scanRender();};
+ACT.scanRm=b=>{SCAN.items.splice(+b.dataset.i,1);SCAN.open=null;scanRender();};
 ACT.scanUse=()=>{
   const it=SCAN.items,L=it.filter(f=>f.role==="L").map(f=>f.id),Sp=[...new Set(it.filter(f=>f.role==="S").map(f=>f.id))];
   const undo=oppUndo(),cur=S.opp.kind==="pvp"&&S.opp.pvp?S.opp.pvp:blankTeam();
-  const t={leaders:L.length?[0,1,2].map(i=>L[i]??null):cur.leaders.slice(),supp:Sp.length?Sp.slice(0,4):cur.supp.slice(),levels:Object.assign({},cur.levels)};
+  // a read with no leaders adds its supporters to the opponent's (a fix-up of one or two), unless that would go past 4
+  const add=!L.length&&Sp.length?[...new Set([...(SCAN.keep||cur.supp),...Sp])]:null,merge=add&&add.length<=4&&add.length>Sp.length;
+  const t={leaders:L.length?[0,1,2].map(i=>L[i]??null):cur.leaders.slice(),supp:merge?add:Sp.length?Sp.slice(0,4):cur.supp.slice(),levels:Object.assign({},cur.levels)};
+  for(const id of t.leaders)if(id!=null&&!t.levels[id])t.levels[id]=20;   // the reader can't see levels; ranked teams are nearly all 20
   S.opp.kind="pvp";S.opp.pvp=t;if(!Array.isArray(S.opp.more))S.opp.more=[];
   closeLayer();if(PAGE==="team")oppChanged();else save();
-  toast(L.length?"Set as the opponent.":"Supporters set; the opponent's leaders are unchanged.",undo);
+  toast(L.length?"Set as the opponent.":merge?(Sp.length===1?"Supporter added.":"Supporters added."):"Supporters replaced; the opponent's leaders are unchanged.",undo);
 };
 
 applyTheme();
