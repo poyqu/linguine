@@ -57212,6 +57212,772 @@
 }
 },
 "stext_desc": "The attack of your fastest Leader is increased by 2."
+},
+"967": {
+"id": 967,
+"name": "Linguine With A Blue Branded Visor (Linguine Shop Worker)",
+"hp": 163,
+"spd": 531,
+"def": 21,
+"atk": 12,
+"style": 3,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "slow",
+"target": "self"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": true,
+"once_turn": false,
+"desc": "This Linguine is [Slow]."
+},
+{
+"trigger": "on_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "slow",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "on_fire",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "poisoned",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "cursed",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "bleeding",
+"target": "target"
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "This Linguine's attacks inflict [Slow], [On Fire], [Poisoned], [Cursed], and [Bleeding]."
+}
+],
+"element": 2,
+"apex": false,
+"copy_of": 219,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 4,
+"target": "slowest_overall"
+}
+},
+"stext_desc": "The health of the Slowest Leader is decreased by 4."
+},
+"956": {
+"id": 956,
+"name": "Linguine With A Blue Branded Visor (Linguine Fishing Shop Worker)",
+"hp": 163,
+"spd": 531,
+"def": 21,
+"atk": 12,
+"style": 3,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "inflict_status",
+"params": {
+"status_id": "slow",
+"target": "self"
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 1
+},
+"once_game": true,
+"once_turn": false,
+"desc": "This Linguine is [Slow]."
+},
+{
+"trigger": "on_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "slow",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "on_fire",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "poisoned",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "cursed",
+"target": "target"
+}
+},
+{
+"effect": "inflict_status",
+"params": {
+"status_id": "bleeding",
+"target": "target"
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "This Linguine's attacks inflict [Slow], [On Fire], [Poisoned], [Cursed], and [Bleeding]."
+}
+],
+"element": 2,
+"apex": false,
+"copy_of": 219,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 4,
+"target": "slowest_overall"
+}
+},
+"stext_desc": "The health of the Slowest Leader is decreased by 4."
+},
+"957": {
+"id": 957,
+"name": "Linguine With A Samurai Bandana (Linguine Shop Worker)",
+"hp": 201,
+"spd": 469,
+"def": 27,
+"atk": 24,
+"style": 4,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "speed",
+"amount": 50
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 2
+}
+}
+]
+},
+"condition": "ally_has_tag",
+"cond_params": {
+"tag": "samurai",
+"exclude_self": true
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, If one of your ally leaders has <Samurai> or <Katana> in their name, this Linguine's speed is increased by 50 and its attack is increased by 2."
+},
+{
+"trigger": "on_kill",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 10
+},
+"condition": "ally_has_any_tag",
+"cond_params": {
+"tags": [
+"samurai",
+"katana"
+],
+"exclude_self": true
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine kills an enemy leader, if there is an ally leader with <Samurai> or <Katana> in their name, this Linguine gains 10 attack."
+}
+],
+"element": 4,
+"apex": false,
+"copy_of": 184,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 6,
+"target": "fastest_ally"
+}
+},
+"stext_desc": "The health of your fastest Leader is decreased by 6."
+},
+"958": {
+"id": 958,
+"name": "Linguine With A Samurai Bandana (Linguine Fishing Shop Worker)",
+"hp": 201,
+"spd": 469,
+"def": 27,
+"atk": 24,
+"style": 4,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "speed",
+"amount": 50
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 2
+}
+}
+]
+},
+"condition": "ally_has_tag",
+"cond_params": {
+"tag": "samurai",
+"exclude_self": true
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, If one of your ally leaders has <Samurai> or <Katana> in their name, this Linguine's speed is increased by 50 and its attack is increased by 2."
+},
+{
+"trigger": "on_kill",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 10
+},
+"condition": "ally_has_any_tag",
+"cond_params": {
+"tags": [
+"samurai",
+"katana"
+],
+"exclude_self": true
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine kills an enemy leader, if there is an ally leader with <Samurai> or <Katana> in their name, this Linguine gains 10 attack."
+}
+],
+"element": 4,
+"apex": false,
+"copy_of": 184,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "health",
+"amount": 6,
+"target": "fastest_ally"
+}
+},
+"stext_desc": "The health of your fastest Leader is decreased by 6."
+},
+"959": {
+"id": 959,
+"name": "Linguine With Comically Large Eyes (Linguine Shop Worker)",
+"hp": 143,
+"spd": 512,
+"def": 7,
+"atk": 34,
+"style": 1,
+"abilities": [
+{
+"trigger": "passive_damage_bonus",
+"effect": "",
+"params": {
+"amount": 15
+},
+"condition": "target_has_tag",
+"cond_params": {
+"tag": "eyes"
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, if the enemy leader has <Eyes> in their name, the attack deals 15 more damage."
+},
+{
+"trigger": "turn_start",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 20
+},
+"condition": "self_hp_at_or_below",
+"cond_params": {
+"value": 50
+},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine's health is 50 or less, this Linguine's attack is increased by 20."
+}
+],
+"element": 2,
+"apex": false,
+"copy_of": 576,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 4,
+"target": "slowest_enemy"
+}
+},
+"stext_desc": "The speed of the Slowest Enemy Leader is decreased by 4."
+},
+"960": {
+"id": 960,
+"name": "Linguine With Comically Large Eyes (Linguine Fishing Shop Worker)",
+"hp": 143,
+"spd": 512,
+"def": 7,
+"atk": 34,
+"style": 1,
+"abilities": [
+{
+"trigger": "passive_damage_bonus",
+"effect": "",
+"params": {
+"amount": 15
+},
+"condition": "target_has_tag",
+"cond_params": {
+"tag": "eyes"
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, if the enemy leader has <Eyes> in their name, the attack deals 15 more damage."
+},
+{
+"trigger": "turn_start",
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 20
+},
+"condition": "self_hp_at_or_below",
+"cond_params": {
+"value": 50
+},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine's health is 50 or less, this Linguine's attack is increased by 20."
+}
+],
+"element": 2,
+"apex": false,
+"copy_of": 576,
+"supporter": {
+"effect": "lose_stat_target",
+"params": {
+"stat": "speed",
+"amount": 4,
+"target": "slowest_enemy"
+}
+},
+"stext_desc": "The speed of the Slowest Enemy Leader is decreased by 4."
+},
+"961": {
+"id": 961,
+"name": "Linguine With A Fedora (Linguine Fishing Shop Worker)",
+"hp": 186,
+"spd": 498,
+"def": 21,
+"atk": 31,
+"style": 8,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "draw_supporter",
+"params": {
+"count": 1
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, draw 1 supporter."
+},
+{
+"trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 20
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 15
+}
+}
+]
+},
+"condition": "self_hp_at_or_below",
+"cond_params": {
+"value": 50
+},
+"once_game": false,
+"once_turn": true,
+"desc": "(once per turn) If this Linguine is at 50 Health or below, it gains 20 defense and 15 attack."
+}
+],
+"element": 1,
+"apex": false,
+"copy_of": 2,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 5,
+"target": "slowest_ally"
+}
+},
+"stext_desc": "The defense of your Slowest Leader is increased by 5."
+},
+"962": {
+"id": 962,
+"name": "Linguine With A Fedora (Linguine Shop Worker)",
+"hp": 186,
+"spd": 498,
+"def": 21,
+"atk": 31,
+"style": 8,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "draw_supporter",
+"params": {
+"count": 1
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, draw 1 supporter."
+},
+{
+"trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 20
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 15
+}
+}
+]
+},
+"condition": "self_hp_at_or_below",
+"cond_params": {
+"value": 50
+},
+"once_game": false,
+"once_turn": true,
+"desc": "(once per turn) If this Linguine is at 50 Health or below, it gains 20 defense and 15 attack."
+}
+],
+"element": 1,
+"apex": false,
+"copy_of": 2,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 5,
+"target": "slowest_ally"
+}
+},
+"stext_desc": "The defense of your Slowest Leader is increased by 5."
+},
+"963": {
+"id": 963,
+"name": "Linguine With A Blue Headband (Linguine Shop Worker)",
+"hp": 168,
+"spd": 569,
+"def": 20,
+"atk": 38,
+"style": 9,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "inflict_status",
+"params": {
+"status_id": "weak",
+"target": "target"
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, it inflicts [Weak] on the enemy leader."
+},
+{
+"trigger": "on_supporter_drawn",
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 8
+},
+"condition": "ctx_card_has_any_tag",
+"cond_params": {
+"tags": [
+"blue",
+"headband"
+]
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When you draw a supporter with <Blue> or <Headband> in its name, this Linguine's health is increased by 8."
+}
+],
+"element": 2,
+"apex": false,
+"copy_of": 299,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 6,
+"target": "lowest_def_enemy"
+}
+},
+"stext_desc": "The defense of the Lowest-Defense Enemy Leader is increased by 6."
+},
+"964": {
+"id": 964,
+"name": "Linguine With A Blue Headband (Linguine Fishing Shop Worker)",
+"hp": 168,
+"spd": 569,
+"def": 20,
+"atk": 38,
+"style": 9,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "inflict_status",
+"params": {
+"status_id": "weak",
+"target": "target"
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, it inflicts [Weak] on the enemy leader."
+},
+{
+"trigger": "on_supporter_drawn",
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 8
+},
+"condition": "ctx_card_has_any_tag",
+"cond_params": {
+"tags": [
+"blue",
+"headband"
+]
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When you draw a supporter with <Blue> or <Headband> in its name, this Linguine's health is increased by 8."
+}
+],
+"element": 2,
+"apex": false,
+"copy_of": 299,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 6,
+"target": "lowest_def_enemy"
+}
+},
+"stext_desc": "The defense of the Lowest-Defense Enemy Leader is increased by 6."
+},
+"965": {
+"id": 965,
+"name": "Linguine With A Boonie Hat (Linguine Shop Worker)",
+"hp": 164,
+"spd": 561,
+"def": 21,
+"atk": 32,
+"style": 1,
+"abilities": [
+{
+"trigger": "on_survive",
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 5
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked and survives, it gains 5 defense."
+},
+{
+"trigger": "turn_start",
+"effect": "inflict_status_allies_with_tag",
+"params": {
+"status_id": "lucky",
+"tags": [
+"hat",
+"guineblade"
+],
+"exclude_self": false
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 3
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of turn 3, all of your leaders with <Hat> or <Guineblade> in their name are inflicted with [Lucky]."
+}
+],
+"element": 5,
+"apex": false,
+"copy_of": 696,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "highest_hp_ally"
+}
+},
+"stext_desc": "The defense of your Highest-Health Leader is increased by 4."
+},
+"966": {
+"id": 966,
+"name": "Linguine With A Boonie Hat (Linguine Fishing Shop Worker)",
+"hp": 164,
+"spd": 561,
+"def": 21,
+"atk": 32,
+"style": 1,
+"abilities": [
+{
+"trigger": "on_survive",
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 5
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked and survives, it gains 5 defense."
+},
+{
+"trigger": "turn_start",
+"effect": "inflict_status_allies_with_tag",
+"params": {
+"status_id": "lucky",
+"tags": [
+"hat",
+"guineblade"
+],
+"exclude_self": false
+},
+"condition": "turn_equals",
+"cond_params": {
+"value": 3
+},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of turn 3, all of your leaders with <Hat> or <Guineblade> in their name are inflicted with [Lucky]."
+}
+],
+"element": 5,
+"apex": false,
+"copy_of": 696,
+"supporter": {
+"effect": "gain_stat_target",
+"params": {
+"stat": "defense",
+"amount": 4,
+"target": "highest_hp_ally"
+}
+},
+"stext_desc": "The defense of your Highest-Health Leader is increased by 4."
 }
 },
 "bosses": {
