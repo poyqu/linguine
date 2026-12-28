@@ -174,7 +174,7 @@ async function adds(c, pairs, s, n) {                       // -> [{a, b, v, f, 
   return pairs.map(([a, b], i) => ({ a, b, v: v[i], f: f[i], d: lg(v[i]) - lg(f[i]) }));
 }
 // T search objective: what the card adds, but only in a team worth playing (50%+ with the card)
-const obj = x => x.d - (x.v >= 0.5 ? 0 : 1);
+const obj = x => x.d - (x.v >= 0.5 ? 0 : 10);   // strict (Dec 28 2026): with -1, teams going from 1% to 8% wins beat real ones
 async function rateCard(c) {
   const FILL = POOL.fillers, R = rng(c * 2654435761 >>> 0);
   // G: what it adds on average to K random partner pairs from the strong pool (fixed supporters)
