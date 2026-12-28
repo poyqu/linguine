@@ -64,7 +64,7 @@ const RAW = rd("cards.json").leaders;
 // DLC skins and the Anti-Gambling Hat. Rated since Dec 12 (Paul asked why they had no tier). 635 Censored too: a normal S1 EXTREME story reward (UR) in v207, not broken.
 const RATE_ANYWAY = [506, 510, 635, 531, 541, 545, 561, 565, 570, 581, 594, 598, 599, 600, 601, 615, 616, 617, 645, 646, 647];
 const UNAV = new Set((rd("unavailable.json") || []).concat([686]).filter(id => !RATE_ANYWAY.includes(id)));
-const IDS = Object.keys(RAW).map(Number).filter(id => !UNAV.has(id));
+const IDS = Object.keys(RAW).map(Number).filter(id => !UNAV.has(id) && !RAW[id].copy_of);   // shop workers take the grade of the card they copy (build_lab.py)
 const ctx = engine();
 let NW = 0, workers = [];
 const startWorkers = () => { NW = Math.max(2, require("os").cpus().length - (process.env.CI ? 0 : 2)); workers = [...Array(NW)].map(() => new Worker(__filename)); };
