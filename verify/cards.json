@@ -923,15 +923,30 @@
 "style": 2,
 "abilities": [
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "gain_stat_all_allies",
 "params": {
 "stat": "defense",
 "amount": 5,
 "exclude_self": false
 },
-"condition": "",
-"cond_params": {},
+"condition": "any_of",
+"cond_params": {
+"conds": [
+{
+"condition": "ctx_flag",
+"params": {
+"key": "dodged"
+}
+},
+{
+"condition": "ctx_flag",
+"params": {
+"key": "blocked"
+}
+}
+]
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine dodges or blocks an attack, all of your leaders gain 5 defense."
@@ -1198,15 +1213,29 @@
 "style": 8,
 "abilities": [
 {
-"trigger": "turn_start",
+"trigger": "on_any_damaged",
 "effect": "draw_supporter",
 "params": {
 "count": 2
 },
-"condition": "ally_has_tag",
+"condition": "all_of",
 "cond_params": {
-"tag": "black",
+"conds": [
+{
+"condition": "ctx_is_ally",
+"params": {
+"key": "damaged",
 "exclude_self": true
+}
+},
+{
+"condition": "ctx_has_tag",
+"params": {
+"key": "damaged",
+"tag": "black"
+}
+}
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -1505,6 +1534,10 @@
 "abilities": [
 {
 "trigger": "turn_start",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
 "effect": "gain_stat_filtered",
 "params": {
 "side": "ally",
@@ -1513,6 +1546,21 @@
 "filter": {
 "has_status": "poisoned"
 }
+}
+},
+{
+"effect": "gain_stat_filtered",
+"params": {
+"side": "ally",
+"stat": "attack",
+"amount": 15,
+"this_turn": true,
+"filter": {
+"has_status": "poisoned"
+}
+}
+}
+]
 },
 "condition": "",
 "cond_params": {},
@@ -1862,7 +1910,7 @@
 }
 ]
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -1909,13 +1957,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "cursed",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "cursed"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is permanently inflicted with [Cursed]."
 },
@@ -2045,13 +2097,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "dizzy",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "dizzy"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is permanently [Dizzy]"
 }
@@ -2260,10 +2316,10 @@
 "39": {
 "id": 39,
 "name": "Linguine (GALAXY)",
-"hp": 316,
+"hp": 350,
 "spd": 675,
-"def": 2,
-"atk": 34,
+"def": 14,
+"atk": 40,
 "style": 7,
 "abilities": [
 {
@@ -2722,10 +2778,11 @@
 },
 {
 "trigger": "on_death",
-"effect": "gain_stat",
+"effect": "gain_stat_all_allies",
 "params": {
 "stat": "health",
-"amount": 40
+"amount": 40,
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -2877,14 +2934,16 @@
 "abilities": [
 {
 "trigger": "on_supporter_drawn",
-"effect": "multi_effect",
+"effect": "on_pick",
 "params": {
+"side": "ally",
+"mode": "max_def",
 "effects": [
 {
 "effect": "inflict_status",
 "params": {
 "status_id": "lucky",
-"target": "highest_def_ally"
+"target": "picked"
 }
 },
 {
@@ -2892,14 +2951,15 @@
 "params": {
 "stat": "attack",
 "amount": 2,
-"target": "highest_def_ally"
+"target": "picked"
 }
 },
 {
-"effect": "lose_stat",
+"effect": "lose_stat_target",
 "params": {
 "stat": "defense",
-"amount": 7
+"amount": 7,
+"target": "picked"
 }
 }
 ]
@@ -3206,26 +3266,54 @@
 "abilities": [
 {
 "trigger": "turn_start",
-"effect": "inflict_status_all_allies",
+"effect": "inflict_status",
 "params": {
 "status_id": "strengthened",
-"exclude_self": false
+"target": "self"
 },
+"condition": "all_of",
+"cond_params": {
+"conds": [
+{
+"condition": "allies_count_at_least",
+"params": {
+"value": 2,
+"exclude_self": false
+}
+},
+{
 "condition": "self_is_least_attack_alive",
-"cond_params": {},
+"params": {}
+}
+]
+},
 "once_game": false,
 "once_turn": false,
 "desc": "If you have more than one Leader alive and this Leader has the least attack out of all of your leaders, then this Linguine is [Strengthened]."
 },
 {
 "trigger": "turn_start",
-"effect": "inflict_status_all_allies",
+"effect": "inflict_status",
 "params": {
 "status_id": "cursed",
-"exclude_self": false
+"target": "self"
 },
+"condition": "all_of",
+"cond_params": {
+"conds": [
+{
+"condition": "allies_count_at_least",
+"params": {
+"value": 2,
+"exclude_self": false
+}
+},
+{
 "condition": "self_is_most_attack_alive",
-"cond_params": {},
+"params": {}
+}
+]
+},
 "once_game": false,
 "once_turn": false,
 "desc": "If you have more than one Leader alive and this Leader has the most attack out of all of your leaders, then this Linguine is [Cursed]."
@@ -3426,9 +3514,11 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "any_leader_has_tag",
+"condition": "enemy_has_any_tag",
 "cond_params": {
-"tag": "eyes"
+"tags": [
+"eyes"
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -3503,19 +3593,32 @@
 "style": 2,
 "abilities": [
 {
-"trigger": "on_attack",
+"trigger": "on_any_attack",
 "effect": "inflict_status",
 "params": {
 "status_id": "bleeding",
 "target": "target"
 },
-"condition": "ally_has_any_tag",
+"condition": "all_of",
 "cond_params": {
+"conds": [
+{
+"condition": "ally_has_any_tag",
+"params": {
 "tags": [
 "samurai",
 "katana"
 ],
 "exclude_self": true
+}
+},
+{
+"condition": "ctx_is_ally",
+"params": {
+"key": "attacker"
+}
+}
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -3614,6 +3717,15 @@
 "target": "self"
 }
 }
+],
+"also_on": [
+{
+"trigger": "on_any_supporter_drawn",
+"condition": "ctx_card_has_tag",
+"params": {
+"tag": "divine"
+}
+}
 ]
 },
 "condition": "any_leader_has_tag",
@@ -3659,10 +3771,14 @@
 },
 {
 "trigger": "turn_start",
-"effect": "inflict_status_all_allies",
+"effect": "inflict_status_filtered",
 "params": {
+"side": "ally",
 "status_id": "purified",
+"filter": {
+"statuses_min": 2,
 "exclude_self": true
+}
 },
 "condition": "ally_status_count_above",
 "cond_params": {
@@ -4133,23 +4249,31 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "dizzy",
-"target": "self"
+"target": "self",
+"permanent": true
 }
 },
 {
 "effect": "inflict_status",
 "params": {
 "status_id": "lucky",
-"target": "self"
+"target": "self",
+"permanent": true
 }
 }
 ]
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_all_statuses",
+"params": {
+"statuses": [
+"dizzy",
+"lucky"
+]
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is [Dizzy] and [Lucky]."
 },
@@ -4777,16 +4901,83 @@
 "abilities": [
 {
 "trigger": "turn_start",
-"effect": "inflict_status",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "conditional",
+"params": {
+"condition": "self_has_status",
+"condition_params": {
+"status_id": "lucky"
+},
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "cleanse_status",
 "params": {
 "status_id": "cursed",
 "target": "self"
+}
 },
+{
+"effect": "gain_immunity",
+"params": {
+"status_id": "cursed"
+}
+}
+]
+}
+}
+},
+{
+"effect": "conditional",
+"params": {
 "condition": "not_cond",
-"cond_params": {
+"condition_params": {
 "condition": "self_has_status",
 "params": {
 "status_id": "lucky"
+}
+},
+"effect": "inflict_status",
+"params": {
+"status_id": "cursed",
+"target": "self",
+"permanent": true
+}
+}
+}
+],
+"also_on": [
+{
+"trigger": "on_status_applied",
+"condition": "ctx_status_equals",
+"params": {
+"status_id": "lucky"
+}
+}
+]
+},
+"condition": "not_cond",
+"cond_params": {
+"condition": "any_of",
+"params": {
+"conds": [
+{
+"condition": "self_has_status",
+"params": {
+"status_id": "cursed"
+}
+},
+{
+"condition": "self_immune_to",
+"params": {
+"status_id": "cursed"
+}
+}
+]
 }
 },
 "once_game": false,
@@ -4813,9 +5004,21 @@
 }
 ]
 },
-"condition": "self_hp_at_or_below",
+"condition": "all_of",
 "cond_params": {
+"conds": [
+{
+"condition": "self_stat_at_most",
+"params": {
+"stat": "defense",
 "value": 12
+}
+},
+{
+"condition": "self_no_statuses",
+"params": {}
+}
+]
 },
 "once_game": true,
 "once_turn": false,
@@ -4903,10 +5106,10 @@
 "81": {
 "id": 81,
 "name": "Linguine (Egg)",
-"hp": 316,
-"spd": 286,
-"def": 2,
-"atk": 19,
+"hp": 415,
+"spd": 340,
+"def": 32,
+"atk": 42,
 "style": 3,
 "abilities": [
 {
@@ -4935,11 +5138,11 @@
 "condition": "enemies_with_status_count_at_least",
 "cond_params": {
 "status_id": "bleeding",
-"value": 3
+"value": 1
 },
 "once_game": false,
 "once_turn": false,
-"desc": "If there are 3 enemy leaders that are [Bleeding], all your Leaders are [Strengthened]"
+"desc": "If there is an enemy leader that is [Bleeding], all your Leaders are [Strengthened]"
 }
 ],
 "element": 3,
@@ -5581,7 +5784,7 @@
 "style": 3,
 "abilities": [
 {
-"trigger": "on_attacked",
+"trigger": "on_incoming_attack",
 "effect": "inflict_status",
 "params": {
 "status_id": "strengthened",
@@ -5746,9 +5949,11 @@
 "stat": "attack",
 "amount": 8
 },
-"condition": "any_leader_has_tag",
+"condition": "enemy_has_any_tag",
 "cond_params": {
-"tag": "crown"
+"tags": [
+"crown"
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -5841,7 +6046,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "",
+"condition": "target_has_any_status",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -5870,23 +6075,10 @@
 "abilities": [
 {
 "trigger": "on_any_supporter_drawn",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "draw_supporter",
-"params": {
-"count": 1
-}
-},
-{
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
 "amount": 10
-}
-}
-]
 },
 "condition": "ctx_card_has_tag",
 "cond_params": {
@@ -5960,9 +6152,23 @@
 }
 ]
 },
-"condition": "self_hp_at_or_below",
+"condition": "all_of",
 "cond_params": {
+"conds": [
+{
+"condition": "self_hp_at_or_below",
+"params": {
 "value": 80
+}
+},
+{
+"condition": "allies_count_at_least",
+"params": {
+"value": 2,
+"exclude_self": true
+}
+}
+]
 },
 "once_game": true,
 "once_turn": false,
@@ -6087,7 +6293,7 @@
 "desc": "At the start of turn 2, draw 1 supporter, if it has <Red> or <Scarf> in its name, the Health of this Linguine is increased by 40, if not, this Linguine's health is decreased by 25."
 },
 {
-"trigger": "on_ally_killed",
+"trigger": "on_last_standing",
 "effect": "draw_supporter",
 "params": {
 "count": 1
@@ -6213,7 +6419,7 @@
 "desc": "(Once per game) On the start of the first turn, if you have an ally leader with <Stupid> in their name, then that linguine's health is decreased by 5, then this Linguine's health is increased by 200."
 },
 {
-"trigger": "on_ally_killed",
+"trigger": "on_last_standing",
 "effect": "gain_stat",
 "params": {
 "stat": "health",
@@ -6264,7 +6470,7 @@
 "desc": "(Once per game) If one of your ally leaders has over 300 health, this Linguine's speed is increased by 100."
 },
 {
-"trigger": "on_ally_killed",
+"trigger": "on_last_standing",
 "effect": "lose_stat",
 "params": {
 "stat": "speed",
@@ -6763,23 +6969,10 @@
 },
 {
 "trigger": "on_supporter_drawn",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "draw_supporter",
-"params": {
-"count": 1
-}
-},
-{
 "effect": "gain_stat",
 "params": {
 "stat": "defense",
 "amount": 9
-}
-}
-]
 },
 "condition": "ctx_card_has_tag",
 "cond_params": {
@@ -6835,13 +7028,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "weak",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "weak"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is [Weak]."
 }
@@ -6859,7 +7056,7 @@
 },
 "115": {
 "id": 115,
-"name": "Linguine (Snowman)",
+"name": "Linguine (Snowman Costume)",
 "hp": 118,
 "spd": 203,
 "def": 2,
@@ -7493,7 +7690,7 @@
 "desc": "At the start of the turn, the Health of ally leaders with <Flower> in their name is increased by 10."
 },
 {
-"trigger": "on_ally_killed",
+"trigger": "on_last_standing",
 "effect": "draw_supporter",
 "params": {
 "count": 1
@@ -7873,13 +8070,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "dizzy",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "dizzy"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is [Dizzy]."
 }
@@ -7925,7 +8126,7 @@
 }
 ]
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -8365,13 +8566,13 @@
 "cond_params": {
 "conds": [
 {
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "params": {
 "status_id": "poisoned"
 }
 },
 {
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "params": {
 "status_id": "on_fire"
 }
@@ -8649,9 +8850,22 @@
 "cond_params": {
 "conds": [
 {
+"condition": "any_of",
+"params": {
+"conds": [
+{
 "condition": "any_leader_has_tag",
 "params": {
 "tag": "red"
+}
+},
+{
+"condition": "any_leader_has_tag",
+"params": {
+"tag": "fire"
+}
+}
+]
 }
 },
 {
@@ -8775,8 +8989,10 @@
 "stat": "attack",
 "amount": 3
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is dodged, this Linguine's attack is increased by 3."
@@ -8821,8 +9037,10 @@
 "stat": "defense",
 "amount": 5
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is dodged, this Linguine's defense is increased by 5."
@@ -8868,8 +9086,10 @@
 "stat": "health",
 "amount": 12
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is dodged, this Linguine's health is increased by 12."
@@ -8915,8 +9135,10 @@
 "stat": "speed",
 "amount": 30
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is dodged, this Linguine's speed is increased by 30."
@@ -9067,7 +9289,7 @@
 "stat": "speed",
 "amount": 40
 },
-"condition": "",
+"condition": "self_attacked_first",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -9127,7 +9349,7 @@
 "stat": "speed",
 "amount": 30
 },
-"condition": "",
+"condition": "self_attacked_first",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -9161,7 +9383,7 @@
 "stat": "speed",
 "amount": 20
 },
-"condition": "",
+"condition": "self_attacked_first",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -9797,10 +10019,10 @@
 },
 {
 "trigger": "turn_start",
-"effect": "inflict_status_all_allies",
+"effect": "inflict_status",
 "params": {
 "status_id": "strengthened",
-"exclude_self": true
+"target": "self"
 },
 "condition": "ally_attack_at_least",
 "cond_params": {
@@ -10201,8 +10423,10 @@
 "stat": "health",
 "amount": 150
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "If this Linguine's attack is dodged, this Linguine's health is decreased by 150."
@@ -10212,6 +10436,7 @@
 "effect": "gain_stat_per_leader_with_tag",
 "params": {
 "tag": "skateboard",
+"scope": "ally",
 "stat": "defense",
 "amount": 5,
 "exclude_self": true
@@ -10657,9 +10882,11 @@
 "status_id": "bleeding",
 "target": "target"
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "eyes",
+"tags": [
+"eye"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -10724,9 +10951,12 @@
 }
 ]
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "samurai",
+"tags": [
+"samurai",
+"katana"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -10780,9 +11010,12 @@
 "stat": "attack",
 "amount": 3
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "samurai",
+"tags": [
+"samurai",
+"guineblade"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -10796,7 +11029,7 @@
 "stat": "health",
 "amount": 100
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "bleeding"
 },
@@ -10964,22 +11197,10 @@
 },
 {
 "trigger": "turn_start",
-"effect": "multi_effect",
+"effect": "inflict_status_enemies_with_status",
 "params": {
-"effects": [
-{
-"effect": "inflict_status_all_enemies",
-"params": {
-"status_id": "bleeding"
-}
-},
-{
-"effect": "inflict_status_all_enemies",
-"params": {
-"status_id": "slow"
-}
-}
-]
+"status_id": "slow",
+"has_status": "bleeding"
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -11332,6 +11553,11 @@
 "target": "self"
 }
 }
+],
+"also_on": [
+{
+"trigger": "on_kill"
+}
 ]
 },
 "condition": "",
@@ -11442,15 +11668,20 @@
 "desc": "Every 4 turns starting on turn 1, a random enemy leader is inflicted with [Slow]."
 },
 {
-"trigger": "turn_start",
-"effect": "cleanse_status_allies_with_tag",
+"trigger": "passive_team_immunity",
+"effect": "",
 "params": {
-"tag": "tophat",
 "status_ids": [
 "paralyzed",
 "slow"
 ],
+"filter": {
+"tags": [
+"tophat",
+"top hat"
+],
 "exclude_self": true
+}
 },
 "condition": "",
 "cond_params": {},
@@ -11895,7 +12126,7 @@
 "params": {
 "stat": "speed",
 "amount": 150,
-"target": "fastest_overall"
+"target": "fastest_enemy"
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -11983,9 +12214,12 @@
 "stat": "attack",
 "amount": 20
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "orange",
+"tags": [
+"orange",
+"visor"
+],
 "exclude_self": true
 },
 "once_game": true,
@@ -12033,8 +12267,10 @@
 "stat": "attack",
 "amount": 20
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attacks are dodged, this Linguine's attack is increased by 20."
@@ -12238,7 +12474,7 @@
 "params": {
 "amount": 30
 },
-"condition": "",
+"condition": "target_slower_than_self",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -12380,7 +12616,7 @@
 "params": {
 "amount": 20
 },
-"condition": "",
+"condition": "target_defense_below_self",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -12531,13 +12767,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "slow",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "slow"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is [Slow]."
 },
@@ -13761,13 +14001,16 @@
 "desc": "This Linguine's attacks do 10 more damage when there is an ally leader with <Grey>, <Branded>, or <Visor>, in their name."
 },
 {
-"trigger": "turn_start",
+"trigger": "on_any_attacked",
 "effect": "draw_supporter",
 "params": {
 "count": 1
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_is_ally",
+"cond_params": {
+"key": "attacked",
+"exclude_self": true
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When any of your ally leaders are attacked, draw 1 supporter."
@@ -13898,7 +14141,7 @@
 "params": {
 "amount": 20
 },
-"condition": "",
+"condition": "target_has_any_status",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -13983,10 +14226,10 @@
 "246": {
 "id": 246,
 "name": "Linguine (Silly)",
-"hp": 212,
+"hp": 280,
 "spd": 777,
-"def": 12,
-"atk": 26,
+"def": 22,
+"atk": 38,
 "style": 1,
 "abilities": [
 {
@@ -14119,14 +14362,16 @@
 "desc": "When you draw a supporter, this Linguine's speed is increased by 10 and this Linguine's health is increased by 5."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
 "amount": 10
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine dodges an attack, this Linguine's attack is increased by 10."
@@ -14365,9 +14610,12 @@
 "status_id": "strengthened",
 "target": "self"
 },
-"condition": "ctx_status_equals",
+"condition": "not_cond",
 "cond_params": {
+"condition": "ctx_status_equals",
+"params": {
 "status_id": "strengthened"
+}
 },
 "once_game": false,
 "once_turn": false,
@@ -14623,15 +14871,14 @@
 {
 "effect": "inflict_status_all_allies",
 "params": {
-"status_id": "purified",
-"exclude_self": false
+"status_id": "blessed",
+"exclude_self": true
 }
 },
 {
-"effect": "inflict_status_all_allies",
+"effect": "inflict_status_all",
 "params": {
-"status_id": "blessed",
-"exclude_self": true
+"status_id": "purified"
 }
 }
 ]
@@ -14664,7 +14911,7 @@
 "style": 8,
 "abilities": [
 {
-"trigger": "turn_start",
+"trigger": "on_attack",
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
@@ -15158,13 +15405,6 @@
 }
 },
 {
-"effect": "inflict_status_all_allies",
-"params": {
-"status_id": "blessed",
-"exclude_self": true
-}
-},
-{
 "effect": "inflict_status",
 "params": {
 "status_id": "blessed",
@@ -15484,9 +15724,9 @@
 "273": {
 "id": 273,
 "name": "Linguine (Pure Gold)",
-"hp": 326,
+"hp": 295,
 "spd": 235,
-"def": 40,
+"def": 33,
 "atk": 21,
 "style": 1,
 "abilities": [
@@ -15512,7 +15752,7 @@
 "effect": "gain_stat_all_enemies",
 "params": {
 "stat": "attack",
-"amount": -8
+"amount": -6
 },
 "condition": "self_stat_at_least",
 "cond_params": {
@@ -15521,7 +15761,7 @@
 },
 "once_game": true,
 "once_turn": false,
-"desc": "(Once per game) When this Linguine's defense is 50, all enemy leaders' attack is decreased by 8."
+"desc": "(Once per game) When this Linguine's defense is 50, all enemy leaders' attack is decreased by 6."
 }
 ],
 "element": 5,
@@ -15572,8 +15812,10 @@
 "stat": "defense",
 "amount": 3
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is blocked, this Linguine's defense is increased by 3."
@@ -15659,9 +15901,13 @@
 "stat": "health",
 "amount": 5
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "gold",
+"tags": [
+"gold",
+"silver",
+"diamond"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -15711,17 +15957,19 @@
 "params": {
 "effects": [
 {
-"effect": "lose_stat",
+"effect": "lose_stat_target",
 "params": {
 "stat": "health",
-"amount": 8
+"amount": 8,
+"target": "highest_hp_enemy"
 }
 },
 {
-"effect": "gain_stat",
+"effect": "gain_stat_target",
 "params": {
 "stat": "health",
-"amount": 8
+"amount": 8,
+"target": "lowest_hp_enemy"
 }
 }
 ]
@@ -15911,7 +16159,7 @@
 "trigger": "turn_start",
 "effect": "gain_stat_filtered",
 "params": {
-"side": "all",
+"side": "ally",
 "stat": "attack",
 "amount": 6,
 "filter": {
@@ -16422,7 +16670,7 @@
 "stat": "attack",
 "amount": 4
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "bleeding"
 },
@@ -16522,8 +16770,10 @@
 "stat": "speed",
 "amount": 30
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is blocked, this Linguine's speed is increased by 30."
@@ -16765,7 +17015,7 @@
 "status_id": "lucky",
 "exclude_self": true
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "slow"
 },
@@ -16814,7 +17064,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "stinky"
 },
@@ -17016,7 +17266,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "dizzy"
 },
@@ -17078,7 +17328,7 @@
 "stat": "health",
 "amount": 4
 },
-"condition": "",
+"condition": "target_has_any_status",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
@@ -17485,8 +17735,10 @@
 "status_id": "lucky",
 "target": "self"
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is blocked, this Linguine is inflicted with [Lucky]."
@@ -17892,7 +18144,7 @@
 "319": {
 "id": 319,
 "name": "Linguine (Missing Texture)",
-"hp": 295,
+"hp": 280,
 "spd": 44,
 "def": 4,
 "atk": 33,
@@ -17902,26 +18154,26 @@
 "trigger": "turn_start",
 "effect": "draw_supporter",
 "params": {
-"count": 3
+"count": 2
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "At the start of the turn, draw 3 supporters."
+"desc": "At the start of the turn, draw 2 supporters."
 },
 {
 "trigger": "on_attack",
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 22
+"amount": 18
 },
 "condition": "self_is_slowest",
 "cond_params": {},
 "once_game": true,
 "once_turn": false,
-"desc": "(Once per game) When this Linguine attacks, if it is the slowest leader alive, this Linguine's attack is increased by 22."
+"desc": "(Once per game) When this Linguine attacks, if it is the slowest leader alive, this Linguine's attack is increased by 18."
 }
 ],
 "element": 2,
@@ -18120,9 +18372,20 @@
 "stat": "speed",
 "amount": -100
 },
-"condition": "enemies_count_at_least",
+"condition": "all_of",
 "cond_params": {
+"conds": [
+{
+"condition": "enemies_count_at_least",
+"params": {
 "value": 3
+}
+},
+{
+"condition": "all_enemies_have_any_status",
+"params": {}
+}
+]
 },
 "once_game": true,
 "once_turn": false,
@@ -18165,14 +18428,16 @@
 "desc": "This Linguine cannot be inflicted with [Weak] or [Cursed]."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "inflict_status",
 "params": {
 "status_id": "stunned",
 "target": "attacker"
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine blocks an attack, the attacker is inflicted with [Stunned]."
@@ -18638,14 +18903,16 @@
 "desc": "At the start of the turn, this Linguine's defense is increased by 2."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
 "amount": 3
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine blocks an attack, this Linguine's attack is increased by 3."
@@ -18819,9 +19086,12 @@
 "params": {
 "amount": 8
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "bowtie",
+"tags": [
+"bowtie",
+"tie"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -18882,7 +19152,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -19091,12 +19361,12 @@
 },
 {
 "trigger": "on_status_applied",
-"effect": "gain_stat",
+"effect": "gain_stat_this_turn",
 "params": {
 "stat": "attack",
 "amount": 6
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "poisoned"
 },
@@ -19243,8 +19513,10 @@
 "params": {
 "count": 1
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is blocked, draw 1 supporter."
@@ -19608,7 +19880,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "bleeding"
 },
@@ -19657,7 +19929,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -19884,8 +20156,10 @@
 "stat": "attack",
 "amount": 8
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is dodged, its attack is increased by 8."
@@ -20135,7 +20409,7 @@
 "desc": "At the start of the turn, this Linguine's defense is increased by 1."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "multi_effect",
 "params": {
 "effects": [
@@ -20155,8 +20429,10 @@
 }
 ]
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine blocks an attack, the attacker is inflicted with [Weak] and this Linguine's attack is increased by 2."
@@ -20191,7 +20467,8 @@
 "tags": [
 "gold",
 "etched"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -20339,9 +20616,12 @@
 "params": {
 "amount": 8
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "gold medal",
+"tags": [
+"gold medal",
+"bronze medal"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -20561,7 +20841,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -20994,10 +21274,10 @@
 "379": {
 "id": 379,
 "name": "Linguine but he has too many legs",
-"hp": 264,
+"hp": 135,
 "spd": 320,
-"def": 18,
-"atk": 19,
+"def": 6,
+"atk": 15,
 "style": 2,
 "abilities": [
 {
@@ -21008,23 +21288,26 @@
 "count": 1,
 "exclude_self": true
 },
-"condition": "",
-"cond_params": {},
+"condition": "turn_every",
+"cond_params": {
+"from": 1,
+"n": 2
+},
 "once_game": false,
 "once_turn": false,
-"desc": "At the start of the turn, draw 1 supporter for every ally leader alive."
+"desc": "Every 2 turns starting on turn 1, draw 1 supporter for every ally leader alive."
 },
 {
 "trigger": "on_attacked",
 "effect": "draw_supporter",
 "params": {
-"count": 2
+"count": 1
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine is attacked, draw 2 supporters."
+"desc": "When this Linguine is attacked, draw 1 supporter."
 }
 ],
 "element": 5,
@@ -21173,22 +21456,24 @@
 "382": {
 "id": 382,
 "name": "Linguine (Divine)",
-"hp": 305,
-"spd": 673,
-"def": 35,
+"hp": 275,
+"spd": 650,
+"def": 30,
 "atk": 30,
 "style": 2,
 "abilities": [
 {
-"trigger": "turn_start",
-"effect": "cleanse_status_allies_with_tag",
+"trigger": "passive_team_immunity",
+"effect": "",
 "params": {
-"tag": "divine",
 "status_ids": [
 "cursed",
 "bleeding"
 ],
+"filter": {
+"tag": "divine",
 "exclude_self": true
+}
 },
 "condition": "",
 "cond_params": {},
@@ -21252,7 +21537,7 @@
 {
 "effect": "draw_supporter",
 "params": {
-"count": 1
+"count": 2
 }
 },
 {
@@ -21283,7 +21568,7 @@
 }
 },
 {
-"effect": "gain_stat",
+"effect": "gain_stat_this_turn",
 "params": {
 "stat": "attack",
 "amount": 6
@@ -21923,7 +22208,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -22019,7 +22304,7 @@
 "status_id": "lucky",
 "exclude_self": true
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "slow"
 },
@@ -22118,7 +22403,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -22263,7 +22548,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -22363,7 +22648,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "bleeding"
 },
@@ -22460,7 +22745,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -22551,10 +22836,12 @@
 },
 {
 "trigger": "turn_start",
-"effect": "gain_stat",
+"effect": "gain_stat_allies_with_tag",
 "params": {
 "stat": "health",
-"amount": 10
+"amount": 10,
+"tag": "socks",
+"exclude_self": true
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -22702,10 +22989,10 @@
 "412": {
 "id": 412,
 "name": "Linguine (10 Stacked)",
-"hp": 321,
+"hp": 272,
 "spd": 217,
-"def": 10,
-"atk": 24,
+"def": 7,
+"atk": 23,
 "style": 3,
 "abilities": [
 {
@@ -22727,14 +23014,14 @@
 "effect": "gain_stat_per_ally_alive",
 "params": {
 "stat": "health",
-"amount": 3,
+"amount": 2,
 "exclude_self": true
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine is attacked, it gains 3 health for every ally leader alive."
+"desc": "When this Linguine is attacked, it gains 2 health for every ally leader alive."
 }
 ],
 "element": 0,
@@ -22751,10 +23038,10 @@
 "413": {
 "id": 413,
 "name": "Linguine (20 Stacked)",
-"hp": 326,
+"hp": 276,
 "spd": 109,
-"def": 20,
-"atk": 25,
+"def": 14,
+"atk": 23,
 "style": 8,
 "abilities": [
 {
@@ -22780,7 +23067,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "health",
-"amount": 6
+"amount": 4
 }
 },
 {
@@ -22796,7 +23083,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine is attacked, it gains 6 health, then this Linguine's defense is increased by 1."
+"desc": "When this Linguine is attacked, it gains 4 health, then this Linguine's defense is increased by 1."
 }
 ],
 "element": 1,
@@ -22900,7 +23187,7 @@
 "stat": "health",
 "amount": 10
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -23234,10 +23521,10 @@
 "426": {
 "id": 426,
 "name": "Linguine (Black Astronaut)",
-"hp": 216,
-"spd": 473,
-"def": 5,
-"atk": 24,
+"hp": 250,
+"spd": 490,
+"def": 14,
+"atk": 30,
 "style": 2,
 "abilities": [
 {
@@ -23333,7 +23620,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "dizzy"
 },
@@ -23557,13 +23844,13 @@
 "cond_params": {
 "conds": [
 {
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "params": {
 "status_id": "poisoned"
 }
 },
 {
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "params": {
 "status_id": "cursed"
 }
@@ -23711,13 +23998,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "cursed",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "cursed"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is permanently inflicted with [Cursed]."
 },
@@ -23728,7 +24019,7 @@
 "stat": "attack",
 "amount": 10
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -23820,15 +24111,36 @@
 "desc": "When this Linguine attacks, it inflicts [Poisoned] on the enemy leader."
 },
 {
-"trigger": "on_any_death",
+"trigger": "on_any_kill",
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
 "amount": 8
 },
-"condition": "ctx_is_enemy",
+"condition": "all_of",
 "cond_params": {
-"key": "fallen"
+"conds": [
+{
+"condition": "ctx_is_ally",
+"params": {
+"key": "killer",
+"exclude_self": true
+}
+},
+{
+"condition": "ctx_has_tag",
+"params": {
+"key": "killer",
+"tag": "eyes"
+}
+},
+{
+"condition": "ctx_is_enemy",
+"params": {
+"key": "victim"
+}
+}
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -24003,7 +24315,7 @@
 "stat": "attack",
 "amount": 6
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -24189,7 +24501,7 @@
 "stat": "health",
 "amount": 8
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -24423,7 +24735,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -24472,7 +24784,7 @@
 "stat": "health",
 "amount": 8
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "poisoned"
 },
@@ -24516,24 +24828,10 @@
 },
 {
 "trigger": "on_any_attack",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "gain_stat",
-"params": {
-"stat": "attack",
-"amount": 8
-}
-},
-{
 "effect": "gain_stat",
 "params": {
 "stat": "speed",
 "amount": 8
-}
-}
-]
 },
 "condition": "all_of",
 "cond_params": {
@@ -24649,7 +24947,7 @@
 "stat": "attack",
 "amount": 6
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -24894,8 +25192,10 @@
 }
 ]
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is blocked, this Linguine's speed is increased by 30 and its attack is increased by 4."
@@ -25232,7 +25532,7 @@
 }
 ]
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -25339,24 +25639,10 @@
 },
 {
 "trigger": "on_any_attacked",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "gain_stat",
-"params": {
-"stat": "attack",
-"amount": 10
-}
-},
-{
 "effect": "gain_stat",
 "params": {
 "stat": "speed",
 "amount": 10
-}
-}
-]
 },
 "condition": "all_of",
 "cond_params": {
@@ -25435,7 +25721,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -25563,7 +25849,7 @@
 "stat": "health",
 "amount": 10
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -25875,10 +26161,9 @@
 "params": {
 "effects": [
 {
-"effect": "inflict_status",
+"effect": "inflict_status_all_enemies",
 "params": {
-"status_id": "doomed",
-"target": "target"
+"status_id": "doomed"
 }
 },
 {
@@ -25988,7 +26273,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "lucky"
 },
@@ -26032,24 +26317,10 @@
 },
 {
 "trigger": "on_any_attacked",
-"effect": "multi_effect",
-"params": {
-"effects": [
-{
-"effect": "gain_stat",
-"params": {
-"stat": "attack",
-"amount": 2
-}
-},
-{
 "effect": "gain_stat",
 "params": {
 "stat": "defense",
 "amount": 2
-}
-}
-]
 },
 "condition": "all_of",
 "cond_params": {
@@ -26224,7 +26495,9 @@
 {
 "trigger": "passive_unblockable",
 "effect": "",
-"params": {},
+"params": {
+"only": "dodge"
+},
 "condition": "",
 "cond_params": {},
 "once_game": false,
@@ -26332,10 +26605,15 @@
 "abilities": [
 {
 "trigger": "turn_start",
-"effect": "gain_stat",
+"effect": "gain_stat_per_match",
 "params": {
+"side": "ally",
 "stat": "attack",
-"amount": 10
+"amount": 10,
+"filter": {
+"hp_min": 1,
+"hp_max": 1
+}
 },
 "condition": "turn_equals",
 "cond_params": {
@@ -27510,7 +27788,7 @@
 "stat": "health",
 "amount": 8
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -27832,7 +28110,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "lucky"
 },
@@ -28247,7 +28525,7 @@
 "stat": "health",
 "amount": 6
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -29196,10 +29474,10 @@
 "529": {
 "id": 529,
 "name": "Linguine with Dual SL42x7 GuineBlades",
-"hp": 166,
-"spd": 541,
-"def": 17,
-"atk": 37,
+"hp": 145,
+"spd": 485,
+"def": 14,
+"atk": 31,
 "style": 2,
 "abilities": [
 {
@@ -30850,7 +31128,8 @@
 "params": {
 "condition": "ally_has_tag",
 "condition_params": {
-"tag": "pirate"
+"tag": "pirate",
+"exclude_self": true
 },
 "effect": "gain_stat",
 "params": {
@@ -31642,7 +31921,7 @@
 "desc": "At the start of the turn, this Linguine's defense is increased by 1."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "multi_effect",
 "params": {
 "effects": [
@@ -31661,8 +31940,10 @@
 }
 ]
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine blocks an attack, draw 2 supporters and this Linguine's attack is increased by 3."
@@ -31702,7 +31983,7 @@
 "desc": "At the start of the turn, this Linguine's defense is increased by 1."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "multi_effect",
 "params": {
 "effects": [
@@ -31721,8 +32002,10 @@
 }
 ]
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine blocks an attack, draw 2 supporters and this Linguine's attack is increased by 4."
@@ -32664,7 +32947,7 @@
 "stat": "attack",
 "amount": 4
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "stinky"
 },
@@ -32859,7 +33142,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "poisoned"
 },
@@ -32909,7 +33192,7 @@
 "status_id": "lucky",
 "exclude_self": true
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "slow"
 },
@@ -33051,7 +33334,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "weak"
 },
@@ -33100,7 +33383,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "cursed"
 },
@@ -33249,7 +33532,7 @@
 "stat": "health",
 "amount": 6
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -33298,7 +33581,7 @@
 "stat": "attack",
 "amount": 4
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "bleeding"
 },
@@ -33348,7 +33631,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -33691,8 +33974,10 @@
 "stat": "speed",
 "amount": 15
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is blocked, this Linguine's speed is increased by 15."
@@ -33738,7 +34023,7 @@
 "stat": "health",
 "amount": 6
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "blessed"
 },
@@ -33787,7 +34072,7 @@
 "stat": "attack",
 "amount": 4
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "bleeding"
 },
@@ -33837,7 +34122,7 @@
 "stat": "attack",
 "amount": 4
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "on_fire"
 },
@@ -33885,7 +34170,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "stinky"
 },
@@ -33933,7 +34218,7 @@
 "params": {
 "count": 1
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "poisoned"
 },
@@ -34154,7 +34439,7 @@
 "stat": "attack",
 "amount": 5
 },
-"condition": "self_has_status",
+"condition": "ctx_status_equals",
 "cond_params": {
 "status_id": "weak"
 },
@@ -34251,7 +34536,7 @@
 "desc": "All ally leaders with <Guardian> or <Heaven> in their name gain 4 defense at the start of the turn."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "multi_effect",
 "params": {
 "effects": [
@@ -34271,8 +34556,10 @@
 }
 ]
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine blocks an attack, the attacker is inflicted with [Stunned] and this Linguine's defense is increased by 2."
@@ -34369,7 +34656,7 @@
 "desc": "When this Linguine is attacked, it is inflicted with [Strengthened]."
 },
 {
-"trigger": "on_survive",
+"trigger": "on_attacked",
 "effect": "gain_stat_allies_with_tag",
 "params": {
 "stat": "health",
@@ -34380,8 +34667,10 @@
 ],
 "exclude_self": true
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "blocked"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine blocks an attack, all ally leaders with <Guardian> or <Heaven> in their name gain 6 health."
@@ -34401,10 +34690,10 @@
 "618": {
 "id": 618,
 "name": "Linguine (Very Pixelated)",
-"hp": 207,
-"spd": 452,
-"def": 18,
-"atk": 33,
+"hp": 240,
+"spd": 470,
+"def": 21,
+"atk": 38,
 "style": 1,
 "abilities": [
 {
@@ -34424,7 +34713,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 3
+"amount": 4
 },
 "condition": "ctx_card_has_any_tag",
 "cond_params": {
@@ -34435,7 +34724,7 @@
 },
 "once_game": false,
 "once_turn": false,
-"desc": "When you draw a supporter with <Pixel> or <Pixelated> in its name, this Linguine's attack is increased by 3."
+"desc": "When you draw a supporter with <Pixel> or <Pixelated> in its name, this Linguine's attack is increased by 4."
 }
 ],
 "supporter": {
@@ -34607,10 +34896,10 @@
 "622": {
 "id": 622,
 "name": "Linguine with a Skateboard (Red Wheels) (Sketched)",
-"hp": 164,
-"spd": 604,
-"def": 15,
-"atk": 33,
+"hp": 194,
+"spd": 620,
+"def": 18,
+"atk": 37,
 "style": 2,
 "abilities": [
 {
@@ -34631,13 +34920,13 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 6
+"amount": 8
 },
 "condition": "self_is_fastest",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine is the fastest leader, this Linguine's attack is increased by 6."
+"desc": "When this Linguine is the fastest leader, this Linguine's attack is increased by 8."
 }
 ],
 "supporter": {
@@ -34727,8 +35016,10 @@
 "stat": "speed",
 "amount": 20
 },
-"condition": "",
-"cond_params": {},
+"condition": "ctx_flag",
+"cond_params": {
+"key": "dodged"
+},
 "once_game": false,
 "once_turn": false,
 "desc": "When this Linguine's attack is dodged, this Linguine's speed is increased by 20."
@@ -34859,7 +35150,8 @@
 "amount": 6,
 "tags": [
 "skateboard"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -35022,10 +35314,10 @@
 "630": {
 "id": 630,
 "name": "Linguine (Dramatic Outlaw)",
-"hp": 176,
-"spd": 568,
-"def": 16,
-"atk": 30,
+"hp": 152,
+"spd": 545,
+"def": 13,
+"atk": 26,
 "style": 3,
 "abilities": [
 {
@@ -35070,7 +35362,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 5
+"amount": 3
 }
 }
 ]
@@ -35079,7 +35371,7 @@
 "cond_params": {},
 "once_game": true,
 "once_turn": false,
-"desc": "(Once per game) When this Linguine kills an enemy leader, all enemy leaders are inflicted with [Stunned] and this Linguine's attack is increased by 5."
+"desc": "(Once per game) When this Linguine kills an enemy leader, all enemy leaders are inflicted with [Stunned] and this Linguine's attack is increased by 3."
 }
 ],
 "supporter": {
@@ -35857,10 +36149,10 @@
 "649": {
 "id": 649,
 "name": "Linguine (Pixelized Low Poly)",
-"hp": 192,
-"spd": 486,
-"def": 16,
-"atk": 30,
+"hp": 212,
+"spd": 500,
+"def": 18,
+"atk": 33,
 "style": 1,
 "abilities": [
 {
@@ -36070,7 +36362,7 @@
 },
 "653": {
 "id": 653,
-"name": "Linguine (Leuitenant)",
+"name": "Linguine (Lieutenant)",
 "hp": 206,
 "spd": 536,
 "def": 22,
@@ -36220,10 +36512,10 @@
 "656": {
 "id": 656,
 "name": "Linguine (Rubber Ducky)",
-"hp": 199,
-"spd": 552,
-"def": 16,
-"atk": 30,
+"hp": 222,
+"spd": 556,
+"def": 18,
+"atk": 33,
 "style": 1,
 "abilities": [
 {
@@ -36248,7 +36540,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "health",
-"amount": 4
+"amount": 6
 }
 },
 {
@@ -36263,7 +36555,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "At the start of the turn, this Linguine gains 4 health and draw 1 supporter."
+"desc": "At the start of the turn, this Linguine gains 6 health and draw 1 supporter."
 }
 ],
 "supporter": {
@@ -36601,10 +36893,10 @@
 "646": {
 "id": 646,
 "name": "Grunky",
-"hp": 379,
-"spd": 380,
-"def": 25,
-"atk": 21,
+"hp": 390,
+"spd": 400,
+"def": 27,
+"atk": 30,
 "style": 5,
 "abilities": [
 {
@@ -36612,7 +36904,7 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 10
+"amount": 15
 },
 "condition": "self_damage_this_turn_above",
 "cond_params": {
@@ -36620,7 +36912,7 @@
 },
 "once_game": false,
 "once_turn": true,
-"desc": "(Once per turn.) If this leader's health is decreased by more than 100 this turn, this leader's attack is increased by 10."
+"desc": "(Once per turn.) If this leader's health is decreased by more than 100 this turn, this leader's attack is increased by 15."
 },
 {
 "trigger": "on_status_applied",
@@ -36838,7 +37130,8 @@
 "tags": [
 "ice",
 "crown"
-]
+],
+"exclude_self": true
 },
 "condition": "",
 "cond_params": {},
@@ -37705,7 +37998,7 @@
 "tags": [
 "rotini"
 ],
-"exclude_self": true
+"exclude_self": false
 },
 "condition": "self_hp_fraction_below",
 "cond_params": {
@@ -37807,7 +38100,8 @@
 "params": {
 "condition": "ally_has_tag",
 "condition_params": {
-"tag": "rotini"
+"tag": "rotini",
+"exclude_self": true
 },
 "effect": "gain_stat",
 "params": {
@@ -38399,10 +38693,10 @@
 "705": {
 "id": 705,
 "name": "Jack (Sunglasses)",
-"hp": 176,
-"spd": 503,
-"def": 22,
-"atk": 31,
+"hp": 225,
+"spd": 530,
+"def": 26,
+"atk": 40,
 "style": 2,
 "abilities": [
 {
@@ -38414,18 +38708,18 @@
 },
 "condition": "random_chance",
 "cond_params": {
-"chance": 0.2
+"chance": 0.3
 },
 "once_game": false,
 "once_turn": false,
-"desc": "When this Jack is attacked, there is a 20% chance the attacker is inflicted with [Dizzy]."
+"desc": "When this Jack is attacked, there is a 30% chance the attacker is inflicted with [Dizzy]."
 },
 {
 "trigger": "on_any_attack",
 "effect": "gain_stat",
 "params": {
 "stat": "speed",
-"amount": 3
+"amount": 10
 },
 "condition": "all_of",
 "cond_params": {
@@ -38457,7 +38751,7 @@
 },
 "once_game": false,
 "once_turn": false,
-"desc": "When an ally leader with <Guineblade> or <Guardian> in their name attacks, this Jack gains 3 speed."
+"desc": "When an ally leader with <Guineblade> or <Guardian> in their name attacks, this Jack gains 10 speed."
 }
 ],
 "element": 4,
@@ -39781,6 +40075,7 @@
 "params": {
 "side": "ally",
 "mode": "random",
+"exclude_self": true,
 "effects": [
 {
 "effect": "gain_stat_target",
@@ -39893,10 +40188,10 @@
 "732": {
 "id": 732,
 "name": "Jack (Warrior)",
-"hp": 226,
+"hp": 236,
 "spd": 471,
 "def": 20,
-"atk": 39,
+"atk": 40,
 "style": 5,
 "abilities": [
 {
@@ -39904,7 +40199,7 @@
 "effect": "gain_stat_allies_with_tag",
 "params": {
 "stat": "attack",
-"amount": 5,
+"amount": 6,
 "tags": [
 "jack"
 ],
@@ -39914,7 +40209,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Jack kills an enemy leader, all of your leaders with <Jack> in their name gain 5 attack."
+"desc": "When this Jack kills an enemy leader, all of your leaders with <Jack> in their name gain 6 attack."
 },
 {
 "trigger": "on_damaged",
@@ -40631,10 +40926,10 @@
 "745": {
 "id": 745,
 "name": "Linguine (Masterpiece)",
-"hp": 243,
+"hp": 255,
 "spd": 517,
-"def": 12,
-"atk": 33,
+"def": 15,
+"atk": 35,
 "style": 8,
 "abilities": [
 {
@@ -41435,15 +41730,28 @@
 "desc": "When this Linguine attacks, the target is inflicted with [On Fire]."
 },
 {
-"trigger": "on_attack",
+"trigger": "on_any_status_again",
 "effect": "inflict_status",
 "params": {
 "status_id": "burnout",
-"target": "target"
+"target": "affected"
 },
-"condition": "target_had_status",
+"condition": "all_of",
 "cond_params": {
+"conds": [
+{
+"condition": "ctx_is_enemy",
+"params": {
+"key": "affected"
+}
+},
+{
+"condition": "ctx_status_equals",
+"params": {
 "status_id": "on_fire"
+}
+}
+]
 },
 "once_game": false,
 "once_turn": false,
@@ -43904,7 +44212,9 @@
 {
 "trigger": "passive_unblockable",
 "effect": "",
-"params": {},
+"params": {
+"only": "block"
+},
 "condition": "",
 "cond_params": {},
 "once_game": false,
@@ -43937,10 +44247,10 @@
 "780": {
 "id": 780,
 "name": "Linguine (Fatal Error)",
-"hp": 264,
-"spd": 262,
-"def": 26,
-"atk": 48,
+"hp": 320,
+"spd": 330,
+"def": 31,
+"atk": 55,
 "style": 4,
 "abilities": [
 {
@@ -45525,10 +45835,10 @@
 "807": {
 "id": 807,
 "name": "Linguine With A Designer Brand Box Logo Golden Skull Pattern Cap",
-"hp": 241,
+"hp": 255,
 "spd": 506,
-"def": 18,
-"atk": 44,
+"def": 20,
+"atk": 46,
 "style": 8,
 "abilities": [
 {
@@ -45568,13 +45878,13 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 5
+"amount": 7
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Linguine lands a critical hit, it gains 5 attack."
+"desc": "When this Linguine lands a critical hit, it gains 7 attack."
 }
 ],
 "element": 5,
@@ -45652,6 +45962,7 @@
 "params": {
 "side": "ally",
 "mode": "random",
+"exclude_self": true,
 "filter": {
 "tags": [
 "designer brand"
@@ -46164,7 +46475,7 @@
 "params": {
 "stat": "health",
 "amount": 5,
-"target": "random_ally"
+"target": "random_other_ally"
 },
 "condition": "",
 "cond_params": {},
@@ -46472,6 +46783,7 @@
 "params": {
 "side": "ally",
 "mode": "random",
+"exclude_self": true,
 "filter": {
 "tags": [
 "blindfold"
@@ -47923,10 +48235,10 @@
 "847": {
 "id": 847,
 "name": "Linguine (Amulet of truth - Green Paint)",
-"hp": 193,
-"spd": 518,
-"def": 18,
-"atk": 36,
+"hp": 225,
+"spd": 530,
+"def": 21,
+"atk": 41,
 "style": 8,
 "abilities": [
 {
@@ -47962,14 +48274,14 @@
 {
 "condition": "random_chance",
 "params": {
-"chance": 0.3
+"chance": 0.4
 }
 }
 ]
 },
 "once_game": false,
 "once_turn": false,
-"desc": "When a leader with <Jack> in their name attacks this Linguine, there is a 30% chance it is inflicted with [Very Confused]."
+"desc": "When a leader with <Jack> in their name attacks this Linguine, there is a 40% chance it is inflicted with [Very Confused]."
 }
 ],
 "element": 4,
@@ -48105,10 +48417,10 @@
 "851": {
 "id": 851,
 "name": "Linguine With A Jade Crown (Scars)",
-"hp": 221,
+"hp": 240,
 "spd": 508,
-"def": 19,
-"atk": 44,
+"def": 21,
+"atk": 46,
 "style": 8,
 "abilities": [
 {
@@ -48361,10 +48673,10 @@
 "855": {
 "id": 855,
 "name": "Jack",
-"hp": 223,
+"hp": 240,
 "spd": 503,
-"def": 23,
-"atk": 42,
+"def": 24,
+"atk": 44,
 "style": 8,
 "abilities": [
 {
@@ -48393,14 +48705,14 @@
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 10
+"amount": 12
 }
 },
 {
 "effect": "gain_stat",
 "params": {
 "stat": "health",
-"amount": 10
+"amount": 12
 }
 }
 ]
@@ -48409,7 +48721,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When an ally leader is killed, this Jack gains 10 attack and 10 health."
+"desc": "When an ally leader is killed, this Jack gains 12 attack and 12 health."
 }
 ],
 "element": 4,
@@ -48641,17 +48953,17 @@
 "859": {
 "id": 859,
 "name": "Jack (Scars)",
-"hp": 239,
+"hp": 255,
 "spd": 511,
-"def": 21,
-"atk": 39,
+"def": 23,
+"atk": 42,
 "style": 5,
 "abilities": [
 {
 "trigger": "passive_damage_bonus",
 "effect": "",
 "params": {
-"amount": 12
+"amount": 18
 },
 "condition": "target_has_any_tag",
 "cond_params": {
@@ -48662,14 +48974,14 @@
 },
 "once_game": false,
 "once_turn": false,
-"desc": "This Jack deals 12 more damage to leaders with <Scar> or <Scars> in their name."
+"desc": "This Jack deals 18 more damage to leaders with <Scar> or <Scars> in their name."
 },
 {
 "trigger": "on_death",
 "effect": "gain_stat_allies_with_tag",
 "params": {
 "stat": "attack",
-"amount": 8,
+"amount": 12,
 "tags": [
 "jack"
 ],
@@ -48679,7 +48991,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When this Jack is killed, all of your leaders with <Jack> in their name gain 8 attack."
+"desc": "When this Jack is killed, all of your leaders with <Jack> in their name gain 12 attack."
 }
 ],
 "element": 4,
@@ -48890,10 +49202,10 @@
 "862": {
 "id": 862,
 "name": "Linguine With An Eye Scarf (Blood Of Creation Absorbed)",
-"hp": 262,
-"spd": 532,
-"def": 22,
-"atk": 34,
+"hp": 285,
+"spd": 540,
+"def": 25,
+"atk": 40,
 "style": 4,
 "abilities": [
 {
@@ -48938,14 +49250,14 @@
 "effect": "gain_stat",
 "params": {
 "stat": "health",
-"amount": 10
+"amount": 15
 }
 },
 {
 "effect": "gain_stat",
 "params": {
 "stat": "attack",
-"amount": 3
+"amount": 4
 }
 }
 ]
@@ -48954,7 +49266,7 @@
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "When any leader dies, this Linguine gains 10 health and 3 attack."
+"desc": "When any leader dies, this Linguine gains 15 health and 4 attack."
 }
 ],
 "element": 4,
@@ -49338,23 +49650,23 @@
 "870": {
 "id": 870,
 "name": "Linguine With A Painted Cape (Blue)",
-"hp": 236,
+"hp": 280,
 "spd": 493,
-"def": 24,
-"atk": 29,
+"def": 28,
+"atk": 37,
 "style": 4,
 "abilities": [
 {
 "trigger": "passive_damage_taken",
 "effect": "",
 "params": {
-"mult": 0.8
+"mult": 0.75
 },
 "condition": "",
 "cond_params": {},
 "once_game": false,
 "once_turn": false,
-"desc": "This Linguine takes 20% less damage from every attack."
+"desc": "This Linguine takes 25% less damage from every attack."
 },
 {
 "trigger": "on_ally_miracle",
@@ -52256,7 +52568,7 @@
 },
 "1046": {
 "id": 1046,
-"name": "Linguine (Cranberry Linguine Cola)",
+"name": "Linguine-Cola (Cranberry)",
 "hp": 224,
 "spd": 392,
 "def": 14,
@@ -57227,13 +57539,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "slow",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "slow"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is [Slow]."
 },
@@ -57313,13 +57629,17 @@
 "effect": "inflict_status",
 "params": {
 "status_id": "slow",
-"target": "self"
+"target": "self",
+"permanent": true
 },
-"condition": "turn_equals",
+"condition": "not_cond",
 "cond_params": {
-"value": 1
+"condition": "self_has_status",
+"params": {
+"status_id": "slow"
+}
 },
-"once_game": true,
+"once_game": false,
 "once_turn": false,
 "desc": "This Linguine is [Slow]."
 },
@@ -57415,9 +57735,12 @@
 }
 ]
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "samurai",
+"tags": [
+"samurai",
+"katana"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -57487,9 +57810,12 @@
 }
 ]
 },
-"condition": "ally_has_tag",
+"condition": "ally_has_any_tag",
 "cond_params": {
-"tag": "samurai",
+"tags": [
+"samurai",
+"katana"
+],
 "exclude_self": true
 },
 "once_game": false,
@@ -58664,6 +58990,355 @@
 ],
 "element": 4,
 "apex": true
+},
+"39": {
+"id": 39,
+"name": "Linguine (GALAXY)",
+"hp": 316,
+"spd": 675,
+"def": 2,
+"atk": 34,
+"style": 7,
+"abilities": [
+{
+"trigger": "on_attack",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "lose_stat",
+"params": {
+"stat": "health",
+"amount": 5
+}
+},
+{
+"effect": "inflict_status_all_allies",
+"params": {
+"status_id": "lucky",
+"exclude_self": true
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine attacks, it's health decreases by 5, and your ally leaders are inflicted with [Lucky]."
+},
+{
+"trigger": "on_status_applied",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "lose_stat",
+"params": {
+"stat": "health",
+"amount": 5
+}
+},
+{
+"effect": "lose_stat",
+"params": {
+"stat": "speed",
+"amount": 20
+}
+},
+{
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "health",
+"amount": 60,
+"exclude_self": true
+}
+},
+{
+"effect": "gain_stat_all_allies",
+"params": {
+"stat": "defense",
+"amount": 20,
+"exclude_self": true
+}
+}
+]
+},
+"condition": "ctx_status_equals",
+"cond_params": {
+"status_id": "blessed"
+},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Linguine is inflicted with [Blessed], it's health is decreased by 5, it's speed is decreased by 20, and the health of all ally leaders is increased by 60, and the defense of all ally leaders is increased by 20."
+}
+],
+"element": 1,
+"apex": false
+},
+"412": {
+"id": 412,
+"name": "Linguine (10 Stacked)",
+"hp": 321,
+"spd": 217,
+"def": 10,
+"atk": 24,
+"style": 3,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "draw_supporter_per_ally_with_tag",
+"params": {
+"tag": "",
+"count": 1,
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, draw 1 supporter for every ally leader alive."
+},
+{
+"trigger": "on_attacked",
+"effect": "gain_stat_per_ally_alive",
+"params": {
+"stat": "health",
+"amount": 3,
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked, it gains 3 health for every ally leader alive."
+}
+],
+"element": 0,
+"apex": false
+},
+"413": {
+"id": 413,
+"name": "Linguine (20 Stacked)",
+"hp": 326,
+"spd": 109,
+"def": 20,
+"atk": 25,
+"style": 8,
+"abilities": [
+{
+"trigger": "turn_start",
+"effect": "draw_supporter_per_ally_with_tag",
+"params": {
+"tag": "",
+"count": 1,
+"exclude_self": true
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "At the start of the turn, draw 1 supporter for every ally leader alive."
+},
+{
+"trigger": "on_attacked",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 6
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "defense",
+"amount": 1
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Linguine is attacked, it gains 6 health, then this Linguine's defense is increased by 1."
+}
+],
+"element": 1,
+"apex": false
+},
+"705": {
+"id": 705,
+"name": "Jack (Sunglasses)",
+"hp": 176,
+"spd": 503,
+"def": 22,
+"atk": 31,
+"style": 2,
+"abilities": [
+{
+"trigger": "on_attacked",
+"effect": "inflict_status",
+"params": {
+"status_id": "dizzy",
+"target": "attacker"
+},
+"condition": "random_chance",
+"cond_params": {
+"chance": 0.2
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Jack is attacked, there is a 20% chance the attacker is inflicted with [Dizzy]."
+},
+{
+"trigger": "on_any_attack",
+"effect": "gain_stat",
+"params": {
+"stat": "speed",
+"amount": 3
+},
+"condition": "all_of",
+"cond_params": {
+"conds": [
+{
+"condition": "ctx_is_ally",
+"params": {
+"key": "attacker",
+"exclude_self": true
+}
+},
+{
+"condition": "ctx_not_self",
+"params": {
+"key": "attacker"
+}
+},
+{
+"condition": "ctx_has_any_tag",
+"params": {
+"key": "attacker",
+"tags": [
+"guineblade",
+"guardian"
+]
+}
+}
+]
+},
+"once_game": false,
+"once_turn": false,
+"desc": "When an ally leader with <Guineblade> or <Guardian> in their name attacks, this Jack gains 3 speed."
+}
+],
+"element": 4,
+"apex": false
+},
+"732": {
+"id": 732,
+"name": "Jack (Warrior)",
+"hp": 226,
+"spd": 471,
+"def": 20,
+"atk": 39,
+"style": 5,
+"abilities": [
+{
+"trigger": "on_kill",
+"effect": "gain_stat_allies_with_tag",
+"params": {
+"stat": "attack",
+"amount": 5,
+"tags": [
+"jack"
+],
+"exclude_self": false
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When this Jack kills an enemy leader, all of your leaders with <Jack> in their name gain 5 attack."
+},
+{
+"trigger": "on_damaged",
+"effect": "inflict_status",
+"params": {
+"status_id": "jackified",
+"target": "self"
+},
+"condition": "self_hp_fraction_below",
+"cond_params": {
+"value": 0.5
+},
+"once_game": true,
+"once_turn": false,
+"desc": "(Once per game) When this Jack drops below half health, it is inflicted with [Jackified]."
+}
+],
+"element": 4,
+"apex": false
+},
+"855": {
+"id": 855,
+"name": "Jack",
+"hp": 223,
+"spd": 503,
+"def": 23,
+"atk": 42,
+"style": 8,
+"abilities": [
+{
+"trigger": "passive_immunity",
+"effect": "",
+"params": {
+"status_ids": [
+"horrified",
+"confused",
+"very_confused",
+"tired"
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "This Jack is immune to [Horrified], [Confused], [Very Confused], and [Tired]."
+},
+{
+"trigger": "on_ally_killed",
+"effect": "multi_effect",
+"params": {
+"effects": [
+{
+"effect": "gain_stat",
+"params": {
+"stat": "attack",
+"amount": 10
+}
+},
+{
+"effect": "gain_stat",
+"params": {
+"stat": "health",
+"amount": 10
+}
+}
+]
+},
+"condition": "",
+"cond_params": {},
+"once_game": false,
+"once_turn": false,
+"desc": "When an ally leader is killed, this Jack gains 10 attack and 10 health."
+}
+],
+"element": 4,
+"apex": false
 }
 },
 "statuses": {
